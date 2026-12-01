@@ -1,28 +1,28 @@
 [
   {
-    "title": "Home — Ginger Deadman",
+    "title": "Home - Ginger Deadman",
     "url": "../",
     "description": "The portfolio of Ginger Deadman.",
     "headings": [
       "deadmanifesto",
       "Start here",
-      "Player settings",
+      "Media settings",
       "Biography"
     ],
-    "text": "I'm a poet; I just do my own thing. Experimental entertainment by Ginger Deadman. Listen, bio and contact routes. Player settings opt in to Catbox and SoundCloud audio hosts; both are off by default."
+    "text": "I'm a poet; I just do my own thing. Experimental entertainment by Ginger Deadman. Listen, bio and contact routes. Media settings opt in to Catbox, SoundCloud, Internet Archive, Vimeo and YouTube. All are off by default."
   },
   {
-    "title": "Listen — deadmanifesto",
+    "title": "Listen - deadmanifesto",
     "url": "../music/",
     "description": "The deadmanifesto catalogue so far: tapes and flips from oxox and Ginger Deadman, plus a Spotify follow link.",
     "headings": [
-      "Tapes",
-      "Flips"
+      "Flips",
+      "Tapes"
     ],
-    "text": "the deadmanifesto catalogue so far. oxox (2015, Tape, 6 tracks), mainframe (2016, Tape, 4 tracks), Denial (2016, EP, 4 tracks), Unreal (2017, Experimental, 5 tracks), Obliviability (2020, Album, 14 tracks), Obsolescence (2022, 12 tracks), Club Foot (2019-2021, 27 tracks), Flips (2021, 27 tracks), Flips 2 (2023, coming soon). Denial and Unreal are oxox releases; Obliviability is the first Ginger Deadman album. Follow on Spotify."
+    "text": "the deadmanifesto catalogue so far. Club Foot (2019-2021, 27 tracks), Flips (2021, 27 tracks), Flips 2 (2023, coming soon), then tapes newest-first: Obsolescence (2022, 12 tracks), Obliviability (2020, Album, 14 tracks), Unreal (2017, Experimental, 5 tracks), Denial (2016, EP, 4 tracks), mainframe (2016, Tape, 4 tracks), oxox (2015, Tape, 6 tracks). Denial and Unreal are oxox releases; Obliviability is the first Ginger Deadman album. Follow on Spotify."
   },
   {
-    "title": "Ginger Deadman — artist profile",
+    "title": "Ginger Deadman - artist profile",
     "url": "../ginger-deadman/",
     "description": "Ginger Deadman: artist profile, biography, music and links from the deadmanifesto camp.",
     "headings": [
@@ -45,7 +45,7 @@
     "text": "Jack Aodh Ginger Kilbride Wolfe, they/them/theirs, Liverpool, UK, born 5 February 1998. Ginger Deadman is the artist behind deadmanifesto, working across experimental hip-hop, electronic music, visual work and games."
   },
   {
-    "title": "Bio — Ginger Deadman",
+    "title": "Bio - Ginger Deadman",
     "url": "../ginger-deadman/about/bio/",
     "description": "Biography of Ginger Deadman, the artist behind deadmanifesto.",
     "headings": [
@@ -55,7 +55,7 @@
     "text": "Ginger Deadman is an alias of Jack Wolfe, the artist behind deadmanifesto. They are a multimodal artist, working across experimental hip-hop, electronic music, visual work and games. The deadmanifesto catalog includes an archive of lyrics and mechanical productions from Ginger Deadman, functioning as an open distribution and streaming platform built on freeware with as much transparency as possible. Jack Wolfe works professionally as a QA Tester; all professional inquiries must relate to the Ginger Deadman / deadmanifesto projects."
   },
   {
-    "title": "deadmanifesto — artists, manifesto and about",
+    "title": "deadmanifesto - artists, manifesto and about",
     "url": "../deadmanifesto/",
     "description": "Ginger Deadman, the deadmanifesto, and links into About, Tools, Privacy and the sitemap.",
     "headings": [
@@ -68,7 +68,7 @@
     "text": "Artists, the manifesto and the wider deadmanifesto. Ginger Deadman is the only artist listed for now. Explore the deadmanifesto, then About: disclaimer, changelog, tools, privacy, sitemap and robots."
   },
   {
-    "title": "The deadmanifesto — philosophy",
+    "title": "The deadmanifesto - philosophy",
     "url": "../deadmanifesto/manifesto/",
     "description": "The deadmanifesto: a working philosophy for building with AI rather than watching the AI era happen.",
     "headings": [
@@ -78,17 +78,18 @@
     "text": "Version 1.1, 8 November 2026. AI-assisted versus AI-generated work, responsibility and attribution, individual capability, infrastructure and environment. Models used: Big Pickle, Gemini 4 Argon, Deepseek 4.1 flash, Gemini 3.1 Pro, Gemini 3.5 Flash-Lite, Gemini 3.8 Flash, Gemma 4, Beam Free, GPT 4o mini, GPT 6 Luna. Writing note: drafts are edited against Anbeeld's WRITING.md; the aim is clear, specific prose, not detector evasion."
   },
   {
-    "title": "Career — deadmanifesto",
+    "title": "Career - deadmanifesto",
     "url": "../deadmanifesto/career/",
-    "description": "Career credits, game cover art and professional background for Ginger Deadman across game QA, production and creative work.",
+    "description": "Career credits, game cover art, professional background and proven technical use cases for Ginger Deadman across game QA, production and creative work.",
     "headings": [
       "Game Credits",
-      "Professional History"
+      "Professional History",
+      "Proven Use Cases"
     ],
-    "text": "Helldivers 2, LEGO Horizon Adventures, Ravenbound, Call of the Wild: theAngler, plus six redacted placeholders. Sony Interactive Entertainment, Universally Speaking, Avalanche Studios and LinkedIn. Full professional history."
+    "text": "Helldivers 2, LEGO Horizon Adventures, Ravenbound, Call of the Wild: theAngler, plus six redacted placeholders. Sony Interactive Entertainment, Universally Speaking, Avalanche Studios and LinkedIn. Full professional history. Proven use cases cover self-hosted web architecture, multi-model agentic CLI workflows, local-first AI and private search, automated visual regression and QA tooling, hardware debloating, audio-visual systems, B2B automation, resale arbitrage and static recompilation/WASM game ports."
   },
   {
-    "title": "Contact — deadmanifesto",
+    "title": "Contact - deadmanifesto",
     "url": "../contact/",
     "description": "Contact Ginger Deadman and deadmanifesto. Social links, SoundCloud, gaming platforms, RSS and email. Email is coming soon.",
     "headings": [
@@ -97,7 +98,7 @@
     "text": "Instagram, YouTube, TikTok, RateYourMusic, LinkedIn, Steam, Xbox, PlayStation, EA, RSS feed, then email, which is coming soon."
   },
   {
-    "title": "About — deadmanifesto",
+    "title": "About - deadmanifesto",
     "url": "../about/",
     "description": "About deadmanifesto: disclaimer, changelog, tools, site structure and privacy.",
     "headings": [
@@ -110,12 +111,12 @@
     "text": "About deadmanifesto, the disclaimer, the full changelog, the planning phase, the tools page, the generated current-route sitemap, the site structure notes and the privacy route."
   },
   {
-    "title": "Privacy — deadmanifesto",
+    "title": "Privacy - deadmanifesto",
     "url": "../about/privacy/",
     "description": "How deadmanifesto handles browser storage, hosting logs, search, RSS, external links and contact.",
     "headings": [
       "What this site stores",
-      "Optional audio players",
+      "Optional media players",
       "Hosting",
       "Search",
       "RSS",
@@ -124,10 +125,10 @@
       "Your choices",
       "Changes"
     ],
-    "text": "deadmanifesto stores the dm-mode colour preference and dm-player-hosts audio-host choices. It uses no analytics, cookies, tracking pixels or third-party embeds by default; Catbox and SoundCloud are off until enabled in Player settings on the home page, and SoundCloud still loads only after a click. GitHub Pages hosting logs, local search, the RSS feed and external links are explained."
+    "text": "deadmanifesto stores the dm-mode colour preference, dm-player-hosts media-host choices and a short-lived dm-media-playing marker. It uses no analytics, cookies, tracking pixels or third-party embeds by default; Catbox, SoundCloud, Internet Archive, Vimeo and YouTube are off until enabled in Media settings, and players still load only after a click. GitHub Pages hosting logs, local search, the RSS feed and external links are explained."
   },
   {
-    "title": "Tools — deadmanifesto",
+    "title": "Tools - deadmanifesto",
     "url": "../about/tools/",
     "description": "Here's all the tools used to make deadmanifesto.",
     "headings": [

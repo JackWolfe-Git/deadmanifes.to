@@ -1,4 +1,4 @@
-/* deadmanifesto — persistent floating audio player
+/* deadmanifesto - persistent floating audio player
    Vanilla JS, no dependencies, no cookies, no tracking, no storage. */
 (function () {
     'use strict';
@@ -15,21 +15,10 @@
     }
 
     var prefs = window.SitePlayerPrefs;
-    var catboxEnabled = !!(prefs && typeof prefs.has === 'function' && prefs.has('catbox'));
     var player = document.querySelector('[data-audio-player]');
 
-    if (!catboxEnabled) {
-        if (player) {
-            player.setAttribute('data-idle', 'true');
-        }
-        document.body.classList.remove('has-audio-player');
-        window.SiteAudio = {
-            hasPlayer: false,
-            isPlaying: function () { return false; },
-            syncFromDocument: function () { return false; },
-            pause: function () {}
-        };
-        return;
+    function catboxEnabled() {
+        return !!(prefs && typeof prefs.has === 'function' && prefs.has('catbox'));
     }
 
     if (!player) {
@@ -62,6 +51,89 @@
         return;
     }
 
+    var lock = document.createElement('div');
+    lock.className = 'audio-player-lock';
+    lock.hidden = true;
+    lock.innerHTML = '<p class="audio-player-lock-copy">Catbox audio is off.</p>' +
+        '<button class="bar-btn audio-player-lock-action" type="button" data-audio-enable-host="catbox">Enable Catbox</button>';
+    player.appendChild(lock);
+    var lockButton = lock.querySelector('[data-audio-enable-host]');
+    if (lockButton) {
+        lockButton.addEventListener('click', function () {
+            if (prefs && typeof prefs.openSettings === 'function') {
+                prefs.openSettings('catbox');
+            }
+        });
+    }
+
+    function unloadSource() {
+        if (sourceLoaded || audio.hasAttribute('src')) {
+            audio.pause();
+            audio.removeAttribute('src');
+            audio.load();
+        }
+        sourceLoaded = false;
+        player.dataset.ready = 'false';
+        player.dataset.loading = 'false';
+        player.dataset.error = 'false';
+        seek.disabled = true;
+        backButton.disabled = true;
+        forwardButton.disabled = true;
+        seek.value = '0';
+        seek.setAttribute('aria-valuetext', '0:00 of ' + durationText());
+        setSeekVisual(0);
+        seekWrap.style.setProperty('--ap-buffered', '0%');
+    }
+
+    function setLocked(locked) {
+        player.dataset.locked = locked ? 'true' : 'false';
+        if (locked) {
+            unloadSource();
+            lock.hidden = false;
+            hint.textContent = 'catbox off';
+            toggle.setAttribute('aria-label', 'Enable Catbox');
+            toggle.title = 'Enable Catbox';
+            player.dataset.state = 'paused';
+            return;
+        }
+        lock.hidden = true;
+        if (!sourceLoaded) {
+            hint.textContent = 'press play';
+            toggle.setAttribute('aria-label', 'Play ' + state.title);
+            toggle.title = 'Play';
+        }
+    }
+
+    function loadSource() {
+        if (!state.src) {
+            hint.textContent = 'source pending';
+            toggle.setAttribute('aria-label', 'Audio source pending');
+            toggle.title = 'Audio source pending';
+            return false;
+        }
+        if (!catboxEnabled()) {
+            setLocked(true);
+            return false;
+        }
+        if (!sourceLoaded) {
+            audio.preload = 'none';
+            audio.src = state.src;
+            sourceLoaded = true;
+            player.dataset.ready = 'false';
+            player.dataset.error = 'false';
+            player.dataset.loading = 'true';
+            hint.textContent = 'loading';
+            seek.disabled = true;
+            backButton.disabled = true;
+            forwardButton.disabled = true;
+            seek.value = '0';
+            seek.setAttribute('aria-valuetext', '0:00 of ' + durationText());
+            setSeekVisual(0);
+            seekWrap.style.setProperty('--ap-buffered', '0%');
+        }
+        return true;
+    }
+
     function makeTimeButton(element, attributeName) {
         if (element.tagName === 'BUTTON') {
             return element;
@@ -92,7 +164,16 @@
     var initialAutoplay = new URLSearchParams(window.location.search).get('autoplay') === '1';
     var popupOpen = false;
     var durationWords = false;
+    var sourceLoaded = false;
+    var versionManifest = null;
+    var versionManifestRequested = false;
+    var versionSong = '';
+    var versionWrap = null;
+    var versionSelect = null;
+    var versionNote = null;
+    var versionProjects = null;
     var state = readTrackFromElement(player, window.location.href);
+    audio.preload = 'none';
 
     function pad2(value) {
         return value < 10 ? '0' + value : String(value);
@@ -242,6 +323,7 @@
             src: normalizeSrc((element.getAttribute('data-src') || '').trim()),
             album: album || albumTitleFromSlug(slug),
             albumSlug: slug,
+            song: (element.getAttribute('data-song') || '').toLowerCase(),
             track: isFinite(track) && track > 0 ? track : 0,
             total: isFinite(total) && total > 0 ? total : 0,
             duration: (element.getAttribute('data-duration') || '').trim(),
@@ -270,11 +352,262 @@
             src: normalizeSrc(track.src || ''),
             album: track.album || state.album,
             albumSlug: (track.albumSlug || state.albumSlug || '').toLowerCase(),
+            song: (track.song || '').toLowerCase(),
             track: parseInt(track.track, 10) || 0,
             total: parseInt(track.total, 10) || state.total || 0,
             duration: track.duration || '',
             page: pagePath(page || trackPage(track))
         };
+    }
+
+    function songKeyFromPage(value) {
+        var path = pagePath(value);
+        var parts = path.split('/').filter(Boolean);
+        return parts.length ? parts[parts.length - 1].toLowerCase() : '';
+    }
+
+    function currentSongKey() {
+        return (state.song || songKeyFromPage(state.page) || '').toLowerCase();
+    }
+
+    function versionPageUrl(version) {
+        if (!version || !version.page) {
+            return '';
+        }
+        try {
+            return new URL(String(version.page).replace(/^\/+/, ''), siteRoot).href;
+        } catch (error) {
+            return '';
+        }
+    }
+
+    function versionPageMatches(version) {
+        if (!version) {
+            return false;
+        }
+        var page = versionPageUrl(version);
+        return !!(page && pagePath(page) === pagePath(state.page || window.location.href));
+    }
+
+    function versionSrcMatches(version) {
+        return !!(version && version.src && normalizeSrc(version.src) === state.src);
+    }
+
+    function pickCurrentVersion(versions) {
+        var pageMatch = versions.filter(versionPageMatches)[0];
+        if (pageMatch) {
+            return pageMatch;
+        }
+        return versions.filter(versionSrcMatches)[0] || versions[0];
+    }
+
+    function ensureVersionStyles() {
+        if (document.querySelector('link[data-media-versions-css]')) {
+            return;
+        }
+        var link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = new URL('media-versions.css?v=2', scriptUrl).href;
+        link.setAttribute('data-media-versions-css', '');
+        document.head.appendChild(link);
+    }
+
+    function ensureVersionUI() {
+        if (versionWrap) {
+            return;
+        }
+        ensureVersionStyles();
+        versionWrap = document.createElement('div');
+        versionWrap.className = 'audio-player-versions';
+        versionWrap.setAttribute('data-audio-versions', '');
+        versionWrap.hidden = true;
+
+        var row = document.createElement('div');
+        row.className = 'audio-player-versions-row';
+
+        var label = document.createElement('label');
+        label.className = 'audio-player-versions-label';
+        label.textContent = 'Version';
+
+        versionSelect = document.createElement('select');
+        versionSelect.className = 'audio-player-versions-select';
+        versionSelect.setAttribute('data-audio-version-select', '');
+
+        versionNote = document.createElement('span');
+        versionNote.className = 'audio-player-versions-note';
+        versionNote.setAttribute('data-audio-version-note', '');
+
+        versionProjects = document.createElement('span');
+        versionProjects.className = 'audio-player-versions-projects';
+        versionProjects.setAttribute('data-audio-version-projects', '');
+
+        row.appendChild(label);
+        row.appendChild(versionSelect);
+        row.appendChild(versionNote);
+        versionWrap.appendChild(row);
+        versionWrap.appendChild(versionProjects);
+        player.insertBefore(versionWrap, inner);
+
+        versionSelect.addEventListener('change', function () {
+            var data = versionManifest && versionManifest.songs ? versionManifest.songs[versionSong] : null;
+            var versions = data && Array.isArray(data.versions) ? data.versions : [];
+            var version = versions.filter(function (item) {
+                return item && item.id === versionSelect.value;
+            })[0];
+            if (version) {
+                selectVersion(version, data);
+            }
+        });
+    }
+
+    function updateVersionDetails(current, versions) {
+        var note = [];
+        if (current.note) {
+            note.push(current.note);
+        }
+        if (current.duration) {
+            note.push(current.duration);
+        }
+        if (current.host && current.host !== 'catbox') {
+            note.push(current.host);
+        }
+        versionNote.textContent = note.join(' · ');
+
+        var projects = [];
+        versions.forEach(function (version) {
+            if (!version || !version.project) {
+                return;
+            }
+            var key = version.projectSlug || version.project;
+            if (!projects.some(function (project) { return project.key === key; })) {
+                projects.push({ key: key, version: version });
+            }
+        });
+
+        while (versionProjects.firstChild) {
+            versionProjects.removeChild(versionProjects.firstChild);
+        }
+        if (!projects.length) {
+            versionProjects.hidden = true;
+            return;
+        }
+        versionProjects.hidden = false;
+        versionProjects.appendChild(document.createTextNode('Appears on '));
+        projects.forEach(function (project, index) {
+            if (index) {
+                versionProjects.appendChild(document.createTextNode(', '));
+            }
+            var link = document.createElement('a');
+            link.href = versionPageUrl(project.version) || '#';
+            link.textContent = project.version.project;
+            if (project.version.id === current.id) {
+                link.setAttribute('aria-current', 'true');
+            }
+            versionProjects.appendChild(link);
+        });
+    }
+
+    function renderVersionUI(song, data) {
+        var versions = data && Array.isArray(data.versions) ? data.versions.filter(function (version) {
+            return version && version.id;
+        }) : [];
+        if (!versions.length) {
+            if (versionWrap) {
+                versionWrap.hidden = true;
+            }
+            return;
+        }
+
+        ensureVersionUI();
+        versionSong = song;
+        versionWrap.hidden = false;
+
+        var selectId = 'audio-version-' + song;
+        versionSelect.id = selectId;
+        versionWrap.querySelector('.audio-player-versions-label').htmlFor = selectId;
+
+        while (versionSelect.firstChild) {
+            versionSelect.removeChild(versionSelect.firstChild);
+        }
+        versions.forEach(function (version) {
+            var option = document.createElement('option');
+            option.value = version.id;
+            option.textContent = version.label || version.id;
+            if (version.project && version.project !== version.label) {
+                option.textContent += ' - ' + version.project;
+            }
+            versionSelect.appendChild(option);
+        });
+
+        var current = pickCurrentVersion(versions);
+        versionSelect.value = current.id;
+        versionSelect.disabled = versions.length < 2;
+        versionWrap.querySelector('.audio-player-versions-row').hidden = versions.length < 2;
+        updateVersionDetails(current, versions);
+
+        if (versions.length < 2 && versionProjects.hidden) {
+            versionWrap.hidden = true;
+        }
+    }
+
+    function syncVersionUI() {
+        if (!versionManifest || !versionManifest.songs) {
+            return;
+        }
+        var song = currentSongKey();
+        var data = versionManifest.songs[song];
+        if (!data) {
+            if (versionWrap) {
+                versionWrap.hidden = true;
+            }
+            versionSong = '';
+            return;
+        }
+        renderVersionUI(song, data);
+    }
+
+    function selectVersion(version, data) {
+        if (!version || !version.src) {
+            return;
+        }
+        if (version.host && version.host !== 'catbox') {
+            versionNote.textContent = 'This version is on ' + version.host + '. Open its track page to play it.';
+            return;
+        }
+        var page = pagePath(versionPageUrl(version) || window.location.href);
+        updatePlayerForTrack({
+            title: version.title || (data && data.title) || state.title,
+            src: version.src,
+            album: version.project || state.album,
+            albumSlug: version.projectSlug || state.albumSlug,
+            song: versionSong,
+            track: version.track || 0,
+            total: version.total || state.total,
+            duration: version.duration || '',
+            page: page
+        }, { play: false });
+    }
+
+    function loadVersionManifest() {
+        if (versionManifestRequested) {
+            return;
+        }
+        versionManifestRequested = true;
+        var url = new URL('song-versions.json?v=1', scriptUrl).href;
+        fetch(url, { credentials: 'same-origin' })
+            .then(function (response) {
+                if (!response.ok) {
+                    throw new Error('Version data unavailable');
+                }
+                return response.json();
+            })
+            .then(function (data) {
+                versionManifest = data;
+                syncVersionUI();
+            })
+            .catch(function () {
+                versionManifest = null;
+            });
     }
 
     var autoplayToggle = document.createElement('button');
@@ -718,7 +1051,28 @@
         volume.setAttribute('aria-valuetext', Math.round(next * 100) + ' percent');
     }
 
+    function pauseOtherPlayers() {
+        if (window.SiteSoundCloud && typeof window.SiteSoundCloud.pauseAll === 'function') {
+            window.SiteSoundCloud.pauseAll();
+        }
+        if (window.SiteVideo && typeof window.SiteVideo.pauseAll === 'function') {
+            window.SiteVideo.pauseAll();
+        }
+    }
+
     function playAudio() {
+        if (!catboxEnabled()) {
+            setLocked(true);
+            announce('Catbox audio is off. Enable Catbox in Media settings.');
+            if (prefs && typeof prefs.openSettings === 'function') {
+                prefs.openSettings('catbox');
+            }
+            return;
+        }
+        if (!loadSource()) {
+            return;
+        }
+        pauseOtherPlayers();
         var promise = audio.play();
         if (promise && typeof promise.catch === 'function') {
             promise.catch(function () {
@@ -742,6 +1096,7 @@
         state.src = source;
         state.album = track.album || state.album;
         state.albumSlug = (track.albumSlug || state.albumSlug || '').toLowerCase();
+        state.song = (track.song || songKeyFromPage(track.page || state.page) || '').toLowerCase();
         state.track = parseInt(track.track, 10) || 0;
         state.total = parseInt(track.total, 10) || state.total || 0;
         state.duration = track.duration || state.duration || '';
@@ -749,14 +1104,14 @@
 
         if (!sameSource) {
             audio.pause();
-            audio.src = source;
-            audio.load();
+            audio.removeAttribute('src');
+            sourceLoaded = false;
             player.dataset.ready = 'false';
             player.dataset.error = 'false';
-            player.dataset.loading = 'true';
+            player.dataset.loading = 'false';
             currentEl.textContent = formatTimeDisplay(0);
             durationEl.textContent = durationText();
-            hint.textContent = 'loading';
+            hint.textContent = catboxEnabled() ? 'press play' : 'catbox off';
             seek.disabled = true;
             backButton.disabled = true;
             forwardButton.disabled = true;
@@ -772,11 +1127,16 @@
         }
 
         updateLabels();
+        syncVersionUI();
+        setLocked(!catboxEnabled());
         ensurePlaylist();
         syncAutoplayAvailability();
         renderPopup();
         updatePositionLine();
 
+        if (!catboxEnabled()) {
+            return true;
+        }
         if (options.play === true) {
             playAudio();
         } else if (options.play === undefined && !audio.paused) {
@@ -893,7 +1253,7 @@
                 popupUpNext.appendChild(document.createTextNode(' · Autoplay on'));
             }
         } else {
-            popupUpNext.textContent = state.playlist ? 'End of album' : 'Up next: —';
+            popupUpNext.textContent = state.playlist ? 'End of album' : 'Up next: - ';
         }
 
         while (popupList.firstChild) {
@@ -1153,8 +1513,11 @@
     });
 
     toggle.addEventListener('click', function () {
-        if (!audio.getAttribute('src')) {
-            announce('Audio source pending.');
+        if (!catboxEnabled()) {
+            setLocked(true);
+            if (prefs && typeof prefs.openSettings === 'function') {
+                prefs.openSettings('catbox');
+            }
             return;
         }
         if (audio.paused) {
@@ -1288,6 +1651,9 @@
         player.dataset.loading = 'false';
         toggle.setAttribute('aria-label', 'Pause ' + state.title);
         toggle.title = 'Pause';
+        if (window.SiteMediaSession && typeof window.SiteMediaSession.claim === 'function') {
+            window.SiteMediaSession.claim('audio');
+        }
         announce('Playing ' + state.title + '.');
     });
 
@@ -1309,6 +1675,9 @@
         player.dataset.loading = 'false';
         toggle.setAttribute('aria-label', 'Play ' + state.title);
         toggle.title = 'Play';
+        if (window.SiteMediaSession && typeof window.SiteMediaSession.release === 'function') {
+            window.SiteMediaSession.release('audio');
+        }
         if (!audio.ended) {
             announce('Paused ' + state.title + '.');
         }
@@ -1319,6 +1688,9 @@
         player.dataset.loading = 'false';
         toggle.setAttribute('aria-label', 'Play ' + state.title);
         toggle.title = 'Play';
+        if (window.SiteMediaSession && typeof window.SiteMediaSession.release === 'function') {
+            window.SiteMediaSession.release('audio');
+        }
         updateTime();
         if (autoplay && advanceToNext()) {
             announce(state.title + ' ended. Playing the next track.');
@@ -1328,6 +1700,9 @@
     });
 
     audio.addEventListener('error', function () {
+        if (!sourceLoaded && !audio.getAttribute('src')) {
+            return;
+        }
         player.dataset.state = 'paused';
         player.dataset.loading = 'false';
         player.dataset.ready = 'false';
@@ -1344,7 +1719,7 @@
     });
 
     player.dataset.state = 'paused';
-    player.dataset.ready = state.src ? 'false' : 'false';
+    player.dataset.ready = 'false';
     seek.disabled = true;
     backButton.disabled = true;
     forwardButton.disabled = true;
@@ -1352,30 +1727,37 @@
     volume.setAttribute('aria-valuetext', '80 percent');
     setVolume(volume.value);
     updateLabels();
+    setLocked(!catboxEnabled());
 
-    if (state.src) {
-        audio.src = state.src;
-        audio.load();
-    } else {
+    if (!state.src) {
         hint.textContent = 'source pending';
         toggle.title = 'Audio source pending';
         seek.setAttribute('aria-valuetext', 'Audio source pending');
-    }
-
-    if (state.src) {
+    } else {
         ensurePlaylist();
     }
-    if (initialAutoplay && getNext()) {
-        setAutoplay(true, true);
-    } else {
-        initialAutoplay = false;
+
+    if (player.getAttribute('data-song')) {
+        loadVersionManifest();
     }
+
+    initialAutoplay = false;
     syncAutoplayAvailability();
     renderPopup();
     updatePositionLine();
 
-    if (initialAutoplay && audio.readyState >= 1) {
-        tryInitialAutoplay();
+    document.addEventListener('site:playerprefschange', function () {
+        if (catboxEnabled()) {
+            setLocked(false);
+            return;
+        }
+        setLocked(true);
+    });
+
+    if (window.SiteMediaSession && typeof window.SiteMediaSession.registerPause === 'function') {
+        window.SiteMediaSession.registerPause('audio', function () {
+            audio.pause();
+        });
     }
 
     window.SiteAudio = {

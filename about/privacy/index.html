@@ -7,17 +7,17 @@
 <link rel="canonical" href="https://jackwolfe-git.github.io/deadmanifes.to/about/privacy/">
 <meta property="og:site_name" content="deadmanifesto">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Privacy — deadmanifesto">
+<meta property="og:title" content="Privacy - deadmanifesto">
 <meta property="og:description" content="How deadmanifesto handles browser storage, hosting logs, search, RSS, external links and contact.">
 <meta property="og:url" content="https://jackwolfe-git.github.io/deadmanifes.to/about/privacy/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Privacy — deadmanifesto">
+<meta name="twitter:title" content="Privacy - deadmanifesto">
 <meta name="twitter:description" content="How deadmanifesto handles browser storage, hosting logs, search, RSS, external links and contact.">
 <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
 <meta name="theme-color" content="#000000">
-<title>Privacy — deadmanifesto</title>
-<link rel="stylesheet" href="../../style.css?v=19">
+<title>Privacy - deadmanifesto</title>
+<link rel="stylesheet" href="../../style.css?v=22">
 <link rel="alternate" type="application/rss+xml" title="deadmanifesto changelog" href="https://jackwolfe-git.github.io/deadmanifes.to/feed.xml">
 </head>
 <body id="top">
@@ -48,18 +48,20 @@
         <h2>What this site stores</h2>
         <p>deadmanifesto stores a small number of preferences in your browser using <code>localStorage</code>:</p>
         <ul>
-            <li><code>dm-mode</code> — your chosen colour mode (dark, light or orange).</li>
-            <li><code>dm-player-hosts</code> — the audio hosts you have enabled (Catbox and/or SoundCloud). Both are off by default.</li>
+            <li><code>dm-mode</code> - your chosen colour mode (dark, light or orange).</li>
+            <li><code>dm-player-hosts</code> - the media hosts you have enabled (Catbox, SoundCloud, Internet Archive, Vimeo and/or YouTube). All are off by default.</li>
+<li><code>dm-media-playing</code> - a short-lived playback marker used to pause media in other open tabs when a new track or video starts. It is removed when playback stops.</li>
         </ul>
         <p>These values stay in your browser. They are not sent to me or to anyone else. You can remove them at any time by clearing site data in your browser settings.</p>
         <p>There is no cookie consent banner because the site does not use non-essential cookies or trackers on page load.</p>
     </section>
 
     <section>
-        <h2>Optional audio players</h2>
-        <p>Catbox and SoundCloud players are off by default. You can opt in to each host in the Player settings section on the <a href="../../index.html#player-settings">home page</a>. Your choice is saved in <code>dm-player-hosts</code>.</p>
+        <h2>Optional media players</h2>
+        <p>Catbox, SoundCloud, Internet Archive, Vimeo and YouTube players are off by default. You can opt in to each host in the global Media settings drawer or the Media settings section on the <a href="../../index.html#player-settings">home page</a>. Your choice is saved in <code>dm-player-hosts</code>.</p>
         <p>If you enable SoundCloud, track pages show a "Play on SoundCloud" button. The SoundCloud player is not loaded until you press that button. Pressing it loads an embedded player from soundcloud.com and may allow SoundCloud to set cookies or collect usage data under <a href="https://soundcloud.com/pages/privacy" target="_blank" rel="noopener">SoundCloud's privacy policy</a>.</p>
         <p>If you enable Catbox, the Catbox player appears on Catbox track pages. Catbox streams audio directly from files.catbox.moe. If you do not enable a host, no player from that host is loaded.</p>
+        <p>Internet Archive, Vimeo and YouTube are used only for video. Vimeo embeds use <code>dnt=1</code> and YouTube embeds use <code>youtube-nocookie.com</code>. No video iframe is created until you press play.</p>
     </section>
 
     <section>
@@ -79,7 +81,7 @@
 
     <section>
         <h2>External links</h2>
-        <p>Links to Spotify, Steam, YouTube, TikTok, Instagram, RateYourMusic, LinkedIn, Xbox and other sites open only when you click them. Those sites have their own privacy policies and may collect data once you arrive. Apart from the optional SoundCloud player described above, this site does not load their players, fonts, icons or widgets.</p>
+        <p>Links to Spotify, Steam, YouTube, TikTok, Instagram, RateYourMusic, LinkedIn, Xbox and other sites open only when you click them. Those sites have their own privacy policies and may collect data once you arrive. Apart from the optional media players described above, this site does not load their players, fonts, icons or widgets.</p>
     </section>
 
     <section>
@@ -91,7 +93,7 @@
         <h2>Your choices</h2>
         <ul>
             <li>Clear <code>dm-mode</code> or <code>dm-player-hosts</code> through your browser's site-data controls.</li>
-            <li>Turn both hosts off in the <a href="../../index.html#player-settings">Player settings</a> section on the home page.</li>
+            <li>Turn all media hosts off in the Media settings drawer or the <a href="../../index.html#player-settings">Media settings</a> section on the home page.</li>
             <li>Use the site without JavaScript; the pages remain readable, but search will not run. The privacy link remains in the footer.</li>
             <li>Contact me through the public routes on the <a href="../../contact/index.html">contact page</a> if you have a question about this notice.</li>
         </ul>
@@ -108,6 +110,7 @@
     <p class="footer-privacy">No cookies or tracking by default.</p>
 </footer>
 <script src="../../assets/theme.js?v=4" defer></script>
-<script src="../../assets/site-ui.js" defer></script>
+<script src="../../assets/site-ui.js?v=3" defer></script>
+<script src="../../assets/player-prefs.js?v=3" defer></script>
 </body>
 </html>

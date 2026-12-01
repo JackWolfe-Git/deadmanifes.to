@@ -1,4 +1,4 @@
-/* deadmanifesto — lightweight same-origin page router
+/* deadmanifesto - lightweight same-origin page router
    Swaps <main> only so the persistent audio player keeps playing.
    No cookies, no tracking, no storage. */
 (function () {
@@ -263,7 +263,14 @@
         currentMain.replaceWith(nextMain);
         currentMain = nextMain;
 
+        var keepClasses = ['dm-admin-active'];
+        var previousClasses = document.body.className.split(/\s+/);
         document.body.className = nextDocument.body.className || '';
+        keepClasses.forEach(function (name) {
+            if (previousClasses.indexOf(name) !== -1) {
+                document.body.classList.add(name);
+            }
+        });
         if (document.querySelector('[data-audio-player]:not([data-idle="true"])')) {
             document.body.classList.add('has-audio-player');
         }
@@ -277,10 +284,12 @@
             window.history.replaceState({ pjax: true }, '', targetUrl.href);
         }
 
-        if (window.SiteAudio && typeof window.SiteAudio.syncFromDocument === 'function') {
+        var nextPlayer = nextDocument.querySelector('[data-audio-player]:not([data-idle="true"])');
+        var syncTrack = Boolean(options.track) || Boolean(nextPlayer);
+        if (syncTrack && window.SiteAudio && typeof window.SiteAudio.syncFromDocument === 'function') {
             window.SiteAudio.syncFromDocument(nextDocument, targetUrl.href, {
                 play: options.play,
-                track: Boolean(options.track),
+                track: true,
                 fromAutoplay: Boolean(options.fromAutoplay)
             });
         }

@@ -1,8 +1,8 @@
 # deadmanifesto ? running triage
 
-Updated: 16 November 2026
-Preview: `http://127.0.0.1:8765/` (running)
-0.2.23-0.2.25 shipped as `dc8d060` and pushed to `origin/main`; live Pages verification passed on Ginger Deadman, deadmanifesto, Listen and Obliviability. 0.2.26-0.2.27 are committed together; Pages verification is pending. Last link check: 3,878 links, 0 missing. 149 HTML pages: 13 indexable, 136 `noindex`; sitemap tree shows 123 live routes.
+Updated: 29 November 2026
+Preview: `py -3 manage.py --no-browser` at `http://127.0.0.1:8000/` (local only)
+0.2.23-0.2.25 shipped as `dc8d060` and pushed to `origin/main`; live Pages verification passed on Ginger Deadman, deadmanifesto, Listen and Obliviability. 0.2.26-0.2.28 are local-only and not committed or pushed. The 0.3.0-0.3.2 media round is local-only too. Last link check: 144 HTML pages, 0 missing local links, 0 structure errors, 0 duplicate IDs and 0 saved admin overlay references; playlist JSON, search index and feed XML are clean. Only 13 pages are indexable and the rest are `noindex`.
 
 ## P0 ? ship integrity
 
@@ -46,6 +46,13 @@ Preview: `http://127.0.0.1:8765/` (running)
 
 ## Done this pass
 
+- 0.3.0-0.3.2 local media round: unified Catbox, SoundCloud, Internet Archive, Vimeo and YouTube behind `dm-player-hosts` and the global Media drawer; added version selection, cross-tab one-at-a-time playback, audio-player sync on in-page navigation, and cross-project "Also appears on" covers on the Java track pages.
+- Reordered Listen: Flips (Club Foot, Flips, Flips 2) first, then tapes newest-first and oxox last. Removed literal and entity em dashes plus mojibake across the HTML, CSS, JS, JSON, Markdown and XML.
+- Kept the local `manage.py` admin overlay out of saved HTML and fixed its dynamic top offset on desktop, mobile and router navigation so the colour buttons stay visible.
+- Verified 0.3.2 locally: 144 HTML pages, 0 missing local links, 0 structure errors, 0 duplicate IDs, 0 saved admin overlay references; JSON, XML and Unicode scans clean. Browser-tested colour switching, router navigation, global drawer, 404 drawer, audio play/version selection and cross-tab pause coordination.
+- Added Proven Use Cases to Career: six `[SHIPPED]` cards and three `[R&D]` cards with Problem, Stack and Result fields, status badges and responsive theme-aware styling. Linked the section from the deadmanifesto hub and updated search, changelog, RSS, content map and `style.css?v=20`.
+- Added the local-only `manage.py` control panel: in-memory admin overlay, click-to-edit headings/paragraphs/cards, add use case, add audio track, Obsidian lyric sync, diff preview, push and emergency revert. It binds to `127.0.0.1:8000`, is ignored by Git and is never written into saved HTML.
+- Verified 0.2.28 locally: `py_compile`, `--check`, admin overlay browser interaction, API endpoints, 149-page HTML structure, local links, playlist JSON, search index and feed XML. Obsidian dry-run found three pages ready to sync; no lyrics were written.
 - Added the GDM mark to the Ginger Deadman page below Start here and above the poem; replaced it with a transparent 1861x534 asset tuned for dark, light and orange modes. style.css is now v17.
 - Split the deadmanifesto hub into Artists (Ginger Deadman only) and Explore (manifesto plus About sub-sections).
 - Credited Denial and Unreal to oxox and marked Obliviability as the first Ginger Deadman album across Listen, release pages and track pages.
@@ -95,7 +102,7 @@ Updated: 10 November 2026
 
 ## Triage
 
-### P1 — public visual gaps
+### P1 - public visual gaps
 
 - Home hero splash, 8:3.
 - Artist portrait, 3:4, used on Ginger Deadman and the EPK.
@@ -103,15 +110,15 @@ Updated: 10 November 2026
 - Open Graph share card, 1200×630.
 - Apple touch icon, 180×180.
 - Optimise the oversized covers before adding more art:
-  - `club-foot.png` — 2000×2000, 3.3 MB.
-  - `obsolescence.png` — 1000×1000, 1.2 MB.
+  - `club-foot.png` - 2000×2000, 3.3 MB.
+  - `obsolescence.png` - 1000×1000, 1.2 MB.
 
-### P2 — gallery
+### P2 - gallery
 
 - Outfits, gigs, food, wildlife, urban and nature stay dark and `noindex` until images exist.
 - Do not publish empty frames.
 
-### P3 — held-back release art
+### P3 - held-back release art
 
 - Covers for the six held-back releases.
 - These can wait until the releases are restored and their metadata is confirmed.

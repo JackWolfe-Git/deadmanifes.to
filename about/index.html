@@ -7,17 +7,17 @@
 <link rel="canonical" href="https://jackwolfe-git.github.io/deadmanifes.to/about/">
 <meta property="og:site_name" content="deadmanifesto">
 <meta property="og:type" content="website">
-<meta property="og:title" content="About — deadmanifesto">
+<meta property="og:title" content="About - deadmanifesto">
 <meta property="og:description" content="About deadmanifesto: disclaimer, changelog, tools, site structure and privacy.">
 <meta property="og:url" content="https://jackwolfe-git.github.io/deadmanifes.to/about/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="About — deadmanifesto">
+<meta name="twitter:title" content="About - deadmanifesto">
 <meta name="twitter:description" content="About deadmanifesto: disclaimer, changelog, tools, site structure and privacy.">
 <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
 <meta name="theme-color" content="#000000">
-<title>About — deadmanifesto</title>
-<link rel="stylesheet" href="../style.css?v=19">
+<title>About - deadmanifesto</title>
+<link rel="stylesheet" href="../style.css?v=22">
 <link rel="alternate" type="application/rss+xml" title="deadmanifesto changelog" href="https://jackwolfe-git.github.io/deadmanifes.to/feed.xml">
 </head>
 <body id="top">
@@ -93,6 +93,22 @@
         <details open>
             <summary>November 2026</summary>
             <details open>
+                <summary>29</summary>
+                <p class="changelog-model">Model: DeepSeek V4.1 Flash Free</p>
+                <ul>
+                    <li>0.3.2 - reorder Listen: Flips first, then tapes newest-first with oxox last; clean up leftover em dashes and mojibake across the site</li>
+                    <li>0.3.1 - add cross-tab one-at-a-time playback, sync the audio player on in-page navigation, and add "Also appears on" album covers to tracks that span projects</li>
+                    <li>0.3.0 - unify Catbox, SoundCloud, Internet Archive, Vimeo and YouTube behind one Media settings drawer and the <code>dm-player-hosts</code> permission, with no third-party request before the host is enabled and play is pressed</li>
+                </ul>
+            </details>
+            <details>
+                <summary>17</summary>
+                <p class="changelog-model">Model: DeepSeek V4.1 Flash Free</p>
+                <ul>
+                    <li>0.2.28 - add Proven Use Cases to Career, split into shipped and R&amp;D groups with status badges and problem/stack/result cards, and link the section from the deadmanifesto hub</li>
+                </ul>
+            </details>
+            <details>
                 <summary>16</summary>
                 <p class="changelog-model">Model: DeepSeek V4.1 Flash Free</p>
                 <ul>
@@ -218,7 +234,7 @@
             <li>0.0.60 - add a robots-style page describing site purpose, structure and maintenance rules; link it from the primary nav under Changelog</li>
             <li>0.0.59 - adopt this versioning convention and keep the changelog updated as we go</li>
             <li>0.0.58 - remove the lyrics-archive display spec + release-order TODO from the music page</li>
-            <li>0.0.57 - globally fix mojibake (—, ??????) to proper em dashes</li>
+            <li>0.0.57 - globally fix mojibake ( - , ??????) to proper em dashes</li>
             <li>0.0.56 - strip the button text from the theme swatches for a permanent colour-only indicator</li>
             <li>0.0.55 - add body padding so the mode boxes never overlap page text</li>
             <li>0.0.54 - reposition the mode notice into the top corner</li>
@@ -285,7 +301,7 @@
     </section>
     <section id="planning">
         <h3>Planning phase</h3>
-        <p>The current pass is the 0.2.25 artist and catalogue round: add the GDM mark to Ginger Deadman, split the deadmanifesto hub into Artists and Explore, credit Denial and Unreal to oxox, and mark Obliviability as the first Ginger Deadman album. Release and track pages stay <code>noindex</code> until their lyrics, credits and streaming links are complete.</p>
+        <p>The current pass is the 0.3.2 media round: unify host permissions in one Media settings drawer, add track version selection and cross-project album links, sync playback across tabs, and tidy the Listen order and site text. Release and track pages stay <code>noindex</code> until their lyrics, credits and streaming links are complete.</p>
         <p>The next pass is audio wiring, hardware and gallery assets, remaining lyrics and the final device pass. New audio will only be added when the files or stable hosted URLs are ready.</p>
     </section>
 
@@ -299,59 +315,59 @@
     <section>
         <h3>Public structure</h3>
         <ul>
-            <li><code>index.html</code> — Splash</li>
-            <li><code>music/index.html</code> — Discography, Spotify profile link and cover slots</li>
+            <li><code>index.html</code> - Splash</li>
+            <li><code>music/index.html</code> - Discography, Spotify profile link and cover slots</li>
             <li><code>music/albums/*/index.html</code> ? 9 release pages, linked from Listen and <code>noindex</code> until credits, lyrics and streaming links are complete</li>
             <li><code>music/albums/*/*/index.html</code> ? 99 track pages, linked from their releases and <code>noindex</code> until lyrics and credits arrive</li>
-            <li><code>ginger-deadman/index.html</code> — Artist profile</li>
-            <li><code>ginger-deadman/about/index.html</code> — About and identity</li>
-            <li><code>ginger-deadman/about/bio/index.html</code> — Artist biography</li>
+            <li><code>ginger-deadman/index.html</code> - Artist profile</li>
+            <li><code>ginger-deadman/about/index.html</code> - About and identity</li>
+            <li><code>ginger-deadman/about/bio/index.html</code> - Artist biography</li>
             <li><code>deadmanifesto/index.html</code> - Artists and Explore hub</li>
-            <li><code>deadmanifesto/manifesto/index.html</code> — Manifesto and AI credits</li>
-            <li><code>deadmanifesto/career/index.html</code> — Game credits, cover art and professional history</li>
-            <li><code>contact/index.html</code> — Contact links, LinkedIn, Steam, Xbox, PlayStation, EA, RSS and email placeholder</li>
-            <li><code>about/index.html</code> — About, disclaimer, changelog and robots</li>
-            <li><code>about/tools/index.html</code> — LLMs, workspaces, AI-assisted, hardware and traditional tools</li>
-            <li><code>about/privacy/index.html</code> — Privacy notice</li>
-            <li><code>about/index.html#changelog</code> — Changelog</li>
-            <li><code>about/index.html#robots</code> — This page</li>
-            <li><code>search/index.html</code> — Local search results page</li>
+            <li><code>deadmanifesto/manifesto/index.html</code> - Manifesto and AI credits</li>
+            <li><code>deadmanifesto/career/index.html</code> - Game credits, cover art and professional history</li>
+            <li><code>contact/index.html</code> - Contact links, LinkedIn, Steam, Xbox, PlayStation, EA, RSS and email placeholder</li>
+            <li><code>about/index.html</code> - About, disclaimer, changelog and robots</li>
+            <li><code>about/tools/index.html</code> - LLMs, workspaces, AI-assisted, hardware and traditional tools</li>
+            <li><code>about/privacy/index.html</code> - Privacy notice</li>
+            <li><code>about/index.html#changelog</code> - Changelog</li>
+            <li><code>about/index.html#robots</code> - This page</li>
+            <li><code>search/index.html</code> - Local search results page</li>
         </ul>
         <p>Held back and unlinked from the main menu: editorial, service and gallery templates. Lyric and track pages are linked from their albums but remain <code>noindex</code> while lyrics, credits and remaining metadata are completed. Held-back project templates are omitted from the human sitemap.</p>
         <p>Six further release and collaboration templates are also held back and unlinked. They are marked <code>noindex</code>, kept for future plans and omitted from the human sitemap.</p>
-        <p>Career carries the four verified game covers and credits, six redacted placeholders and the full professional history. Contact carries the SoundCloud profiles, Steam profile link and Xbox, PlayStation and EA username cards. Music carries the Tapes and Flips releases, their track pages and a Spotify profile link: oxox, mainframe, Denial, Unreal, Obliviability, Obsolescence, Club Foot, Flips and Flips 2. Catbox streams are live on Flips, Obliviability and Obsolescence; Catbox and SoundCloud players are off until enabled in Player settings on the home page. Release and track pages remain excluded from search, RSS and <code>sitemap.xml</code> until their metadata is complete.</p>
+        <p>Career carries the four verified game covers and credits, six redacted placeholders and the full professional history. Contact carries the SoundCloud profiles, Steam profile link and Xbox, PlayStation and EA username cards. Music carries the Tapes and Flips releases, their track pages and a Spotify profile link: oxox, mainframe, Denial, Unreal, Obliviability, Obsolescence, Club Foot, Flips and Flips 2. Catbox streams are live on Flips, Obliviability and Obsolescence; media players are off until enabled in Media settings on the home page. Release and track pages remain excluded from search, RSS and <code>sitemap.xml</code> until their metadata is complete.</p>
     </section>
 
     <section>
         <h3>Site files</h3>
         <ul>
-            <li><code>404.html</code> — Not-found page</li>
-            <li><code>robots.txt</code> — Crawl policy and sitemap pointer</li>
-            <li><code>sitemap.xml</code> — Public URL index</li>
-            <li><code>sitemap/</code> — Generated current-route tree</li>
-            <li><code>feed.xml</code> — Changelog RSS feed</li>
-            <li><code>search-index.json</code> — Static local search index</li>
+            <li><code>404.html</code> - Not-found page</li>
+            <li><code>robots.txt</code> - Crawl policy and sitemap pointer</li>
+            <li><code>sitemap.xml</code> - Public URL index</li>
+            <li><code>sitemap/</code> - Generated current-route tree</li>
+            <li><code>feed.xml</code> - Changelog RSS feed</li>
+            <li><code>search-index.json</code> - Static local search index</li>
         </ul>
     </section>
 
     <section>
         <h3>Assets &amp; data</h3>
         <ul>
-            <li><code>style.css</code> — single shared stylesheet, dark/light/orange mode rules, mobile breakpoints, image slots, album/game cards, search, footer links and print styles</li>
-            <li><code>assets/theme.js</code> — theme mode persistence + notice</li>
-            <li><code>assets/site-ui.js</code> — header search control, dynamic age and print button</li>
-            <li><code>assets/search.js</code> — local search results renderer</li>
-            <li><code>assets/fonts/</code> — self-hosted Fragment Mono and its OFL licence</li>
-            <li><code>assets/images/</code> — local SVG icons, image slots, game covers, the 404 WIP image and the favicon; local album covers; artist portrait to follow</li>
-            <li><code>content.md</code> — editorial map, asset ledger and hold list (not a copy source)</li>
-            <li><code>PLAN.md</code> — launch-prep work queue and decisions</li>
+            <li><code>style.css</code> - single shared stylesheet, dark/light/orange mode rules, mobile breakpoints, image slots, album/game cards, search, footer links and print styles</li>
+            <li><code>assets/theme.js</code> - theme mode persistence + notice</li>
+            <li><code>assets/site-ui.js</code> - header search control, dynamic age and print button</li>
+            <li><code>assets/search.js</code> - local search results renderer</li>
+            <li><code>assets/fonts/</code> - self-hosted Fragment Mono and its OFL licence</li>
+            <li><code>assets/images/</code> - local SVG icons, image slots, game covers, the 404 WIP image and the favicon; local album covers; artist portrait to follow</li>
+            <li><code>content.md</code> - editorial map, asset ledger and hold list (not a copy source)</li>
+            <li><code>PLAN.md</code> - launch-prep work queue and decisions</li>
         </ul>
-        <p>No analytics, cookies, tracking pixels or third-party embeds by default. Catbox and SoundCloud players are opt-in from the home page; SoundCloud still loads only after you press play. Browser storage is limited to the theme and audio-host preferences. GitHub Pages hosting logs are disclosed on the <a href="privacy/index.html">privacy page</a>.</p>
+        <p>No analytics, cookies, tracking pixels or third-party embeds by default. Media players are opt-in from the global Media settings drawer or the home page; players still load only after you press play. Browser storage is limited to the theme, media-host preferences and a short-lived playback marker. GitHub Pages hosting logs are disclosed on the <a href="privacy/index.html">privacy page</a>.</p>
     </section>
 
     <section>
         <h3>Maintenance rule</h3>
-        <p>Any structural change — a new page, removed page, moved section, new global asset or persistent setting — is reflected here immediately, with a matching entry in <code>/about/#changelog</code>. Public structure and the held-back list are updated together. Public pages carry a canonical URL, description, Open Graph/Twitter tags and a page-level H1. The <code>0.1.x</code> line covered launch preparation; the current interaction pass is <code>0.2.x</code>, and public launch is <code>1.0.0</code>.</p>
+        <p>Any structural change - a new page, removed page, moved section, new global asset or persistent setting - is reflected here immediately, with a matching entry in <code>/about/#changelog</code>. Public structure and the held-back list are updated together. Public pages carry a canonical URL, description, Open Graph/Twitter tags and a page-level H1. The <code>0.1.x</code> line covered launch preparation; the current interaction pass is <code>0.2.x</code>, and public launch is <code>1.0.0</code>.</p>
     </section>
     </section>
 
@@ -362,6 +378,7 @@
     <p class="footer-privacy">No cookies or tracking by default.</p>
 </footer>
 <script src="../assets/theme.js?v=4" defer></script>
-<script src="../assets/site-ui.js" defer></script>
+<script src="../assets/site-ui.js?v=3" defer></script>
+<script src="../assets/player-prefs.js?v=3" defer></script>
 </body>
 </html>

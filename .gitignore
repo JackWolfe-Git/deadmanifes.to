@@ -1,0 +1,4 @@
+# Local-only management tool. Never deploy this to GitHub Pages.
+manage.py
+__pycache__/
+*.py[cod]

@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Career credits, game cover art and professional background for Ginger Deadman across game QA, production and creative work.">
+<meta name="description" content="Career credits, game cover art, professional background and proven technical use cases for Ginger Deadman across game QA, production and creative work.">
 <link rel="canonical" href="https://jackwolfe-git.github.io/deadmanifes.to/deadmanifesto/career/">
 <meta property="og:site_name" content="deadmanifesto">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Career — deadmanifesto">
-<meta property="og:description" content="Career credits, game cover art and professional background for Ginger Deadman across game QA, production and creative work.">
+<meta property="og:title" content="Career - deadmanifesto">
+<meta property="og:description" content="Career credits, game cover art, professional background and proven technical use cases for Ginger Deadman across game QA, production and creative work.">
 <meta property="og:url" content="https://jackwolfe-git.github.io/deadmanifes.to/deadmanifesto/career/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Career — deadmanifesto">
-<meta name="twitter:description" content="Career credits, game cover art and professional background for Ginger Deadman across game QA, production and creative work.">
+<meta name="twitter:title" content="Career - deadmanifesto">
+<meta name="twitter:description" content="Career credits, game cover art, professional background and proven technical use cases for Ginger Deadman across game QA, production and creative work.">
 <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
 <meta name="theme-color" content="#000000">
-<title>Career — deadmanifesto</title>
-<link rel="stylesheet" href="../../style.css?v=19">
+<title>Career - deadmanifesto</title>
+<link rel="stylesheet" href="../../style.css?v=22">
 <link rel="alternate" type="application/rss+xml" title="deadmanifesto changelog" href="https://jackwolfe-git.github.io/deadmanifes.to/feed.xml">
 </head>
 <body id="top">
@@ -41,7 +41,7 @@
 <main>
     <p><a href="../index.html">← Back to deadmanifesto</a></p>
     <h1>Career</h1>
-    <p class="lede">Game QA, production and creative work, with selected credits and the full professional history.</p>
+    <p class="lede">Game QA, production and creative work, with selected credits, the full professional history and proven technical use cases.</p>
 
     <section>
         <h2>Game Credits</h2>
@@ -113,6 +113,102 @@
         </ul>
     </section>
 
+    <section id="proven-use-cases">
+        <h2>Proven Use Cases</h2>
+        <p class="lede">Selected systems built and run in production, plus current R&amp;D threads. Each entry states the problem, the stack and the result.</p>
+
+        <h3 class="use-case-group-title">Shipped</h3>
+        <div class="use-case-grid" data-use-case-grid="SHIPPED">
+            <article class="use-case-card" data-use-case-id="self-hosted-zero-bloat-web-architecture">
+                <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
+                <h4>Self-Hosted Zero-Bloat Web Architecture (<span class="nowrap">deadmanifes.to</span>)</h4>
+                <dl class="use-case-meta">
+                    <dt>Problem</dt><dd>The portfolio needed to publish music, lyrics and press without a CMS, build step, cookie banner or third-party page weight.</dd>
+                    <dt>Stack</dt><dd>Hand-written HTML, CSS and vanilla JS; GitHub Pages; cookie-free HTML5 audio; read-only tracklist drawer; Obsidian-to-HTML lyric sync.</dd>
+                    <dt>Result</dt><dd>A fast, indexable static site with no cookies or tracking, clean version control and a repeatable local editing loop.</dd>
+                </dl>
+            </article>
+            <article class="use-case-card" data-use-case-id="multi-model-agentic-cli-workflows">
+                <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
+                <h4>Multi-Model Agentic CLI Workflows (GDM-Vidya / OpenCode)</h4>
+                <dl class="use-case-meta">
+                    <dt>Problem</dt><dd>Solo development was bottlenecked by IDE context switching and the blind spots of relying on one model.</dd>
+                    <dt>Stack</dt><dd>OpenCode CLI, architect/worker model pairing, WSL2, repo-aware prompts and scripted audits.</dd>
+                    <dt>Result</dt><dd>Faster scaffolding and review loops, parallel investigation and no IDE lock-in.</dd>
+                </dl>
+            </article>
+            <article class="use-case-card" data-use-case-id="local-first-ai-private-search-stack">
+                <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
+                <h4>Local-First AI &amp; Private Search Stack</h4>
+                <dl class="use-case-meta">
+                    <dt>Problem</dt><dd>Sensitive prompts and research should not depend on external APIs or opaque search results.</dd>
+                    <dt>Stack</dt><dd>KoboldCpp, Jan, ComfyUI, containerized SearXNG and Docker.</dd>
+                    <dt>Result</dt><dd>Private local inference, image generation and meta-search for day-to-day work without cloud dependency.</dd>
+                </dl>
+            </article>
+            <article class="use-case-card" data-use-case-id="automated-visual-regression-qa-tooling">
+                <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
+                <h4>Automated Visual Regression &amp; QA Tooling</h4>
+                <dl class="use-case-meta">
+                    <dt>Problem</dt><dd>Manual regression checks across builds and platforms were slow and easy to miss.</dd>
+                    <dt>Stack</dt><dd>Visual regression pipelines, TestRail/Jira suite architecture and custom Slack workflow automation.</dd>
+                    <dt>Result</dt><dd>Repeatable coverage, faster triage and fewer escaped visual defects.</dd>
+                </dl>
+            </article>
+            <article class="use-case-card" data-use-case-id="hardware-debloating-custom-os-environments">
+                <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
+                <h4>Hardware Debloating &amp; Custom OS Environments</h4>
+                <dl class="use-case-meta">
+                    <dt>Problem</dt><dd>Stock Android TV and mobile devices shipped with telemetry, bloat and inflexible input.</dd>
+                    <dt>Stack</dt><dd>Wireless ADB, telemetry removal, Key Mapper, MacroDroid and custom device profiles.</dd>
+                    <dt>Result</dt><dd>Leaner, quieter devices with remapped controls and automated routines.</dd>
+                </dl>
+            </article>
+            <article class="use-case-card" data-use-case-id="audio-visual-single-take-creative-systems">
+                <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
+                <h4>Audio-Visual &amp; Single-Take Creative Systems</h4>
+                <dl class="use-case-meta">
+                    <dt>Problem</dt><dd>Live performance ideas were split between hardware, DAW and reactive visuals.</dd>
+                    <dt>Stack</dt><dd>Waldorf Blofeld, Ableton Live, TouchDesigner and an unedited single-take performance archive.</dd>
+                    <dt>Result</dt><dd>A repeatable audio-visual practice and a documented record of live takes.</dd>
+                </dl>
+            </article>
+            <!-- dm-use-case-end:SHIPPED -->
+        </div>
+
+        <h3 class="use-case-group-title">R&amp;D</h3>
+        <div class="use-case-grid" data-use-case-grid="R&amp;D">
+            <article class="use-case-card" data-use-case-id="b2b-ai-workflow-automation">
+                <p class="use-case-badge use-case-badge-rnd">[R&amp;D]</p>
+                <h4>B2B AI Workflow Automation</h4>
+                <dl class="use-case-meta">
+                    <dt>Problem</dt><dd>Small businesses lose hours to repetitive intake, triage and reporting.</dd>
+                    <dt>Stack</dt><dd>Local/private LLM pipelines, structured forms, deterministic automation and human review.</dd>
+                    <dt>Result</dt><dd>Prototype scope: low-overhead assistants that remove operational bottlenecks without cloud lock-in.</dd>
+                </dl>
+            </article>
+            <article class="use-case-card" data-use-case-id="automated-secondary-market-arbitrage">
+                <p class="use-case-badge use-case-badge-rnd">[R&amp;D]</p>
+                <h4>Automated Secondary-Market Arbitrage</h4>
+                <dl class="use-case-meta">
+                    <dt>Problem</dt><dd>Resale pricing is noisy and manual comps miss margin after fees and shipping.</dd>
+                    <dt>Stack</dt><dd>Listing data feeds, valuation rules, price tracking and alerting.</dd>
+                    <dt>Result</dt><dd>Research scope: data-driven buy/sell signals with transparent margin assumptions.</dd>
+                </dl>
+            </article>
+            <article class="use-case-card" data-use-case-id="static-recompilation-wasm-game-ports">
+                <p class="use-case-badge use-case-badge-rnd">[R&amp;D]</p>
+                <h4>Static Recompilation &amp; WASM Game Ports</h4>
+                <dl class="use-case-meta">
+                    <dt>Problem</dt><dd>Legacy titles are trapped on ageing hardware and closed runtimes.</dd>
+                    <dt>Stack</dt><dd>ReSkate, skate3recomp, WebAssembly and browser input/audio experiments.</dd>
+                    <dt>Result</dt><dd>R&amp;D scope: playable browser ports and a reusable static-recompilation workflow.</dd>
+                </dl>
+            </article>
+            <!-- dm-use-case-end:R&D -->
+        </div>
+    </section>
+
     <section>
         <article class="social-card">
             <a href="https://www.linkedin.com/in/jackwolfeQA" target="_blank" rel="noopener">
@@ -136,6 +232,7 @@
     <p class="footer-privacy">No cookies or tracking by default.</p>
 </footer>
 <script src="../../assets/theme.js?v=4" defer></script>
-<script src="../../assets/site-ui.js" defer></script>
+<script src="../../assets/site-ui.js?v=3" defer></script>
+<script src="../../assets/player-prefs.js?v=3" defer></script>
 </body>
 </html>

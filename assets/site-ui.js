@@ -82,6 +82,144 @@
         });
     }
 
+    function mediaHostMarkup(host, kind, label, description) {
+        return '<button class="media-settings-host" type="button" role="switch" aria-checked="false" data-player-host="' + host + '">' +
+            '<span class="media-settings-host-copy">' +
+            '<span class="media-settings-host-kicker">' + kind + '</span>' +
+            '<strong>' + label + '</strong>' +
+            '<span>' + description + '</span>' +
+            '</span>' +
+            '<span class="media-settings-host-state" data-player-host-state>Off</span>' +
+            '</button>';
+    }
+
+    function injectMediaSettings() {
+        var bar = document.querySelector('.site-bar');
+        if (bar && !bar.querySelector('[data-media-settings-open]')) {
+            var openButton = make('button', 'bar-btn bar-media-settings', 'Media');
+            openButton.type = 'button';
+            openButton.setAttribute('data-media-settings-open', '');
+            openButton.setAttribute('aria-haspopup', 'dialog');
+            openButton.setAttribute('aria-controls', 'media-settings-dialog');
+            var right = bar.querySelector('.bar-right');
+            if (right) {
+                right.insertBefore(openButton, right.firstChild);
+            } else {
+                bar.appendChild(openButton);
+            }
+        }
+
+        if (!document.querySelector('link[data-media-settings-css]')) {
+            var styles = document.createElement('link');
+            styles.rel = 'stylesheet';
+            styles.href = base + 'assets/media-settings.css?v=2';
+            styles.setAttribute('data-media-settings-css', '');
+            document.head.appendChild(styles);
+        }
+
+        if (document.querySelector('[data-media-settings-dialog]')) {
+            return;
+        }
+
+        var dialog = document.createElement('dialog');
+        dialog.className = 'media-settings-dialog';
+        dialog.id = 'media-settings-dialog';
+        dialog.setAttribute('data-media-settings-dialog', '');
+        dialog.setAttribute('aria-labelledby', 'media-settings-title');
+        dialog.innerHTML = '<div class="media-settings-shell">' +
+            '<div class="media-settings-head">' +
+            '<div>' +
+            '<p class="media-settings-kicker">Global permissions</p>' +
+            '<h2 id="media-settings-title">Media settings</h2>' +
+            '</div>' +
+            '<button class="media-settings-close" type="button" data-media-settings-close aria-label="Close media settings">' +
+            '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6 6 18"></path></svg>' +
+            '</button>' +
+            '</div>' +
+            '<p class="media-settings-lede">Choose which hosts this site may contact. Everything is off by default. Enabling a host does not load a player; you still press play on each track or video.</p>' +
+            '<button class="bar-btn media-settings-accept" type="button" data-player-accept-all>Accept all</button>' +
+            '<div class="media-settings-list">' +
+            mediaHostMarkup('catbox', 'Audio', 'Catbox', 'Direct MP3 audio for the track player.') +
+            mediaHostMarkup('soundcloud', 'Audio', 'SoundCloud', 'Click-to-load SoundCloud embeds.') +
+            mediaHostMarkup('archive', 'Video', 'Internet Archive', 'Direct video files from archive.org.') +
+            mediaHostMarkup('vimeo', 'Video', 'Vimeo', 'Click-to-load Vimeo embeds.') +
+            mediaHostMarkup('youtube', 'Video', 'YouTube', 'Privacy-enhanced YouTube embeds.') +
+            '</div>' +
+            '<p class="media-settings-status" data-player-settings-status role="status" aria-live="polite">All media hosts are off. No third-party media will load.</p>' +
+            '<div class="media-settings-actions">' +
+            '<button class="bar-btn media-settings-reset" type="button" data-player-settings-reset>Turn all off</button>' +
+            '</div>' +
+            '<p class="media-settings-foot">The site sets no cookies. Third-party hosts may set their own after you enable them and press play.</p>' +
+            '</div>';
+        document.body.appendChild(dialog);
+
+        var lastFocus = null;
+
+        function open(host) {
+            if (window.SitePlayerPrefs && typeof window.SitePlayerPrefs.refresh === 'function') {
+                window.SitePlayerPrefs.refresh();
+            }
+            lastFocus = document.activeElement;
+            if (typeof dialog.showModal === 'function') {
+                if (!dialog.open) {
+                    dialog.showModal();
+                }
+            } else {
+                dialog.setAttribute('open', '');
+                dialog.classList.add('is-fallback-open');
+            }
+            document.body.classList.add('media-settings-open');
+            var target = host
+                ? dialog.querySelector('[data-player-host="' + host + '"]')
+                : dialog.querySelector('[data-media-settings-close]');
+            window.requestAnimationFrame(function () {
+                if (target) {
+                    target.focus();
+                }
+            });
+        }
+
+        function close() {
+            if (typeof dialog.close === 'function' && dialog.open) {
+                dialog.close();
+            } else {
+                dialog.removeAttribute('open');
+                dialog.classList.remove('is-fallback-open');
+            }
+            document.body.classList.remove('media-settings-open');
+            if (lastFocus && typeof lastFocus.focus === 'function') {
+                lastFocus.focus();
+            }
+        }
+
+        dialog.addEventListener('click', function (event) {
+            if (event.target === dialog) {
+                close();
+            }
+        });
+
+        dialog.querySelector('[data-media-settings-close]').addEventListener('click', close);
+
+        document.addEventListener('click', function (event) {
+            var trigger = event.target.closest('[data-media-settings-open]');
+            if (!trigger) {
+                return;
+            }
+            event.preventDefault();
+            open();
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && dialog.open) {
+                close();
+            }
+        });
+
+        window.SiteUI = window.SiteUI || {};
+        window.SiteUI.openMediaSettings = open;
+        window.SiteUI.closeMediaSettings = close;
+    }
+
     function updateAge() {
         var target = document.querySelector('[data-age]');
         if (!target) { return; }
@@ -129,11 +267,13 @@
 
     function init() {
         injectSearch();
+        injectMediaSettings();
         updateAge();
         wirePrintButtons();
     }
 
-    window.SiteUI = { refresh: init };
+    window.SiteUI = window.SiteUI || {};
+    window.SiteUI.refresh = init;
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);

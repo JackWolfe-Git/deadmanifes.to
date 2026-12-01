@@ -1,11 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>deadmanifesto — changelog</title>
+    <title>deadmanifesto - changelog</title>
     <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
     <description>Shipped changes to deadmanifesto, the artist archive and portfolio of Ginger Deadman.</description>
     <language>en-gb</language>
-    <lastBuildDate>Mon, 16 Nov 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>0.3.2 - Listen order and unicode cleanup</title>
+      <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.3.2</guid>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 +0000</pubDate>
+      <description>Reorders Listen so Flips comes first, followed by tapes newest-first with oxox last. Removes leftover em dashes and mojibake across the site.</description>
+    </item>
+    <item>
+      <title>0.3.1 - cross-tab playback and album links</title>
+      <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.3.1</guid>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 +0000</pubDate>
+      <description>Adds cross-tab one-at-a-time playback, syncs the audio player when navigating between track pages, and adds "Also appears on" album covers to tracks that span projects.</description>
+    </item>
+    <item>
+      <title>0.3.0 - unified media permissions</title>
+      <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.3.0</guid>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 +0000</pubDate>
+      <description>Unifies Catbox, SoundCloud, Internet Archive, Vimeo and YouTube behind one Media settings drawer and the dm-player-hosts permission. No third-party request is made before the host is enabled and play is pressed.</description>
+    </item>
+    <item>
+      <title>0.2.28 - proven use cases</title>
+      <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.2.28</guid>
+      <pubDate>Tue, 17 Nov 2026 12:00:00 +0000</pubDate>
+      <description>Adds Proven Use Cases to Career, split into shipped and R&amp;D groups with status badges and problem/stack/result cards, and links the section from the deadmanifesto hub.</description>
+    </item>
     <item>
       <title>0.2.27 - player host opt-in</title>
       <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
@@ -105,112 +133,112 @@
       <description>Finishes the player pass: removes the scrub-button numerals, makes the mobile seek bar edge-to-edge above the controls, and keeps the exact action popups.</description>
     </item>
     <item>
-      <title>0.2.13 — player controls</title>
+      <title>0.2.13 - player controls</title>
       <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
       <guid isPermaLink="false">deadmanifesto-0.2.13</guid>
       <pubDate>Tue, 10 Nov 2026 12:00:00 +0000</pubDate>
       <description>Adds previous, next, back 10 seconds, forward 10 seconds and mute controls to the player, with clickable seek time, a clock/seconds toggle for both time numbers, tooltips and action popups.</description>
     </item>
     <item>
-      <title>0.2.12 — lyric streaming placeholders</title>
+      <title>0.2.12 - lyric streaming placeholders</title>
       <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
       <guid isPermaLink="false">deadmanifesto-0.2.12</guid>
       <pubDate>Tue, 10 Nov 2026 12:00:00 +0000</pubDate>
       <description>Adds streaming placeholders for YouTube Music, Spotify, YouTube, Tidal, SoundCloud, Apple Music and Amazon to every lyric page with local icons.</description>
     </item>
     <item>
-      <title>0.2.11 — popup tracklist</title>
+      <title>0.2.11 - popup tracklist</title>
       <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
       <guid isPermaLink="false">deadmanifesto-0.2.11</guid>
       <pubDate>Tue, 10 Nov 2026 12:00:00 +0000</pubDate>
       <description>Switches songs from the popup tracklist without changing page, links the album and up-next titles, and adds a Page button for the current track.</description>
     </item>
     <item>
-      <title>0.2.10 — lyric page navigation</title>
+      <title>0.2.10 - lyric page navigation</title>
       <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
       <guid isPermaLink="false">deadmanifesto-0.2.10</guid>
       <pubDate>Tue, 10 Nov 2026 12:00:00 +0000</pubDate>
       <description>Adds top and bottom previous/next navigation to every lyric page and keeps the current song playing across page changes.</description>
     </item>
     <item>
-      <title>0.2.9 — footer links</title>
+      <title>0.2.9 - footer links</title>
       <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
       <guid isPermaLink="false">deadmanifesto-0.2.9</guid>
       <pubDate>Tue, 10 Nov 2026 12:00:00 +0000</pubDate>
       <description>Adds global footer links for Contact, Disclaimer and Privacy above the no-cookies line.</description>
     </item>
     <item>
-      <title>0.2.8 — Tools page</title>
+      <title>0.2.8 - Tools page</title>
       <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
       <guid isPermaLink="false">deadmanifesto-0.2.8</guid>
       <pubDate>Tue, 10 Nov 2026 12:00:00 +0000</pubDate>
       <description>Adds a Tools page under About for language models, AI-assisted tools and traditional digital tools.</description>
     </item>
     <item>
-      <title>0.2.7 — About consolidation</title>
+      <title>0.2.7 - About consolidation</title>
       <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
       <guid isPermaLink="false">deadmanifesto-0.2.7</guid>
       <pubDate>Tue, 10 Nov 2026 12:00:00 +0000</pubDate>
       <description>Combines Disclaimer, Changelog and Robots into one About page and moves Privacy under About.</description>
     </item>
     <item>
-      <title>0.2.6 — album runtimes</title>
+      <title>0.2.6 - album runtimes</title>
       <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
       <guid isPermaLink="false">deadmanifesto-0.2.6</guid>
       <pubDate>Tue, 10 Nov 2026 12:00:00 +0000</pubDate>
       <description>Calculates and shows Flips, Obliviability and Obsolescence runtimes on the Listen page.</description>
     </item>
     <item>
-      <title>0.2.5 — lyric metadata</title>
+      <title>0.2.5 - lyric metadata</title>
       <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
       <guid isPermaLink="false">deadmanifesto-0.2.5</guid>
       <pubDate>Tue, 10 Nov 2026 12:00:00 +0000</pubDate>
       <description>Links every lyric-page artist credit to Ginger Deadman and sets every track type to Experimental.</description>
     </item>
     <item>
-      <title>0.2.4 — changelog housekeeping</title>
+      <title>0.2.4 - changelog housekeeping</title>
       <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
       <guid isPermaLink="false">deadmanifesto-0.2.4</guid>
       <pubDate>Tue, 10 Nov 2026 12:00:00 +0000</pubDate>
       <description>Simplifies the changelog explainer, opens the latest day by default, adds model credits and a planning-phase placeholder.</description>
     </item>
     <item>
-      <title>0.2.3 — poem move</title>
+      <title>0.2.3 - poem move</title>
       <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
       <guid isPermaLink="false">deadmanifesto-0.2.3</guid>
       <pubDate>Tue, 10 Nov 2026 12:00:00 +0000</pubDate>
       <description>Moves the deadmanifesto poem and its reference line to the bottom of the Ginger Deadman page.</description>
     </item>
     <item>
-      <title>0.2.2 — deadmanifesto hub link</title>
+      <title>0.2.2 - deadmanifesto hub link</title>
       <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
       <guid isPermaLink="false">deadmanifesto-0.2.2</guid>
       <pubDate>Tue, 10 Nov 2026 12:00:00 +0000</pubDate>
       <description>Removes the Career link from the deadmanifesto hub.</description>
     </item>
     <item>
-      <title>0.2.1 — Bio reframe</title>
+      <title>0.2.1 - Bio reframe</title>
       <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
       <guid isPermaLink="false">deadmanifesto-0.2.1</guid>
       <pubDate>Tue, 10 Nov 2026 12:00:00 +0000</pubDate>
       <description>Renames EPK to Bio across the site and removes the press quote, photo, credit, contact and print block.</description>
     </item>
     <item>
-      <title>0.1.43 — Bio biography</title>
+      <title>0.1.43 - Bio biography</title>
       <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
       <guid isPermaLink="false">deadmanifesto-0.1.43</guid>
       <pubDate>Tue, 10 Nov 2026 12:00:00 +0000</pubDate>
       <description>Replaces the biography with the Jack Wolfe alias, multimodal practice, open-archive description and professional-inquiry statement.</description>
     </item>
     <item>
-      <title>0.1.42 — Unreal metadata</title>
+      <title>0.1.42 - Unreal metadata</title>
       <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
       <guid isPermaLink="false">deadmanifesto-0.1.42</guid>
       <pubDate>Tue, 10 Nov 2026 12:00:00 +0000</pubDate>
       <description>Removes The Unreal Tapes subtitle and sets Unreal to 2018, Experimental and the literal "x Tracks" count across the album page, Listen card, EPK and search index.</description>
     </item>
     <item>
-      <title>0.1.40 — light-mode platform colours</title>
+      <title>0.1.40 - light-mode platform colours</title>
       <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
       <guid isPermaLink="false">deadmanifesto-0.1.40</guid>
       <pubDate>Tue, 10 Nov 2026 12:00:00 +0000</pubDate>

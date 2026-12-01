@@ -1,0 +1,323 @@
+/* deadmanifesto - global media settings drawer
+   Injected by site-ui.js. Local-only styles; no third-party requests. */
+
+.media-settings-dialog {
+    width: min(720px, calc(100vw - 2rem));
+    max-height: min(88vh, 780px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid #FFFFFF;
+    border-radius: 0;
+    background: #000000;
+    color: #FFFFFF;
+    font-family: 'Fragment Mono', 'Courier New', monospace;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    box-shadow: 0 12px 60px rgba(0, 0, 0, 0.55);
+    overflow: auto;
+}
+
+body[data-mode="light"] .media-settings-dialog {
+    border-color: #000000;
+    background: #FFFFFF;
+    color: #000000;
+}
+
+body[data-mode="orange"] .media-settings-dialog {
+    border-color: #000000;
+    background: #FFA500;
+    color: #000000;
+}
+
+.media-settings-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(2px);
+}
+
+.media-settings-shell {
+    padding: 1rem;
+}
+
+.media-settings-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 0.75rem;
+}
+
+.media-settings-kicker {
+    margin: 0 0 0.2rem;
+    color: #A3A3A3;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+body[data-mode="light"] .media-settings-kicker,
+body[data-mode="orange"] .media-settings-kicker {
+    color: inherit;
+    opacity: 0.72;
+}
+
+.media-settings-head h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.media-settings-close {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.media-settings-close:hover,
+.media-settings-close:focus-visible {
+    background: #FFA500;
+    color: #000000;
+    outline: none;
+}
+
+body[data-mode="orange"] .media-settings-close:hover,
+body[data-mode="orange"] .media-settings-close:focus-visible {
+    background: #000000;
+    color: #FFA500;
+}
+
+.media-settings-close svg {
+    width: 0.9rem;
+    height: 0.9rem;
+}
+
+.media-settings-lede {
+    margin: 0.85rem 0;
+    color: #A3A3A3;
+    font-size: 0.78rem;
+}
+
+body[data-mode="light"] .media-settings-lede,
+body[data-mode="orange"] .media-settings-lede {
+    color: inherit;
+    opacity: 0.78;
+}
+
+.media-settings-accept {
+    width: 100%;
+    border-color: #FFA500 !important;
+    color: #FFA500 !important;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.media-settings-accept:hover,
+.media-settings-accept:focus-visible {
+    background: #FFA500 !important;
+    color: #000000 !important;
+}
+
+body[data-mode="orange"] .media-settings-accept {
+    border-color: #000000 !important;
+    color: #000000 !important;
+}
+
+body[data-mode="orange"] .media-settings-accept:hover,
+body[data-mode="orange"] .media-settings-accept:focus-visible {
+    background: #000000 !important;
+    color: #FFA500 !important;
+}
+
+.media-settings-accept:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.media-settings-list {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0.85rem 0;
+}
+
+.media-settings-host {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 0.7rem 0.75rem;
+    border: 1px solid #4A4A4A;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+body[data-mode="light"] .media-settings-host,
+body[data-mode="orange"] .media-settings-host {
+    border-color: #000000;
+}
+
+.media-settings-host:hover,
+.media-settings-host:focus-visible {
+    border-color: #FFA500;
+    outline: none;
+}
+
+body[data-mode="orange"] .media-settings-host:hover,
+body[data-mode="orange"] .media-settings-host:focus-visible {
+    border-color: #000000;
+    background: rgba(0, 0, 0, 0.08);
+}
+
+.media-settings-host.is-on {
+    border-color: #FFA500;
+    box-shadow: inset 3px 0 0 #FFA500;
+}
+
+body[data-mode="orange"] .media-settings-host.is-on {
+    border-color: #000000;
+    box-shadow: inset 3px 0 0 #000000;
+}
+
+.media-settings-host-copy {
+    display: grid;
+    gap: 0.1rem;
+    min-width: 0;
+}
+
+.media-settings-host-kicker {
+    color: #A3A3A3;
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+body[data-mode="light"] .media-settings-host-kicker,
+body[data-mode="orange"] .media-settings-host-kicker {
+    color: inherit;
+    opacity: 0.7;
+}
+
+.media-settings-host-copy strong {
+    font-size: 0.86rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.media-settings-host-copy > span:last-child {
+    color: #A3A3A3;
+    font-size: 0.72rem;
+}
+
+body[data-mode="light"] .media-settings-host-copy > span:last-child,
+body[data-mode="orange"] .media-settings-host-copy > span:last-child {
+    color: inherit;
+    opacity: 0.72;
+}
+
+.media-settings-host-state {
+    flex: 0 0 auto;
+    min-width: 2.4rem;
+    padding: 0.2rem 0.35rem;
+    border: 1px solid currentColor;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.media-settings-host.is-on .media-settings-host-state {
+    border-color: #FFA500;
+    background: #FFA500;
+    color: #000000;
+}
+
+body[data-mode="orange"] .media-settings-host.is-on .media-settings-host-state {
+    border-color: #000000;
+    background: #000000;
+    color: #FFA500;
+}
+
+.media-settings-status {
+    margin: 0.75rem 0;
+    color: #A3A3A3;
+    font-size: 0.76rem;
+}
+
+body[data-mode="light"] .media-settings-status,
+body[data-mode="orange"] .media-settings-status {
+    color: inherit;
+    opacity: 0.78;
+}
+
+.media-settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.media-settings-reset:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.media-settings-foot {
+    margin: 0.8rem 0 0;
+    padding-top: 0.65rem;
+    border-top: 1px solid #4A4A4A;
+    color: #A3A3A3;
+    font-size: 0.68rem;
+}
+
+body[data-mode="light"] .media-settings-foot,
+body[data-mode="orange"] .media-settings-foot {
+    border-color: #000000;
+    color: inherit;
+    opacity: 0.7;
+}
+
+body.media-settings-open {
+    overflow: hidden;
+}
+
+@media (max-width: 560px) {
+    .media-settings-dialog {
+        width: calc(100vw - 1rem);
+        max-height: calc(100vh - 1rem);
+    }
+
+    .media-settings-shell {
+        padding: 0.75rem;
+    }
+
+    .media-settings-host {
+        align-items: flex-start;
+    }
+}
+
+.bar-right .bar-media-settings {
+    width: auto;
+    min-width: 0;
+    padding: 0 0.45rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    line-height: 20px;
+}
+
+@media (max-width: 560px) {
+    .bar-right .bar-media-settings {
+        padding: 0 0.35rem;
+        font-size: 0.56rem;
+    }
+}
+
