@@ -1,4 +1,4 @@
-/* deadmanifesto wireframe — shared stylesheet
+/* deadmanifesto wireframe - shared stylesheet
    Ultra-minimalist brutalist wireframe. No frameworks. Fragmented Mono is self-hosted. */
 
 @font-face {
@@ -653,13 +653,66 @@ body[data-mode="orange"] .player-settings {
     border-color: #000000;
 }
 
-.player-settings h2 {
-    margin-top: 0;
+.player-settings-head h2 {
+    margin: 0.2rem 0 0;
     text-align: center;
 }
 
-.player-settings > .muted {
+.player-settings-head > .muted {
     text-align: center;
+}
+
+.player-settings-head .eyebrow {
+    text-align: center;
+}
+
+.player-settings-accept-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1rem 0 0.75rem;
+    padding: 0.7rem;
+    border: 1px solid #FFA500;
+}
+
+.player-settings-accept {
+    flex: 0 0 auto;
+    border-color: #FFA500 !important;
+    color: #FFA500 !important;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.player-settings-accept:hover,
+.player-settings-accept:focus-visible {
+    background: #FFA500 !important;
+    color: #000000 !important;
+}
+
+.player-settings-accept:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.player-settings-accept-row .muted {
+    margin: 0;
+    font-size: 0.75rem;
+}
+
+body[data-mode="orange"] .player-settings-accept-row {
+    border-color: #000000;
+}
+
+body[data-mode="orange"] .player-settings-accept {
+    border-color: #000000 !important;
+    color: #000000 !important;
+}
+
+body[data-mode="orange"] .player-settings-accept:hover,
+body[data-mode="orange"] .player-settings-accept:focus-visible {
+    background: #000000 !important;
+    color: #FFA500 !important;
 }
 
 .player-settings-grid {
@@ -672,10 +725,73 @@ body[data-mode="orange"] .player-settings {
 .player-setting {
     display: flex;
     align-items: flex-start;
+    justify-content: space-between;
     gap: 0.75rem;
+    width: 100%;
     padding: 0.75rem;
     border: 1px solid #4A4A4A;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
     cursor: pointer;
+}
+
+.player-setting:hover,
+.player-setting:focus-visible {
+    border-color: #FFA500;
+    outline: none;
+}
+
+.player-setting.is-on {
+    border-color: #FFA500;
+    box-shadow: inset 3px 0 0 #FFA500;
+}
+
+body[data-mode="orange"] .player-setting:hover,
+body[data-mode="orange"] .player-setting:focus-visible,
+body[data-mode="orange"] .player-setting.is-on {
+    border-color: #000000;
+}
+
+body[data-mode="orange"] .player-setting.is-on {
+    box-shadow: inset 3px 0 0 #000000;
+}
+
+.player-setting-kind {
+    color: #A3A3A3;
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+body[data-mode="light"] .player-setting-kind,
+body[data-mode="orange"] .player-setting-kind {
+    color: inherit;
+    opacity: 0.7;
+}
+
+.player-setting-state {
+    flex: 0 0 auto;
+    min-width: 2.4rem;
+    padding: 0.2rem 0.35rem;
+    border: 1px solid currentColor;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.player-setting.is-on .player-setting-state {
+    border-color: #FFA500;
+    background: #FFA500;
+    color: #000000;
+}
+
+body[data-mode="orange"] .player-setting.is-on .player-setting-state {
+    border-color: #000000;
+    background: #000000;
+    color: #FFA500;
 }
 
 body[data-mode="light"] .player-setting,
@@ -727,7 +843,9 @@ body[data-mode="orange"] .player-setting-copy span {
 
 .player-settings-actions {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
+    gap: 0.5rem;
     margin-top: 0.75rem;
 }
 
@@ -1143,7 +1261,7 @@ body[data-mode="orange"] .release-meta {
     }
 }
 
-/* 0.1.6 — search, privacy, identity, album/game templates and print */
+/* 0.1.6 - search, privacy, identity, album/game templates and print */
 
 .visually-hidden {
     position: absolute !important;
@@ -1760,3 +1878,140 @@ body[data-mode="orange"] .search-result-description { color: #000000; }
 
 body[data-mode="light"] .album-cover-slot img { border-color: #CCCCCC; }
 body[data-mode="orange"] .album-cover-slot img { border-color: #000000; }
+
+/* --- Proven use cases --- */
+
+.use-case-group-title {
+    margin-top: 2rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid #333333;
+}
+
+body[data-mode="light"] .use-case-group-title { border-bottom-color: #CCCCCC; }
+body[data-mode="orange"] .use-case-group-title { border-bottom-color: #000000; }
+
+.use-case-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 2rem;
+    text-align: left;
+}
+
+.use-case-card {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 1rem;
+    border: 1px solid #333333;
+    background: transparent;
+}
+
+.use-case-card:hover,
+.use-case-card:focus-within {
+    border-color: #FFA500;
+}
+
+body[data-mode="light"] .use-case-card { border-color: #CCCCCC; }
+body[data-mode="orange"] .use-case-card { border-color: #000000; }
+body[data-mode="light"] .use-case-card:hover,
+body[data-mode="light"] .use-case-card:focus-within { border-color: #8A5200; }
+body[data-mode="orange"] .use-case-card:hover,
+body[data-mode="orange"] .use-case-card:focus-within { border-color: #000000; }
+
+.use-case-badge {
+    align-self: flex-start;
+    margin: 0 0 0.5rem;
+    padding: 0.1rem 0.4rem;
+    border: 1px solid #FFA500;
+    color: #FFA500;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.use-case-badge-shipped {
+    background: #FFA500;
+    color: #000000;
+    border-color: #FFA500;
+}
+
+body[data-mode="orange"] .use-case-badge-shipped {
+    background: #000000;
+    color: #FFA500;
+    border-color: #000000;
+}
+
+body[data-mode="light"] .use-case-badge-rnd {
+    color: #8A5200;
+    border-color: #8A5200;
+}
+
+body[data-mode="orange"] .use-case-badge-rnd {
+    color: #000000;
+    border-color: #000000;
+}
+
+.use-case-card h4 {
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.use-case-meta {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.35rem 0.75rem;
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+.use-case-meta dt {
+    color: #FFA500;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+body[data-mode="light"] .use-case-meta dt { color: #8A5200; }
+body[data-mode="orange"] .use-case-meta dt { color: #000000; }
+
+.use-case-meta dd {
+    margin: 0;
+}
+
+.nowrap { white-space: nowrap; }
+
+@media (max-width: 420px) {
+    .use-case-meta { grid-template-columns: 1fr; gap: 0.15rem; }
+    .use-case-meta dd { margin-bottom: 0.5rem; }
+}
+
+/* Cross-project track links: compact covers under the track details. */
+.track-also-appears {
+    margin-top: 2rem;
+}
+
+.track-also-appears .release-grid {
+    max-width: 380px;
+    margin-top: 0.75rem;
+}
+
+.track-also-appears .release-card {
+    flex-basis: 170px;
+    max-width: 170px;
+}
+
+.track-also-appears .release-card h3 {
+    font-size: 0.85rem;
+}
+
+@media (max-width: 420px) {
+    .track-also-appears .release-card {
+        flex-basis: calc(50% - 0.5rem);
+        max-width: calc(50% - 0.5rem);
+    }
+}

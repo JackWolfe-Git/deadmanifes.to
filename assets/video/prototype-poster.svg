@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Video prototype placeholder</title>
+  <desc id="desc">A black 16 by 9 test card with an orange border and the words Video prototype.</desc>
+  <rect width="1280" height="720" fill="#000000"/>
+  <rect x="24" y="24" width="1232" height="672" fill="none" stroke="#FFA500" stroke-width="4"/>
+  <path d="M0 0h1280v720H0z" fill="none" stroke="#4A4A4A" stroke-width="1" stroke-dasharray="8 12"/>
+  <text x="64" y="120" fill="#FFA500" font-family="Fragment Mono, Courier New, monospace" font-size="28" letter-spacing="6">DEADMANIFESTO / MEDIA PROTOTYPE</text>
+  <text x="64" y="330" fill="#FFFFFF" font-family="Fragment Mono, Courier New, monospace" font-size="92" font-weight="bold" letter-spacing="4">VIDEO</text>
+  <text x="64" y="430" fill="#A3A3A3" font-family="Fragment Mono, Courier New, monospace" font-size="34" letter-spacing="3">16:9 PLACEHOLDER / REPLACE WITH YOUR FILE</text>
+  <text x="64" y="650" fill="#4A4A4A" font-family="Fragment Mono, Courier New, monospace" font-size="22" letter-spacing="4">LOCAL POSTER / NO THIRD-PARTY REQUEST</text>
+</svg>

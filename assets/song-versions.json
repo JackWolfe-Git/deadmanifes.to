@@ -1,0 +1,89 @@
+{
+  "songs": {
+    "java": {
+      "title": "Java",
+      "versions": [
+        {
+          "id": "flips",
+          "label": "Flips",
+          "title": "Java",
+          "project": "Flips",
+          "projectSlug": "flips",
+          "track": 25,
+          "total": 27,
+          "duration": "3:36",
+          "host": "catbox",
+          "src": "https://files.catbox.moe/goa4hy.wav",
+          "page": "music/albums/flips/java/",
+          "note": "2021 / 2022 remaster"
+        },
+        {
+          "id": "obsolescence",
+          "label": "Obsolescence",
+          "title": "Java",
+          "project": "Obsolescence",
+          "projectSlug": "obsolescence",
+          "track": 1,
+          "total": 12,
+          "duration": "3:36",
+          "host": "catbox",
+          "src": "https://files.catbox.moe/goa4hy.wav",
+          "page": "music/albums/obsolescence/java/",
+          "note": "2022"
+        }
+      ]
+    },
+    "hollywood": {
+      "title": "Hollywood",
+      "versions": [
+        {
+          "id": "obliviability",
+          "label": "Obliviability",
+          "title": "Hollywood",
+          "project": "Obliviability",
+          "projectSlug": "obliviability",
+          "track": 2,
+          "total": 14,
+          "duration": "4:33",
+          "host": "catbox",
+          "src": "https://files.catbox.moe/30btny.mp3",
+          "page": "music/albums/obliviability/hollywood/",
+          "note": "2020 album"
+        }
+      ]
+    },
+    "circulation-collapse": {
+      "title": "Circulation Collapse",
+      "versions": [
+        {
+          "id": "original",
+          "label": "Original",
+          "title": "Circulation Collapse/Please dont ask again",
+          "project": "Club Foot",
+          "projectSlug": "club-foot",
+          "track": 5,
+          "total": 27,
+          "duration": "3:02",
+          "host": "soundcloud",
+          "src": "https://soundcloud.com/ginger-deadman/circulation-collapseplease-dont-ask-again",
+          "page": "music/albums/club-foot/circulation-collapse-please-dont-ask-again/",
+          "note": "SoundCloud"
+        },
+        {
+          "id": "instrumental",
+          "label": "Instrumental",
+          "title": "Circulation Collapse (instrumental)",
+          "project": "Club Foot",
+          "projectSlug": "club-foot",
+          "track": 17,
+          "total": 27,
+          "duration": "1:07",
+          "host": "soundcloud",
+          "src": "https://soundcloud.com/ginger-deadman/circulation-collapse",
+          "page": "music/albums/club-foot/circulation-collapse-instrumental/",
+          "note": "SoundCloud"
+        }
+      ]
+    }
+  }
+}

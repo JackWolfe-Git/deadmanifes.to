@@ -1,11 +1,96 @@
-/* deadmanifesto - per-host audio player preferences
-   Default is off. No player or third-party host loads until the visitor opts in. */
+/* deadmanifesto - media host preferences
+   One localStorage key for every audio/video host. Default is off.
+   No third-party player loads until the host is enabled and the visitor presses play. */
 (function () {
     'use strict';
 
     var STORAGE_KEY = 'dm-player-hosts';
-    var HOSTS = ['catbox', 'soundcloud'];
+    var HOSTS = ['catbox', 'soundcloud', 'archive', 'vimeo', 'youtube'];
+    var HOST_INFO = {
+        catbox: {
+            label: 'Catbox',
+            kind: 'Audio',
+            description: 'Direct MP3 audio for the track player.'
+        },
+        soundcloud: {
+            label: 'SoundCloud',
+            kind: 'Audio',
+            description: 'Click-to-load SoundCloud embeds.'
+        },
+        archive: {
+            label: 'Internet Archive',
+            kind: 'Video',
+            description: 'Direct video files from archive.org.'
+        },
+        vimeo: {
+            label: 'Vimeo',
+            kind: 'Video',
+            description: 'Click-to-load Vimeo embeds.'
+        },
+        youtube: {
+            label: 'YouTube',
+            kind: 'Video',
+            description: 'Privacy-enhanced YouTube embeds.'
+        }
+    };
+    var PLAYBACK_KEY = 'dm-media-playing';
+    var sessionId = Math.random().toString(36).slice(2) + Date.now().toString(36);
+    var pauseHandlers = {};
     var current = read();
+
+    function readPlayback() {
+        try {
+            var raw = window.localStorage.getItem(PLAYBACK_KEY);
+            return raw ? JSON.parse(raw) : null;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function claimPlayback(type) {
+        var data = {
+            id: sessionId,
+            type: type || 'media',
+            at: Date.now()
+        };
+        try {
+            window.localStorage.setItem(PLAYBACK_KEY, JSON.stringify(data));
+        } catch (error) {
+            /* Playback still works when storage is blocked. */
+        }
+        return data;
+    }
+
+    function releasePlayback(type) {
+        var playing = readPlayback();
+        if (!playing || playing.id !== sessionId) {
+            return;
+        }
+        if (type && playing.type !== type) {
+            return;
+        }
+        try {
+            window.localStorage.removeItem(PLAYBACK_KEY);
+        } catch (error) {
+            /* Nothing to release when storage is blocked. */
+        }
+    }
+
+    function registerPause(type, handler) {
+        if (typeof handler === 'function') {
+            pauseHandlers[type] = handler;
+        }
+    }
+
+    function pauseFromOtherTab() {
+        Object.keys(pauseHandlers).forEach(function (type) {
+            try {
+                pauseHandlers[type]();
+            } catch (error) {
+                /* A missing player should not block the others. */
+            }
+        });
+    }
 
     function normalize(value) {
         if (!Array.isArray(value)) {
@@ -71,63 +156,120 @@
         write(normalize(list));
     }
 
+    function acceptAll() {
+        setAll(HOSTS.slice());
+    }
+
     function applyAttributes() {
         var root = document.documentElement;
-        root.setAttribute('data-player-catbox', has('catbox') ? 'true' : 'false');
-        root.setAttribute('data-player-soundcloud', has('soundcloud') ? 'true' : 'false');
+        HOSTS.forEach(function (host) {
+            root.setAttribute('data-player-' + host, has(host) ? 'true' : 'false');
+        });
+    }
+
+    function labelsFor(list) {
+        return list.map(function (host) {
+            return HOST_INFO[host] ? HOST_INFO[host].label : host;
+        });
     }
 
     function statusText() {
-        var catbox = has('catbox');
-        var soundcloud = has('soundcloud');
-        var suffix = ' Preferences are saved in this browser.';
-        if (catbox && soundcloud) {
-            return 'Catbox and SoundCloud are on.' + suffix;
+        if (!current.length) {
+            return 'All media hosts are off. No third-party media will load.';
         }
-        if (catbox) {
-            return 'Catbox is on. SoundCloud is off.' + suffix;
+        if (current.length === HOSTS.length) {
+            return 'All media hosts are on. Players still wait for a click.';
         }
-        if (soundcloud) {
-            return 'SoundCloud is on. Catbox is off.' + suffix;
+        var off = HOSTS.filter(function (host) {
+            return current.indexOf(host) === -1;
+        });
+        return 'On: ' + labelsFor(current).join(', ') + '. Off: ' + labelsFor(off).join(', ') + '.';
+    }
+
+    function setControlState(control, enabled) {
+        var state = control.querySelector('[data-player-host-state]');
+        if (control.tagName === 'INPUT') {
+            control.checked = enabled;
+        } else {
+            control.setAttribute('aria-checked', enabled ? 'true' : 'false');
+            control.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+            control.classList.toggle('is-on', enabled);
         }
-        return 'Both hosts are off. No audio player will load.';
+        if (state) {
+            state.textContent = enabled ? 'On' : 'Off';
+        }
     }
 
     function updateSettingsUI() {
-        document.querySelectorAll('[data-player-host]').forEach(function (input) {
-            var host = input.getAttribute('data-player-host');
+        document.querySelectorAll('[data-player-host]').forEach(function (control) {
+            var host = control.getAttribute('data-player-host');
             if (HOSTS.indexOf(host) !== -1) {
-                input.checked = has(host);
+                setControlState(control, has(host));
             }
         });
 
-        var status = document.querySelector('[data-player-settings-status]');
-        if (status) {
+        document.querySelectorAll('[data-player-settings-status]').forEach(function (status) {
             status.textContent = statusText();
-        }
+        });
 
-        var reset = document.querySelector('[data-player-settings-reset]');
-        if (reset) {
-            reset.disabled = !(has('catbox') || has('soundcloud'));
+        document.querySelectorAll('[data-player-settings-reset]').forEach(function (reset) {
+            reset.disabled = current.length === 0;
+        });
+
+        document.querySelectorAll('[data-player-accept-all]').forEach(function (accept) {
+            accept.disabled = current.length === HOSTS.length;
+        });
+    }
+
+    function openSettings(host) {
+        if (window.SiteUI && typeof window.SiteUI.openMediaSettings === 'function') {
+            window.SiteUI.openMediaSettings(host);
+            return true;
         }
+        var panel = document.querySelector('#player-settings');
+        if (panel) {
+            panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return true;
+        }
+        return false;
     }
 
     function initSettings() {
-        document.querySelectorAll('[data-player-host]').forEach(function (input) {
-            input.addEventListener('change', function () {
-                var host = input.getAttribute('data-player-host');
-                if (HOSTS.indexOf(host) !== -1) {
-                    set(host, input.checked);
-                }
-            });
+        document.addEventListener('change', function (event) {
+            var input = event.target.closest('input[data-player-host]');
+            if (!input) {
+                return;
+            }
+            var host = input.getAttribute('data-player-host');
+            if (HOSTS.indexOf(host) !== -1) {
+                set(host, input.checked);
+            }
         });
 
-        var reset = document.querySelector('[data-player-settings-reset]');
-        if (reset) {
-            reset.addEventListener('click', function () {
+        document.addEventListener('click', function (event) {
+            var control = event.target.closest('[data-player-host]');
+            if (control && control.tagName !== 'INPUT') {
+                event.preventDefault();
+                var host = control.getAttribute('data-player-host');
+                if (HOSTS.indexOf(host) !== -1) {
+                    set(host, !has(host));
+                }
+                return;
+            }
+
+            var accept = event.target.closest('[data-player-accept-all]');
+            if (accept) {
+                event.preventDefault();
+                acceptAll();
+                return;
+            }
+
+            var reset = event.target.closest('[data-player-settings-reset]');
+            if (reset) {
+                event.preventDefault();
                 setAll([]);
-            });
-        }
+            }
+        });
 
         updateSettingsUI();
     }
@@ -139,15 +281,29 @@
 
     window.SitePlayerPrefs = {
         has: has,
+        isEnabled: has,
         set: set,
         setAll: setAll,
+        acceptAll: acceptAll,
         all: all,
+        hosts: HOSTS.slice(),
+        info: HOST_INFO,
         storageKey: STORAGE_KEY,
+        statusText: statusText,
+        openSettings: openSettings,
         refresh: function () {
             current = read();
             applyAttributes();
             updateSettingsUI();
         }
+    };
+
+    window.SiteMediaSession = {
+        id: sessionId,
+        storageKey: PLAYBACK_KEY,
+        claim: claimPlayback,
+        release: releasePlayback,
+        registerPause: registerPause
     };
 
     applyAttributes();
@@ -165,5 +321,21 @@
         current = read();
         applyAttributes();
         updateSettingsUI();
+    });
+
+    window.addEventListener('storage', function (event) {
+        if (event.key !== PLAYBACK_KEY) {
+            return;
+        }
+        var playing = null;
+        try {
+            playing = event.newValue ? JSON.parse(event.newValue) : null;
+        } catch (error) {
+            playing = null;
+        }
+        if (!playing || playing.id === sessionId) {
+            return;
+        }
+        pauseFromOtherTab();
     });
 })();
