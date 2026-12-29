@@ -165,6 +165,12 @@ def build_sitemap_page(pages: dict[str, dict]) -> str:
         link_item(pages["deadmanifesto/career/index.html"], "../", "Career"),
     ]
 
+    fun_rows = [
+        link_item(pages["fun/index.html"], "../", "Fun"),
+        # Full page load: the router only swaps <main>, which would leave the game's scripts behind.
+        link_item(pages["fun/orangwurds/index.html"], "../", "Orangwurds").replace("<li>", "<li data-no-pjax>", 1),
+    ]
+
     about_rows = [
         link_item(pages["about/index.html"], "../", "About"),
         link_item(pages["about/tools/index.html"], "../", "Tools"),
@@ -177,6 +183,7 @@ def build_sitemap_page(pages: dict[str, dict]) -> str:
         f'{group_folder("music", music_rows)}'
         f'{group_folder("ginger-deadman", ginger_rows)}'
         f'{group_folder("deadmanifesto", manifesto_rows)}'
+        f'{group_folder("fun", fun_rows)}'
         f'{group_folder("contact", [link_item(pages["contact/index.html"], "../", "Contact")])}'
         f'{group_folder("about", about_rows)}'
         f'{group_folder("search", [link_item(pages["search/index.html"], "../", "Search")])}'
@@ -254,6 +261,7 @@ def page_shell(
             <li><a href="{prefix}ginger-deadman/index.html">Ginger Deadman</a></li>
             <li><a href="{prefix}deadmanifesto/index.html">deadmanifesto</a></li>
             <li><a href="{prefix}deadmanifesto/career/index.html">Career</a></li>
+            <li><a href="{prefix}fun/index.html">Fun</a></li>
             <li><a href="{prefix}contact/index.html">Contact</a></li>
             <li><a href="{prefix}about/index.html">About</a></li>
         </ul></details>
