@@ -7,6 +7,13 @@
     <language>en-gb</language>
     <lastBuildDate>Tue, 29 Dec 2026 12:00:00 +0000</lastBuildDate>
     <item>
+      <title>0.3.16 - artist portrait</title>
+      <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.3.16</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Adds the artist portrait to Bio.</description>
+    </item>
+    <item>
       <title>0.3.15 - Gaslightable source credit</title>
       <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
       <guid isPermaLink="false">deadmanifesto-0.3.15</guid>
