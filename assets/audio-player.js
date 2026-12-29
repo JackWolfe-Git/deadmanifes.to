@@ -1,5 +1,6 @@
 /* deadmanifesto - persistent floating audio player
-   Vanilla JS, no dependencies, no cookies, no tracking, no storage. */
+   Vanilla JS, no dependencies, no cookies, no tracking. Host preferences
+   stay in localStorage under the shared dm-player-hosts key. */
 (function () {
     'use strict';
 
@@ -60,7 +61,7 @@
     var lockButton = lock.querySelector('[data-audio-enable-host]');
     if (lockButton) {
         lockButton.addEventListener('click', function () {
-            if (prefs && typeof prefs.openSettings === 'function') {
+            if (!enableCatbox() && prefs && typeof prefs.openSettings === 'function') {
                 prefs.openSettings('catbox');
             }
         });
@@ -102,6 +103,50 @@
             toggle.setAttribute('aria-label', 'Play ' + state.title);
             toggle.title = 'Play';
         }
+    }
+
+    function enableCatbox() {
+        if (!prefs || typeof prefs.set !== 'function') {
+            return false;
+        }
+        prefs.set('catbox', true);
+        announce('Catbox enabled. Press play.');
+        toggle.focus();
+        return true;
+    }
+
+    function focusCatboxEnable() {
+        var button = document.querySelector('[data-audio-off-note] [data-audio-enable-host="catbox"]');
+        if (button) {
+            button.focus();
+            return true;
+        }
+        return false;
+    }
+
+    function promptCatbox() {
+        setLocked(true);
+        announce('Catbox audio is off. Use Enable Catbox.');
+        focusCatboxEnable();
+    }
+
+    function enhanceAudioOffNote() {
+        var note = document.querySelector('[data-audio-off-note]');
+        if (!note || note.querySelector('[data-audio-enable-host="catbox"]')) {
+            return;
+        }
+        note.textContent = 'Catbox audio is off. ';
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'bar-btn audio-off-enable';
+        button.setAttribute('data-audio-enable-host', 'catbox');
+        button.textContent = 'Enable Catbox';
+        button.addEventListener('click', function () {
+            if (!enableCatbox() && prefs && typeof prefs.openSettings === 'function') {
+                prefs.openSettings('catbox');
+            }
+        });
+        note.appendChild(button);
     }
 
     function loadSource() {
@@ -1062,11 +1107,7 @@
 
     function playAudio() {
         if (!catboxEnabled()) {
-            setLocked(true);
-            announce('Catbox audio is off. Enable Catbox in Media settings.');
-            if (prefs && typeof prefs.openSettings === 'function') {
-                prefs.openSettings('catbox');
-            }
+            promptCatbox();
             return;
         }
         if (!loadSource()) {
@@ -1510,14 +1551,12 @@
     document.addEventListener('site:pagechange', function () {
         closePopup(false);
         closeSeekPopup(false);
+        enhanceAudioOffNote();
     });
 
     toggle.addEventListener('click', function () {
         if (!catboxEnabled()) {
-            setLocked(true);
-            if (prefs && typeof prefs.openSettings === 'function') {
-                prefs.openSettings('catbox');
-            }
+            promptCatbox();
             return;
         }
         if (audio.paused) {
@@ -1728,6 +1767,7 @@
     setVolume(volume.value);
     updateLabels();
     setLocked(!catboxEnabled());
+    enhanceAudioOffNote();
 
     if (!state.src) {
         hint.textContent = 'source pending';

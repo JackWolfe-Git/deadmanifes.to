@@ -592,7 +592,7 @@ body[data-mode="light"] .social-logo svg.si-light {
     font-size: 0.8rem;
 }
 
-html:not([data-player-soundcloud="true"]) .soundcloud-player {
+html:not([data-player-soundcloud="true"]) .soundcloud-player-slot {
     display: none !important;
 }
 
@@ -860,12 +860,28 @@ body[data-mode="orange"] .player-setting-copy span {
     font-size: 0.8rem;
 }
 
+.audio-off-note .bar-btn {
+    margin-left: 0.35rem;
+    color: #FFA500;
+    border-color: #FFA500;
+}
+
 body[data-mode="light"] .audio-off-note {
     color: #666666;
 }
 
+body[data-mode="light"] .audio-off-note .bar-btn {
+    color: #8A5200;
+    border-color: #8A5200;
+}
+
 body[data-mode="orange"] .audio-off-note {
     color: #000000;
+}
+
+body[data-mode="orange"] .audio-off-note .bar-btn {
+    color: #000000;
+    border-color: #000000;
 }
 
 html[data-player-catbox="true"] [data-audio-off-note] {
@@ -1059,24 +1075,25 @@ body[data-mode="orange"] .eyebrow {
     width: 100%;
     margin: 1.5rem 0 0;
     border: 1px solid #555555;
-    color: #808080;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
+    overflow: hidden;
+    background: #000000;
+}
+
+.hero-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 body[data-mode="light"] .hero-media {
     border-color: #CCCCCC;
-    color: #666666;
+    background: #FFFFFF;
 }
 
 body[data-mode="orange"] .hero-media {
     border-color: #000000;
-    color: #000000;
+    background: #FFA500;
 }
 
 .home-links .card {
@@ -1990,28 +2007,91 @@ body[data-mode="orange"] .use-case-meta dt { color: #000000; }
     .use-case-meta dd { margin-bottom: 0.5rem; }
 }
 
-/* Cross-project track links: compact covers under the track details. */
+/* Cross-project track links: compact aside beside the track details. */
+.track-details-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(10rem, 14rem);
+    gap: 1.5rem;
+    align-items: start;
+    margin: 1rem 0;
+}
+
+.track-details-layout .track-details {
+    min-width: 0;
+}
+
+.track-details-layout .album-meta {
+    max-width: none;
+    margin: 0;
+}
+
 .track-also-appears {
-    margin-top: 2rem;
+    border-left: 1px solid #4A4A4A;
+    padding: 0.1rem 0 0.1rem 1rem;
 }
 
-.track-also-appears .release-grid {
-    max-width: 380px;
-    margin-top: 0.75rem;
+.track-also-appears h2 {
+    margin: 0 0 0.35rem;
+    color: #FFA500;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
 }
 
-.track-also-appears .release-card {
-    flex-basis: 170px;
-    max-width: 170px;
+.track-also-appears-link {
+    color: inherit;
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
 }
 
-.track-also-appears .release-card h3 {
-    font-size: 0.85rem;
+.track-also-appears-meta {
+    margin: 0.2rem 0 0;
+    color: #808080;
+    font-size: 0.75rem;
 }
 
-@media (max-width: 420px) {
-    .track-also-appears .release-card {
-        flex-basis: calc(50% - 0.5rem);
-        max-width: calc(50% - 0.5rem);
+body[data-mode="light"] .track-also-appears {
+    border-left-color: #CCCCCC;
+}
+
+body[data-mode="light"] .track-also-appears h2 {
+    color: #8A5200;
+}
+
+body[data-mode="light"] .track-also-appears-meta {
+    color: #666666;
+}
+
+body[data-mode="orange"] .track-also-appears {
+    border-left-color: #000000;
+}
+
+body[data-mode="orange"] .track-also-appears h2 {
+    color: #000000;
+}
+
+body[data-mode="orange"] .track-also-appears-meta {
+    color: #000000;
+}
+
+@media (max-width: 620px) {
+    .track-details-layout {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .track-also-appears {
+        border-left: 0;
+        border-top: 1px solid #4A4A4A;
+        padding: 0.75rem 0 0;
+    }
+
+    body[data-mode="light"] .track-also-appears {
+        border-top-color: #CCCCCC;
+    }
+
+    body[data-mode="orange"] .track-also-appears {
+        border-top-color: #000000;
     }
 }

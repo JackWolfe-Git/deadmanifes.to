@@ -43,13 +43,20 @@
         if (!button || !note || !slot) {
             return;
         }
+        var section = wrap.closest('.streaming-section');
+        if (section) {
+            var status = section.querySelector(':scope > p.muted');
+            if (status) {
+                status.hidden = true;
+            }
+        }
         var enabled = soundcloudEnabled();
         wrap.setAttribute('data-locked', enabled ? 'false' : 'true');
         button.textContent = enabled ? 'Play on SoundCloud' : 'Enable SoundCloud';
-        button.setAttribute('aria-label', enabled ? 'Play on SoundCloud' : 'Enable SoundCloud in Media settings');
+        button.setAttribute('aria-label', enabled ? 'Play on SoundCloud' : 'Enable SoundCloud');
         note.textContent = enabled
             ? 'The SoundCloud player loads only after you press play.'
-            : 'SoundCloud is off. Enable it in Media settings.';
+            : 'SoundCloud is off. Enable it here, then press play.';
         note.hidden = slot.getAttribute('data-loaded') === 'true';
     }
 
@@ -300,6 +307,12 @@
             return;
         }
         if (!soundcloudEnabled()) {
+            if (prefs && typeof prefs.set === 'function') {
+                prefs.set('soundcloud', true);
+                updateWrap(wrap);
+                button.focus();
+                return;
+            }
             updateWrap(wrap);
             if (prefs && typeof prefs.openSettings === 'function') {
                 prefs.openSettings('soundcloud');
