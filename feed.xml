@@ -5,7 +5,77 @@
     <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
     <description>Shipped changes to deadmanifesto, the artist archive and portfolio of Ginger Deadman.</description>
     <language>en-gb</language>
-    <lastBuildDate>Sun, 29 Nov 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>0.3.12 - robots.txt restored</title>
+      <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.3.12</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Restore robots.txt and take internal planning files off the public site.</description>
+    </item>
+    <item>
+      <title>0.3.11 - privacy page update</title>
+      <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.3.11</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Update the privacy page: who runs the site, how messages are handled, your rights and a policy link for every media host.</description>
+    </item>
+    <item>
+      <title>0.3.10 - text game credits</title>
+      <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.3.10</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Replace the game covers on Career with text credits.</description>
+    </item>
+    <item>
+      <title>0.3.9 - free-to-use licence</title>
+      <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.3.9</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Add the free-to-use, non-commercial licence, link it in the footer, and reword the disclaimer to credit third-party material.</description>
+    </item>
+    <item>
+      <title>0.3.8 - lyric formatting fixes</title>
+      <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.3.8</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Repair lyric formatting on five track pages, refresh two descriptions and tidy unused pages.</description>
+    </item>
+    <item>
+      <title>0.3.7 - Club Foot source credits</title>
+      <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.3.7</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Credit the original songs behind eight Club Foot flips and rename White and Red.</description>
+    </item>
+    <item>
+      <title>0.3.6 - lyrics for 18 tracks</title>
+      <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.3.6</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Add lyrics to 18 track pages and correct Merchant and Rigatoni Nosebleed.</description>
+    </item>
+    <item>
+      <title>0.3.5 - enable players from track pages</title>
+      <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.3.5</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Let visitors enable Catbox or SoundCloud straight from a track page.</description>
+    </item>
+    <item>
+      <title>0.3.4 - Java album note</title>
+      <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.3.4</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Replace the repeated album cards on Java with a compact "Also appears on" side note.</description>
+    </item>
+    <item>
+      <title>0.3.3 - home page splash</title>
+      <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.3.3</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Add the home page splash photo.</description>
+    </item>
     <item>
       <title>0.3.2 - Listen order and unicode cleanup</title>
       <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
@@ -81,7 +151,7 @@
       <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
       <guid isPermaLink="false">deadmanifesto-0.2.21</guid>
       <pubDate>Thu, 12 Nov 2026 12:00:00 +0000</pubDate>
-      <description>Adds a generated current-route sitemap at /sitemap/ with release groups open by default and held-back project templates and legacy routes omitted. It is linked from About; sitemap.xml remains the crawler index.</description>
+      <description>Adds a generated current-route sitemap at /sitemap/ with release groups open by default. It is linked from About; sitemap.xml remains the crawler index.</description>
     </item>
     <item>
       <title>0.2.20 - public cleanup</title>

@@ -2,3 +2,7 @@
 manage.py
 __pycache__/
 *.py[cod]
+
+# Internal planning notes. Keep local, never publish.
+PLAN.md
+content.md

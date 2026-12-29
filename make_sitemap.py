@@ -188,7 +188,7 @@ def build_sitemap_page(pages: dict[str, dict]) -> str:
 
     return page_shell(
         title="Sitemap",
-        description="A generated terminal tree of the current live deadmanifesto routes, with held-back project templates and legacy routes omitted.",
+        description="A generated terminal tree of the current live deadmanifesto routes. Unfinished and legacy pages are omitted.",
         canonical=f"{SITE}/sitemap/",
         prefix="../",
         up="../about/index.html",
@@ -197,7 +197,7 @@ def build_sitemap_page(pages: dict[str, dict]) -> str:
 <main class="sitemap-page">
     <p><a href="../about/index.html">&larr; Back to About</a></p>
     <h1>Sitemap</h1>
-    <p class="sitemap-intro">A generated terminal tree of the {all_count} current live routes. Held-back project templates and legacy routes are omitted. This page is <code>noindex</code>; crawlers should use <a href="../sitemap.xml">sitemap.xml</a>.</p>
+    <p class="sitemap-intro">A generated terminal tree of the {all_count} current live routes. Unfinished and legacy pages are omitted. This page is <code>noindex</code>; crawlers should use <a href="../sitemap.xml">sitemap.xml</a>.</p>
     <p class="sitemap-legend"><span class="sitemap-tag public">public</span> indexable <span class="sitemap-tag noindex">noindex</span> linked but hidden from search</p>
     <div class="sitemap-term" role="region" aria-label="Current route tree">
         <div class="sitemap-term-bar"><span><span class="sitemap-dots" aria-hidden="true">&#9679; &#9679; &#9679;</span> deadmanifesto:/sitemap$</span><span>tree --current</span><span>{all_count} routes &middot; {noindex_count} noindex <span class="sitemap-cursor" aria-hidden="true">_</span></span></div>
@@ -265,8 +265,8 @@ def page_shell(
 </header>
 {body}
 <footer>
-    <p>All Rights Reserved. &copy; deadmanifesto. MMXXVI</p>
-    <p class="footer-links"><a href="{prefix}contact/">Contact</a> <span aria-hidden="true">&middot;</span> <a href="{prefix}about/#disclaimer">Disclaimer</a> <span aria-hidden="true">&middot;</span> <a href="{prefix}about/privacy/">Privacy</a></p>
+    <p>Some Rights Reserved. &copy; deadmanifesto. MMXXVI</p>
+    <p class="footer-links"><a href="{prefix}contact/">Contact</a> <span aria-hidden="true">&middot;</span> <a href="{prefix}about/#disclaimer">Disclaimer</a> <span aria-hidden="true">&middot;</span> <a href="{prefix}about/#licence">Licence</a> <span aria-hidden="true">&middot;</span> <a href="{prefix}about/privacy/">Privacy</a></p>
     <p class="footer-privacy">No cookies or tracking by default.</p>
 </footer>
 <script src="{prefix}assets/theme.js?v=4" defer></script>
