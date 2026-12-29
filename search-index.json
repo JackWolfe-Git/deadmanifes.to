@@ -125,7 +125,7 @@
       "Your choices",
       "Changes"
     ],
-    "text": "deadmanifesto stores the dm-mode colour preference, dm-player-hosts media-host choices and a short-lived dm-media-playing marker. It uses no analytics, cookies, tracking pixels or third-party embeds by default; Catbox, SoundCloud, Internet Archive, Vimeo and YouTube are off until enabled in Media settings, and players still load only after a click. GitHub Pages hosting logs, local search, the RSS feed and external links are explained."
+    "text": "deadmanifesto stores the dm-mode colour preference, dm-player-hosts media-host choices, orangwurds game progress and a short-lived dm-media-playing marker. It uses no analytics, cookies, tracking pixels or third-party embeds by default; Catbox, SoundCloud, Internet Archive, Vimeo and YouTube are off until enabled in Media settings, and players still load only after a click. GitHub Pages hosting logs, local search, the RSS feed and external links are explained."
   },
   {
     "title": "Tools - deadmanifesto",
@@ -139,5 +139,16 @@
       "Traditional"
     ],
     "text": "Big Pickle, Gemini, Deepseek, Gemma, Beam, GPT, opencode, Gemini, Kilo, Ollama, Google Photos, BandLab Mastering, Python, PowerShell, Git, GitHub Pages, HTML, CSS, JavaScript, Miro, Jira, Obsidian, Anytype, Ableton Live, Logic Pro, Cubase, FL Studio and Audacity. Links open official product pages or Wikipedia."
+  },
+  {
+    "title": "Fun - deadmanifesto",
+    "url": "../fun/",
+    "description": "Games: Orangwurds, a calm word puzzle with no ads.",
+    "headings": [
+      "Fun",
+      "Orangwurds",
+      "Oranglot"
+    ],
+    "text": "Orangwurds is an ad-free word puzzle game. Join letter tiles to spell themed words. Packs: dogs, 80s music, 90s music, 00s music, art, space, nature and allotment. Daily puzzle and level maker. Oranglot is not built yet."
   }
 ]

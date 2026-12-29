@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Orangwurds is a calm word puzzle with no ads. Join letter tiles to spell themed words and fill the crossword.">
+<link rel="canonical" href="https://jackwolfe-git.github.io/deadmanifes.to/fun/orangwurds/">
+<meta property="og:site_name" content="deadmanifesto">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Orangwurds - deadmanifesto">
+<meta property="og:description" content="A calm word puzzle with no ads.">
+<meta property="og:url" content="https://jackwolfe-git.github.io/deadmanifes.to/fun/orangwurds/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Orangwurds - deadmanifesto">
+<meta name="twitter:description" content="A calm word puzzle with no ads.">
+<link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+<meta name="theme-color" content="#000000">
+<title>Orangwurds - deadmanifesto</title>
+<link rel="alternate" type="application/rss+xml" title="deadmanifesto changelog" href="https://jackwolfe-git.github.io/deadmanifes.to/feed.xml">
+<style>
+@font-face{font-family:'Fragment Mono';src:url(../../assets/fonts/fragment-mono-regular-latin.woff2) format('woff2');font-display:swap}
+*{box-sizing:border-box;min-width:0}
+body{--bg:#000;--ink:#fff;--hi:#FFA500;--soft:#b0b0b0;--ghost:#ffffff40;color-scheme:dark;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Fragment Mono','Courier New',monospace;overflow-x:clip}
+body[data-mode=light]{--bg:#fff;--ink:#000;--soft:#555;--ghost:#00000038;color-scheme:light}
+body[data-mode=orange]{--bg:#FFA500;--ink:#000;--hi:#fff;--soft:#000;--ghost:#00000050;color-scheme:light}
+h1,h2,h3{text-transform:uppercase;letter-spacing:.05em;line-height:1.1;margin:0}
+h1{font-size:clamp(1.9rem,6vw,2.8rem)}h2{font-size:1.3rem}h3{font-size:1rem}p{margin:0 0 1em;max-width:68ch}
+a{color:inherit;text-underline-offset:.2em}
+button,select,input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--ink);border-radius:0}
+button{cursor:pointer;min-height:44px;padding:0 .9rem}
+button.go{background:var(--hi);color:#000;border-color:var(--hi);font-weight:700}
+body[data-mode=orange] button.go{border-color:#000}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+.muted{color:var(--soft)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-mode="dark">
+
+<style>
+.bar{display:flex;align-items:center;gap:.5rem;padding:.4rem max(12px,env(safe-area-inset-left,0px));position:relative;z-index:9}
+.bar summary{list-style:none;border:1px solid;padding:0 .7rem;line-height:32px;text-transform:uppercase;font-size:.8rem;cursor:pointer}
+.bar summary::-webkit-details-marker{display:none}
+.bar details{position:relative}.bar ul{position:absolute;margin:.25rem 0 0;padding:.4rem 0;list-style:none;background:var(--bg);border:1px solid;min-width:210px}
+.bar li a{display:block;padding:.6rem .9rem;text-decoration:none}.bar li a:hover{text-decoration:underline}
+.bar b{flex:1;text-align:center;text-transform:uppercase;letter-spacing:.08em}
+.sw{display:flex}.sw button{width:36px;min-height:36px;padding:0;border:0;background:none;display:grid;place-items:center}
+.sw i{width:22px;height:22px;border:1px solid var(--ink)}.sw [aria-pressed=true] i{outline:2px solid var(--hi);outline-offset:2px}
+.tabs{display:flex;border-block:1px solid var(--ink)}
+.tabs a{flex:1;text-align:center;line-height:42px;text-decoration:none;font-size:.85rem;text-transform:uppercase}
+.tabs a+a{border-left:1px solid var(--ink)}.tabs a[aria-current]{background:var(--ink);color:var(--bg)}
+</style>
+<header class="bar">
+  <details id="menu"><summary>Menu</summary><ul>
+    <li><a href="../../index.html">Home</a></li>
+    <li><a href="../../music/index.html">Listen</a></li>
+    <li><a href="../../ginger-deadman/index.html">Ginger Deadman</a></li>
+    <li><a href="../../deadmanifesto/index.html">deadmanifesto</a></li>
+    <li><a href="../../deadmanifesto/career/index.html">Career</a></li>
+    <li><a href="../../fun/index.html">Fun</a></li>
+    <li><a href="../../contact/index.html">Contact</a></li>
+    <li><a href="../../about/index.html">About</a></li></ul></details>
+  <b id="where">Orangwurds</b>
+  <div class="sw"><button type="button" data-m="dark" aria-label="Black mode"><i style="background:#000"></i></button><button type="button" data-m="light" aria-label="White mode"><i style="background:#fff"></i></button><button type="button" data-m="orange" aria-label="Orange mode"><i style="background:#FFA500"></i></button></div>
+</header>
+<nav class="tabs" id="tabs" aria-label="Orangwurds"><a href="#play">Play</a><a href="#packs">Packs</a><a href="#make">Make</a></nav>
+
+<style>
+#play{padding-top:8px}
+.lv{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:520px;margin:0 auto 8px}
+.lv h1{font-size:1rem;text-align:center}.lv button{width:44px;padding:0;border:0;font-size:1.3rem}
+.stage{display:grid;justify-items:center;gap:8px}
+.cw{display:grid;gap:3px;--s:min(calc((100vw - 32px)/var(--c) - 3px),calc(28svh/var(--r) - 3px),44px)}
+.cw span{width:var(--s);height:var(--s);display:grid;place-items:center;font-size:calc(var(--s)*.62);line-height:1;border:1px solid var(--ink)}
+.cw .on{background:var(--hi);color:#000;border-color:var(--hi);font-weight:700}
+.cw .sel{outline:2px solid var(--hi);outline-offset:-1px;border-color:var(--hi)}
+.cw .pop{animation:pop .35s both}@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}}
+.say{height:32px;font-size:1.25rem;letter-spacing:.12em;text-align:center;line-height:32px;white-space:nowrap}
+.say.msg{font-size:.9rem;letter-spacing:0}
+.board{display:grid;position:relative;gap:5px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;--t:min(calc((100vw - 32px)/var(--c) - 5px),calc(35svh/var(--r) - 5px),76px)}
+.t{width:var(--t);height:var(--t);min-height:0;padding:0;background:var(--ink);color:var(--bg);border:0;font-size:calc(var(--t)*.5);line-height:1;font-weight:700;touch-action:none}
+.t{display:grid;place-items:center}.t>*{grid-area:1/1;position:relative;z-index:2;pointer-events:none}
+.t small{place-self:start end;margin:4% 9% 0 0;font-size:max(12px,calc(var(--t)*.23));font-weight:400;line-height:1.1}
+.t.hot{background:var(--hi);color:#000}
+.t.out{background:none;color:transparent;border:1px dashed var(--ghost);cursor:default}.t.out *{visibility:hidden}
+.t.hintt{animation:beat .5s 3 alternate}@keyframes beat{to{background:var(--hi);color:#000}}
+.board svg{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.board polyline{fill:none;stroke:#0000004d;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px}
+.win{text-align:center;display:grid;gap:12px;justify-items:center;padding:8px 0}.win .px{width:min(200px,30svh)}
+.px{display:grid;grid-template-columns:repeat(12,1fr);aspect-ratio:1;width:100%}
+.px i.a{background:var(--ink)}.px i.o{background:var(--hi)}.px i.g{background:var(--ghost);transform:scale(.4)}
+.how{max-width:520px;margin:14px auto 0;text-align:center;font-size:.9rem}
+@media(min-width:860px){.stage{grid-template-columns:1fr 1fr;gap:12px 48px;align-items:center;margin-top:24px}
+.cw{--s:min(calc(460px/var(--c) - 3px),calc(56svh/var(--r) - 3px),52px);grid-row:1/4;justify-self:end}.say,.board,.ctl,.win{justify-self:start}.win{grid-row:1/4}
+.board{--t:min(calc(440px/var(--c) - 5px),calc(52svh/var(--r) - 5px),84px)}.ctl{justify-content:start}}
+</style>
+<main>
+<section class="wrap" id="play">
+  <div class="lv"><button type="button" id="prev" aria-label="Previous level">&lt;</button><h1 id="lname"></h1><button type="button" id="next" aria-label="Next level">&gt;</button></div>
+  <div class="stage">
+    <div class="cw" id="cw" role="img"></div>
+    <div class="say" id="say" aria-live="polite"></div>
+    <div class="board" id="board" role="group" aria-label="Letter tiles"></div>
+    <div class="ctl" id="ctl"><button type="button" id="hint">Hint</button><button type="button" id="again">Restart</button><button type="button" id="snd" aria-pressed="false">Sound: off</button></div>
+    <div class="win" id="win" hidden></div>
+  </div>
+  <p class="how muted" id="bonus"></p>
+  <p class="how muted">Drag across touching tiles, up, down or sideways, to spell a word. Backwards works too. The small number is how many words still need that tile. You can also tap the tiles one by one, or type.</p>
+</section>
+
+<style>
+.cards{display:grid;gap:32px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:24px}
+.pack{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:start}
+.pack h2{margin-bottom:8px;font-size:1.05rem;display:flex;justify-content:space-between;gap:8px}
+.pack ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.pack ol button{width:100%;padding:0}.pack .done{background:var(--hi);color:#000;border-color:var(--hi);font-weight:700}
+.today{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border:1px solid var(--ink);padding:14px 16px;margin-top:20px}.today p{margin:0}
+</style>
+<section class="wrap" id="packs" hidden>
+  <h1>Packs</h1>
+  <div class="today"><p id="todayt"></p><button type="button" class="go" id="daily">Play today's</button></div>
+  <p style="margin:20px 0 0">Every level is open. Each one you clear fills in a row of the picture.</p>
+  <div class="cards" id="cards"></div>
+</section>
+
+<style>
+#make form{display:grid;gap:16px;max-width:560px;margin-top:20px}#make label{display:grid;gap:6px}
+#make select,#make textarea,#make input[type=text]{width:100%;min-height:44px;padding:8px 10px;font-size:16px}
+#make input[type=range]{accent-color:var(--hi);width:100%;min-height:44px;border:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px;align-items:start;margin-top:28px}
+.facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px}.facts dt{color:var(--soft)}.facts dd{margin:0}
+.mini .cw{--s:min(calc((100vw - 32px)/var(--c) - 3px),calc(300px/var(--c) - 3px),32px)}.mini .board{--t:min(calc(250px/var(--c) - 5px),48px);touch-action:auto}
+
+</style>
+<section class="wrap" id="make" hidden>
+  <h1>Make a level</h1>
+  <form id="mform">
+    <label>Words from<select id="mpack"></select></label>
+    <label id="ownl" hidden>Your words, 3 to 9 letters each<textarea id="own" rows="4" spellcheck="false">ginger deadman manifesto poet tape orange listen</textarea></label>
+    <label id="stepl"><span>Difficulty <b id="stepv"></b></span><input type="range" id="mstep" min="1" max="12" value="6"></label>
+    <label>Seed (same seed, same level)<input type="text" id="mseed" maxlength="40" autocomplete="off"></label>
+    <div class="ctl" style="justify-content:start"><button class="go" id="mgo">Make level</button><button type="button" id="mrand">New seed</button></div>
+  </form>
+  <p id="mmsg" role="status" style="margin-top:16px"></p>
+  <div class="two" id="mout" hidden></div>
+</section>
+
+</main>
+<footer class="wrap" style="text-align:center;font-size:.85rem">
+  <p style="margin:0 auto">Some Rights Reserved. &copy; deadmanifesto. MMXXVI</p>
+  <p style="margin:0 auto"><a href="../../contact/">Contact</a> &middot; <a href="../../about/#disclaimer">Disclaimer</a> &middot; <a href="CREDITS.txt">Credits</a> &middot; <a href="../../about/privacy/">Privacy</a></p>
+</footer>
+
+<script src="gen.js?v=1"></script>
+<script src="banks.js?v=1"></script>
+<script src="levels.js?v=1"></script>
+<script>
+{
+const $ = id => document.getElementById(id), KEY = "orangwurds";
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const packOf = id => PACKS.find(p => p.id === id);
+
+/* ---------- saved state ---------- */
+let S = {done: {}, found: {}, shown: {}, bonus: {}, sound: false, last: null, own: null};
+try { S = {...S, ...JSON.parse(localStorage.getItem(KEY) || "{}")}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* ---------- colour mode, shared with the rest of the site ---------- */
+const mode = m => { document.body.dataset.mode = m; document.querySelectorAll("[data-m]").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m)); try { localStorage.setItem("dm-mode", m); } catch (e) {} };
+let m0 = "dark"; try { m0 = localStorage.getItem("dm-mode") || "dark"; } catch (e) {}
+mode(["dark", "light", "orange"].includes(m0) ? m0 : "dark");
+document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => mode(b.dataset.m));
+
+/* ---------- pack pictures: 12 rows, one per level ---------- */
+const ART = {
+dogs:["##........##","###.####.###","############","############","###oo##oo###",".##oo##oo##.",".##########.",".####oo####.",".###.##.###.","..##....##..","...##oo##...","....####...."],
+"music-80s":["############","#..........#","#.oooooooo.#","#.oooooooo.#","#..........#","#.###..###.#","#.#o#oo#o#.#","#.###..###.#","#..........#","#...####...#","#..#....#..#","############"],
+"music-90s":["....####....","..##oooo##..",".#..oooo..#.",".#...oo...#.","#....##....#","#ooo#..#ooo#","#ooo#..#ooo#","#....##....#",".#...oo...#.",".#..oooo..#.","..##oooo##..","....####...."],
+"music-00s":["..########..","..#oooooo#..","..#oooooo#..","..#oooooo#..","..#......#..","..#..##..#..","..#.#oo#.#..","..#.#oo#.#..","..#..##..#..","..#......#..","..#......#..","..########.."],
+art:["############","#..........#","#.......oo.#","#.......oo.#","#..#.......#","#.###...#..#","#.####.###.#","#.########.#","#.########.#","#..........#","############",".#........#."],
+space:["....####....","..########..",".##########o",".#########oo","#########oo#","#######ooo##","###ooooo####","oooo########","oo#########.","o##########.","..########..","....####...."],
+nature:[".....##.....","...######...","..###o####..",".##########.","####o######.","#########o##",".##o#######.","..########..","....#oo#....",".....oo.....",".....oo.....","############"],
+allotment:["..#..#..#...","...#.#.#....","....###.....","..ooooooo...","..ooooooo...","..oo#oooo...","...ooooo....","...ooo#o....","....ooo.....","....o#o.....",".....o......",".....o......"]};
+const pic = (id, rows) => `<div class="px" role="img" aria-label="${esc(packOf(id).name)} picture, ${rows.filter(Boolean).length} of 12 rows filled">${ART[id].map((l, y) => [...l].map(c => c === "." ? "<i></i>" : `<i class="${rows[y] ? (c === "o" ? "o" : "a") : "g"}"></i>`).join("")).join("")}</div>`;
+const rowsDone = id => Array.from({length: 12}, (_, i) => !!(S.done[id] || [])[i]);
+
+/* ---------- drawing a level ---------- */
+const cellsOf = L => { const m = new Map(); L.slots.forEach((s, n) => [...s.w].forEach((l, k) => { const y = s.r + s.d * k, x = s.c + (1 - s.d) * k, id = y + "," + x; if (!m.has(id)) m.set(id, {l, y, x, in: []}); m.get(id).in.push({n, k}); })); return m; };
+const size = cells => ({r: Math.max(...[...cells.values()].map(c => c.y)) + 1, c: Math.max(...[...cells.values()].map(c => c.x)) + 1});
+const cwHTML = (cells, cls, letter) => [...cells].map(([id, c]) => `<span data-id="${id}" class="${cls(id, c)}" style="grid-area:${c.y + 1}/${c.x + 1}">${letter(id, c) ? c.l : ""}</span>`).join("");
+const still = L => { // finished crossword and full board, for the Make page
+  const cells = cellsOf(L), z = size(cells);
+  return {cw: `<div class="cw" role="img" aria-label="Crossword of ${L.slots.length} words" style="--c:${z.c};--r:${z.r}">${cwHTML(cells, () => "on", () => true)}</div>`,
+    board: `<div class="board" role="img" aria-label="Tile board" style="--c:${L.cols};--r:${L.rows};grid-template-columns:repeat(${L.cols},auto);justify-content:start">${L.grid.map((l, i) => l ? `<div class="t"><b>${l}</b><small>${L.use[i]}</small></div>` : `<div class="t out"></div>`).join("")}</div>`};
+};
+
+/* ---------- the game ---------- */
+let G = null, path = [], tapping = false, typed = "", dict = null, sayT = 0, sel = -1, fresh = -1;
+fetch("words.json?v=1").then(r => r.json()).then(w => { dict = new Set(w); PACKS.forEach(p => p.words.forEach(x => dict.add(x.toLowerCase()))); }).catch(() => {});
+const today = () => { const d = new Date(); return {y: d.getFullYear(), m: d.getMonth(), d: d.getDate()}; };
+
+function open(ref) { // {pack,n} or {day:{y,m,d}} or {str,name}
+  let key, name, str;
+  if (ref.day) { const g = OW.daily(PACKS, ref.day.y, ref.day.m, ref.day.d); str = g.level; name = "Today: " + g.pack.name; key = "day-" + [ref.day.y, ref.day.m + 1, ref.day.d].join("-"); }
+  else if (ref.str) { str = ref.str; name = ref.name; key = "own"; }
+  else { str = LEVELS[ref.pack][ref.n]; name = `${packOf(ref.pack).name} ${ref.n + 1} of 12`; key = ref.pack + "-" + (ref.n + 1); }
+  const L = OW.decode(str);
+  G = {ref, key, name, L, cells: cellsOf(L), found: new Set((S.found[key] || []).filter(n => n < L.slots.length)), shown: new Set(S.shown[key] || []), bonus: S.bonus[key] || []};
+  for (const k in S.found) if (k.startsWith("day-") && k !== key) { delete S.found[k]; delete S.shown[k]; delete S.bonus[k]; }
+  S.last = ref; path = []; typed = ""; tapping = false; sel = -1; fresh = -1; keep(); draw();
+}
+const keep = () => { S.found[G.key] = [...G.found]; S.shown[G.key] = [...G.shown]; S.bonus[G.key] = G.bonus; save(); };
+const left = i => G.L.use[i] - [...G.found].filter(n => G.L.slots[n].path.includes(i)).length;
+const showing = (id, c) => c.in.some(x => G.found.has(x.n)) || G.shown.has(id);
+
+function drawCw() {
+  const z = size(G.cells), el = $("cw"); el.style.cssText = `--c:${z.c};--r:${z.r}`;
+  el.innerHTML = cwHTML(G.cells, (id, c) => { const on = c.in.some(x => G.found.has(x.n)), f = c.in.find(x => x.n === fresh); return [on && "on", f && "pop", !on && c.in.some(x => x.n === sel) && "sel"].filter(Boolean).join(" "); }, showing);
+  if (fresh >= 0) el.querySelectorAll(".pop").forEach(s => { s.style.animationDelay = G.cells.get(s.dataset.id).in.find(x => x.n === fresh).k * 40 + "ms"; });
+  el.setAttribute("aria-label", `Crossword, ${G.found.size} of ${G.L.slots.length} words found. ` + G.L.slots.map((s, n) => G.found.has(n) ? s.w : s.w.length + " letters").join(", "));
+}
+function drawBoard() {
+  const L = G.L, el = $("board"); el.style.cssText = `--c:${L.cols};--r:${L.rows};grid-template-columns:repeat(${L.cols},auto)`;
+  el.innerHTML = L.grid.map((l, i) => { const u = l ? left(i) : 0; return u ? `<button type="button" class="t" data-i="${i}" aria-label="${l}, ${u} ${u === 1 ? "use" : "uses"} left"><b>${l}</b><small>${u}</small></button>` : `<div class="t out" data-i="${i}"></div>`; }).join("")
+    + `<svg viewBox="0 0 ${L.cols * 100} ${L.rows * 100}" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg>`;
+  drawPath();
+}
+function drawPath() {
+  const L = G.L;
+  $("board").querySelectorAll(".t").forEach((t, i) => t.classList.toggle("hot", path.includes(i)));
+  $("board").querySelector("polyline").setAttribute("points", path.map(i => (i % L.cols * 100 + 50) + "," + ((i / L.cols | 0) * 100 + 50)).join(" "));
+  if (path.length) { clearTimeout(sayT); $("say").className = "say"; $("say").textContent = path.map(i => L.grid[i]).join(""); }
+}
+const say = (t, shake) => { const s = $("say"); clearTimeout(sayT); s.className = "say msg"; s.textContent = t; if (shake) { void s.offsetWidth; s.classList.add("shake"); } sayT = setTimeout(() => { s.textContent = ""; }, 2200); };
+function draw() {
+  $("lname").textContent = G.name;
+  const inPack = !!G.ref.pack; $("prev").style.visibility = inPack && G.ref.n > 0 ? "" : "hidden"; $("next").style.visibility = inPack && G.ref.n < 11 ? "" : "hidden";
+  const won = G.found.size === G.L.slots.length;
+  $("board").hidden = $("ctl").hidden = $("say").hidden = won; $("win").hidden = !won;
+  drawCw(); if (!won) drawBoard(); else drawWin();
+  $("bonus").textContent = G.bonus.length ? "Bonus words: " + G.bonus.join(", ") : "";
+  $("again").textContent = "Restart"; $("snd").textContent = "Sound: " + (S.sound ? "on" : "off"); $("snd").setAttribute("aria-pressed", S.sound);
+}
+function drawWin() {
+  const r = G.ref, w = $("win"), all = r.pack && rowsDone(r.pack).every(Boolean);
+  const nextN = r.pack ? rowsDone(r.pack).findIndex((d, i) => !d && i > r.n) : -1, anyN = r.pack ? rowsDone(r.pack).findIndex(d => !d) : -1, n = nextN >= 0 ? nextN : anyN;
+  w.innerHTML = (r.pack ? pic(r.pack, rowsDone(r.pack)) : "") + `<h2>${all ? esc(packOf(r.pack).name) + " finished" : "Clear"}</h2><div class="ctl"><button type="button" class="go" id="on">${r.pack && n >= 0 ? "Next level" : "Choose a pack"}</button><button type="button" id="replay">Play it again</button></div>`;
+  $("on").onclick = () => r.pack && n >= 0 ? open({pack: r.pack, n}) : location.hash = "packs";
+  $("replay").onclick = wipe;
+}
+const wipe = () => { G.found.clear(); G.shown.clear(); path = []; typed = ""; sel = -1; fresh = -1; keep(); draw(); };
+
+/* sound: each tile climbs a pentatonic scale */
+let ac = null;
+const note = (k, len = .16) => { if (!S.sound) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime, st = [0, 2, 4, 7, 9]; o.type = "triangle"; o.frequency.value = 262 * Math.pow(2, (st[k % 5] + 12 * Math.floor(k / 5)) / 12); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.18, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len); } catch (e) {} };
+
+const slotFor = p => { const s = p.map(i => G.L.grid[i]).join(""), b = [...s].reverse().join(""); return G.L.slots.findIndex((x, n) => !G.found.has(n) && (x.w === s || x.w === b)); };
+function clearPath() { path = []; typed = ""; tapping = false; drawPath(); }
+function submit() {
+  const s = path.map(i => G.L.grid[i]).join(""), n = s.length > 2 ? slotFor(path) : -1;
+  if (n >= 0) {
+    G.found.add(n); fresh = n; if (sel === n) sel = -1; path = []; typed = ""; tapping = false;
+    const won = G.found.size === G.L.slots.length;
+    if (won && G.ref.pack) { const d = rowsDone(G.ref.pack); d[G.ref.n] = true; S.done[G.ref.pack] = d; }
+    if (won && G.ref.day) S.dayDone = G.key;
+    keep(); draw(); fresh = -1; note(s.length, .5); note(s.length + 2, .6);
+    if (won) $("on").focus({preventScroll: true}); else { $("say").className = "say"; $("say").textContent = G.L.slots[n].w; clearTimeout(sayT); sayT = setTimeout(() => $("say").textContent = "", 1200); }
+    return;
+  }
+  clearPath();
+  if (s.length < 2) { $("say").textContent = ""; return; }
+  if (s.length < 3) return say("Words have at least 3 letters");
+  if (G.bonus.includes(s)) return say("Bonus word already found");
+  if (dict && dict.has(s.toLowerCase()) && !G.L.slots.some(x => x.w === s)) { G.bonus.push(s); keep(); $("bonus").textContent = "Bonus words: " + G.bonus.join(", "); note(3, .3); return say(`Bonus word: ${s}`); }
+  say(`${s} is not in this one`, true);
+}
+const usable = i => i >= 0 && G.L.grid[i] && left(i) > 0;
+function extend(i) { // returns true if the path changed
+  if (!usable(i)) return false;
+  const at = path.indexOf(i), last = path[path.length - 1];
+  if (at >= 0) { if (at === path.length - 1) return false; path.length = at + 1; drawPath(); return true; }
+  if (path.length && !G.L.nb[last].includes(i)) { // a fast drag can skip tiles in a straight line: fill them in
+    const c = G.L.cols, dx = i % c - last % c, dy = (i / c | 0) - (last / c | 0); if (dx && dy) return false;
+    const st = dx ? Math.sign(dx) : Math.sign(dy) * c, mid = []; for (let j = last + st; j !== i; j += st) mid.push(j);
+    if (!mid.every(j => usable(j) && !path.includes(j))) return false; path.push(...mid);
+  }
+  path.push(i); drawPath(); note(path.length - 1); return true;
+}
+function tap(i) {
+  if (!usable(i)) return;
+  typed = "";
+  if (tapping && path.length) {
+    if (i === path[path.length - 1]) return path.length > 1 ? submit() : clearPath();
+    if (!path.includes(i) && !G.L.nb[path[path.length - 1]].includes(i)) path = [];
+  } else path = [];
+  tapping = true; extend(i); if (path.length > 2 && slotFor(path) >= 0) submit();
+}
+/* pointer: a press that stays on one tile is a tap, a press that moves is a drag */
+let press = null;
+const tileAt = e => { const b = $("board").getBoundingClientRect(), L = G.L, x = (e.clientX - b.left) / b.width * L.cols, y = (e.clientY - b.top) / b.height * L.rows;
+  if (x < 0 || y < 0 || x >= L.cols || y >= L.rows) return -1;
+  if (press && press.drag && Math.max(Math.abs(x % 1 - .5), Math.abs(y % 1 - .5)) > .42) return -1; // ignore tile edges so corners don't snag
+  return Math.floor(y) * L.cols + Math.floor(x); };
+$("board").addEventListener("pointerdown", e => { if (press || e.button) return; const i = tileAt(e); if (!usable(i)) return; e.preventDefault(); press = {id: e.pointerId, i, drag: false}; try { $("board").setPointerCapture(e.pointerId); } catch (x) {} });
+$("board").addEventListener("pointermove", e => { if (!press || e.pointerId !== press.id) return;
+  for (const p of (e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e])) { const i = tileAt(p); if (i < 0) continue;
+    if (!press.drag) { if (i === press.i || !usable(i)) continue; press.drag = true; tapping = false; typed = ""; path = []; extend(press.i); }
+    extend(i); } });
+$("board").addEventListener("pointerup", e => { if (!press || e.pointerId !== press.id) return; const p = press; press = null; if (p.drag) submit(); else tap(p.i); });
+$("board").addEventListener("pointercancel", e => { if (press && e.pointerId === press.id) { press = null; clearPath(); $("say").textContent = ""; } });
+$("board").addEventListener("click", e => { if (e.detail === 0) { const t = e.target.closest("button.t"); if (t) { const i = +t.dataset.i; tap(i); const again = $("board").querySelector(`button[data-i="${i}"]`); if (again) again.focus(); } } });
+/* keyboard: just type */
+addEventListener("keydown", e => {
+  if ($("play").hidden || $("board").hidden || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  const route = s => { const g = G.L.grid.map((l, i) => l && left(i) > 0 ? l : ""); return OW.traces(g, G.L.nb, s, 1)[0]; };
+  if (/^[a-z]$/i.test(e.key)) { const s = typed + e.key.toUpperCase(), p = route(s); if (!p) return say(`No route for ${s}`, true), typed && setTimeout(drawPath, 700); typed = s; path = p; tapping = false; drawPath(); note(path.length - 1); if (s.length > 2 && slotFor(p) >= 0) submit(); }
+  else if (e.key === "Backspace" && typed) { e.preventDefault(); typed = typed.slice(0, -1); path = typed ? route(typed) || [] : []; drawPath(); if (!typed) $("say").textContent = ""; }
+  else if (e.key === "Enter" && typed) { e.preventDefault(); submit(); }
+  else if (e.key === "Escape" && path.length) { clearPath(); $("say").textContent = ""; }
+});
+$("cw").onclick = e => { const s = e.target.closest("[data-id]"); if (!s) return; const open = G.cells.get(s.dataset.id).in.map(x => x.n).filter(n => !G.found.has(n)); if (!open.length) return; sel = open[(open.indexOf(sel) + 1) % open.length]; drawCw(); };
+$("hint").onclick = () => {
+  if (sel < 0 || G.found.has(sel)) sel = G.L.slots.map((s, n) => n).filter(n => !G.found.has(n)).sort((a, b) => G.L.slots[a].w.length - G.L.slots[b].w.length)[0];
+  const mine = [...G.cells].filter(([, c]) => c.in.some(x => x.n === sel)), hid = mine.filter(([id, c]) => !showing(id, c)).sort((a, b) => a[1].in.find(x => x.n === sel).k - b[1].in.find(x => x.n === sel).k)[0];
+  if (hid) { G.shown.add(hid[0]); keep(); drawCw(); } 
+  if (!hid) { clearPath(); drawCw(); drawBoard(); G.L.slots[sel].path.forEach(i => $("board").children[i].classList.add("hintt")); say("Here are its tiles"); }
+};
+$("again").onclick = () => { if ($("again").textContent === "Restart") { $("again").textContent = "Really restart?"; setTimeout(() => { $("again").textContent = "Restart"; }, 3000); } else wipe(); };
+$("snd").onclick = () => { S.sound = !S.sound; save(); $("snd").textContent = "Sound: " + (S.sound ? "on" : "off"); $("snd").setAttribute("aria-pressed", S.sound); note(2, .3); };
+$("prev").onclick = () => open({pack: G.ref.pack, n: G.ref.n - 1}); $("next").onclick = () => open({pack: G.ref.pack, n: G.ref.n + 1});
+
+/* ---------- packs ---------- */
+function drawPacks() {
+  const t = today(), p = PACKS[Math.round(Date.UTC(t.y, t.m, t.d) / 864e5) % PACKS.length], done = S.dayDone === "day-" + [t.y, t.m + 1, t.d].join("-");
+  $("todayt").textContent = `Today's puzzle: ${p.name}${done ? ", cleared" : ""}`;
+  $("cards").innerHTML = PACKS.map(p => { const d = rowsDone(p.id), n = d.filter(Boolean).length; return `<article class="pack">${pic(p.id, d)}<div><h2><span>${esc(p.name)}</span><span>${n}/12</span></h2><ol>${d.map((x, i) => `<li><button type="button" data-p="${p.id}" data-n="${i}" class="${x ? "done" : ""}" aria-label="${esc(p.name)} level ${i + 1}${x ? ", cleared" : ""}">${i + 1}</button></li>`).join("")}</ol></div></article>`; }).join("");
+}
+$("cards").onclick = e => { const b = e.target.closest("[data-p]"); if (b) { open({pack: b.dataset.p, n: +b.dataset.n}); location.hash = "play"; } };
+$("daily").onclick = () => { open({day: today()}); location.hash = "play"; };
+
+/* ---------- make ---------- */
+$("mpack").innerHTML = PACKS.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join("") + `<option value="own">Your own words</option>`;
+const M = S.own || {}; if (M.pack) $("mpack").value = M.pack; if (M.words) $("own").value = M.words; if (M.step) $("mstep").value = M.step; $("mseed").value = M.seed || "orange";
+const form = () => { const own = $("mpack").value === "own"; $("ownl").hidden = !own; $("stepl").hidden = own; const s = OW.STEPS[$("mstep").value - 1]; $("stepv").textContent = `${$("mstep").value} of 12, ${s.n} words`; S.own = {pack: $("mpack").value, words: $("own").value, step: +$("mstep").value, seed: $("mseed").value}; save(); };
+$("mform").oninput = form;
+function ownWords(text) {
+  const keep = [], out = [];
+  for (const raw of text.toUpperCase().split(/[\s,;]+/).filter(Boolean)) {
+    const w = raw.normalize("NFD").replace(/[^A-Z]/g, "");
+    if (keep.includes(w)) continue;
+    if (w.length < 3 || w.length > 9) out.push(`${raw} (needs 3 to 9 letters)`);
+    else if (keep.some(k => OW.clashes(k, w))) out.push(`${w} (overlaps ${keep.find(k => OW.clashes(k, w))})`);
+    else if (keep.length === 8) out.push(`${w} (8 words is the limit)`);
+    else keep.push(w);
+  }
+  return {keep, out};
+}
+function makeLevel(e) {
+  if (e) e.preventDefault(); form();
+  const own = $("mpack").value === "own", seed = $("mseed").value.trim() || "orange"; let g = null, note = "", name;
+  $("mout").hidden = true;
+  if (own) {
+    const {keep, out} = ownWords($("own").value); name = "Your words"; if (out.length) note = "Left out: " + out.join(", ") + ". ";
+    if (keep.length < 3) { $("mmsg").textContent = note + "Add at least 3 usable words."; return; }
+    for (let k = 0; k < 40 && !g; k++) { g = OW.build(keep, seed + "/own" + k, 2); if (g) g.draws = k + 1; }
+    if (!g) { $("mmsg").textContent = note + "These words won't fit together. Try ones that share more letters, or use fewer."; return; }
+  } else { const p = packOf($("mpack").value), st = $("mstep").value - 1; name = `${p.name}, made`; g = OW.make(p.words, st, `${p.id}-${st}-${seed}`); if (!g) { $("mmsg").textContent = "No level passed for that seed. Try a new one."; return; } }
+  const L = OW.decode(g.level), v = still(L), one = L.slots.every(s => OW.traces(L.grid, L.nb, s.w).length === 1);
+  $("mmsg").textContent = note + "Made and checked.";
+  $("mout").hidden = false; $("mout").className = "two mini";
+  $("mout").innerHTML = `<div><dl class="facts"><dt>Words</dt><dd>${L.slots.length}</dd><dt>Letters</dt><dd>${L.slots.reduce((a, s) => a + s.w.length, 0)}</dd><dt>Tiles</dt><dd>${L.grid.filter(Boolean).length}</dd><dt>Crossings</dt><dd>${g.crossings}</dd><dt>Attempts</dt><dd>${g.draws}</dd><dt>One route each</dt><dd>${one ? "yes" : "no"}</dd></dl>
+    <div class="ctl" style="justify-content:start;margin-top:16px"><button type="button" class="go" id="mplay">Play it</button><button type="button" id="mcopy">Copy level code</button></div></div><details id="mpeek"><summary style="cursor:pointer;line-height:44px">Show the answers</summary>${v.cw}<div style="height:16px"></div>${v.board}</details>`;
+  $("mplay").onclick = () => { delete S.found.own; delete S.shown.own; delete S.bonus.own; open({str: g.level, name}); location.hash = "play"; };
+  $("mcopy").onclick = () => { const b = $("mcopy"), ok = t => { b.textContent = t; setTimeout(() => b.textContent = "Copy level code", 1800); }; try { navigator.clipboard.writeText(g.level).then(() => ok("Copied"), () => ok("Couldn't copy")); } catch (x) { ok("Couldn't copy"); } };
+}
+$("mform").onsubmit = makeLevel;
+$("mrand").onclick = () => { $("mseed").value = Math.random().toString(36).slice(2, 8); makeLevel(); };
+form();
+
+/* ---------- pages ---------- */
+const PAGES = ["play", "packs", "make"];
+function route() {
+  const h = location.hash.slice(1), p = PAGES.includes(h) ? h : "play";
+  PAGES.forEach(x => $(x).hidden = x !== p); $("menu").open = false;
+  document.querySelectorAll("#tabs a").forEach(a => a.hash === "#" + p ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  if (p === "packs") drawPacks(); if (p === "make" && $("mout").hidden) makeLevel();
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+document.querySelectorAll(".bar li a").forEach(a => a.addEventListener("click", () => { $("menu").open = false; }));
+try { open(S.last && (S.last.pack ? packOf(S.last.pack) && S.last.n < 12 : S.last.str || S.last.day) ? (S.last.day ? {day: today()} : S.last) : {pack: "dogs", n: 0}); } catch (e) { open({pack: "dogs", n: 0}); }
+route();
+}
+</script>
+</body>
+</html>
