@@ -2095,3 +2095,45 @@ body[data-mode="orange"] .track-also-appears-meta {
         border-top-color: #000000;
     }
 }
+
+/* Photo credit: hover with a mouse, tap on touch, repeated in the footer */
+[data-photo-credit] {
+    position: relative;
+}
+
+[data-photo-credit]::after {
+    content: "Photo: " attr(data-photo-credit);
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 0.5rem;
+    background: rgba(0, 0, 0, 0.8);
+    color: #FFFFFF;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-align: center;
+    text-transform: none;
+    opacity: 0;
+    pointer-events: none;
+}
+
+[data-photo-credit].is-credit-open::after {
+    opacity: 1;
+}
+
+@media (hover: hover) {
+    [data-photo-credit]:hover::after {
+        opacity: 1;
+    }
+}
+
+@media print {
+    [data-photo-credit]::after {
+        opacity: 1;
+    }
+}
+
+.footer-credit {
+    font-size: 0.7rem;
+}

@@ -1,5 +1,5 @@
 /* deadmanifesto - lightweight same-origin page router
-   Swaps <main> only so the persistent audio player keeps playing.
+   Swaps <main> and <footer> only so the persistent audio player keeps playing.
    No cookies, no tracking, no storage. */
 (function () {
     'use strict';
@@ -262,6 +262,12 @@
 
         currentMain.replaceWith(nextMain);
         currentMain = nextMain;
+
+        var currentFooter = document.querySelector('body > footer');
+        var nextFooter = nextDocument.querySelector('body > footer');
+        if (currentFooter && nextFooter) {
+            currentFooter.replaceWith(nextFooter);
+        }
 
         var keepClasses = ['dm-admin-active'];
         var previousClasses = document.body.className.split(/\s+/);

@@ -242,7 +242,7 @@ def page_shell(
 <link rel="icon" type="image/svg+xml" href="{prefix}assets/images/favicon.svg">
 <meta name="theme-color" content="#000000">
 <title>{escape(title)} - deadmanifesto</title>
-<link rel="stylesheet" href="{prefix}style.css?v=22">
+<link rel="stylesheet" href="{prefix}style.css?v=23">
 <link rel="stylesheet" href="{prefix}assets/sitemap.css?v=2">
 <link rel="alternate" type="application/rss+xml" title="deadmanifesto changelog" href="{SITE}/feed.xml">
 </head>
@@ -270,7 +270,7 @@ def page_shell(
     <p class="footer-privacy">No cookies or tracking by default.</p>
 </footer>
 <script src="{prefix}assets/theme.js?v=4" defer></script>
-<script src="{prefix}assets/site-ui.js?v=3" defer></script>
+<script src="{prefix}assets/site-ui.js?v=4" defer></script>
 <script src="{prefix}assets/player-prefs.js?v=3" defer></script>
 </body>
 </html>

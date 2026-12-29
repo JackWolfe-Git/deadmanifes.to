@@ -272,6 +272,26 @@
         wirePrintButtons();
     }
 
+    // Photo credits: a tap shows the credit, a second tap or a tap elsewhere hides it.
+    // Mouse users get it on hover, from the stylesheet.
+    function closeCredits(except) {
+        document.querySelectorAll('.is-credit-open').forEach(function (node) {
+            if (node !== except) { node.classList.remove('is-credit-open'); }
+        });
+    }
+
+    document.addEventListener('click', function (event) {
+        var photo = event.target.closest('[data-photo-credit]');
+        closeCredits(photo);
+        if (photo && event.pointerType !== 'mouse') {
+            photo.classList.toggle('is-credit-open');
+        }
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') { closeCredits(null); }
+    });
+
     window.SiteUI = window.SiteUI || {};
     window.SiteUI.refresh = init;
 
