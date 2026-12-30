@@ -9,7 +9,7 @@ import posixpath
 import re
 
 ROOT = Path(__file__).resolve().parent
-SITE = "https://jackwolfe-git.github.io/deadmanifes.to"
+SITE = "https://deadmanifesto.com"
 
 TAPES = ["oxox", "mainframe", "denial", "unreal", "obliviability", "obsolescence"]
 FLIPS = ["club-foot", "flips", "flips-2"]

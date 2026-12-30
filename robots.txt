@@ -6,4 +6,4 @@ Disallow: /search-index.json
 
 # Unfinished pages use noindex tags. They are not blocked here, so crawlers can read the tag.
 
-Sitemap: https://jackwolfe-git.github.io/deadmanifes.to/sitemap.xml
+Sitemap: https://deadmanifesto.com/sitemap.xml
