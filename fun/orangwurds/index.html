@@ -105,7 +105,7 @@ body[data-mode=orange] button.go{border-color:#000}
     <div class="cw" id="cw" role="img"></div>
     <div class="say" id="say" aria-live="polite"></div>
     <div class="board" id="board" role="group" aria-label="Letter tiles"></div>
-    <div class="ctl" id="ctl"><button type="button" id="hint">Hint</button><button type="button" id="again">Restart</button><button type="button" id="snd" aria-pressed="false">Sound: off</button></div>
+    <div class="ctl" id="ctl"><button type="button" id="hint">Hint</button><button type="button" id="again">Restart</button><button type="button" id="snd" aria-pressed="false">Sound: off</button><button type="button" id="rev" aria-pressed="false">Reverse: off</button></div>
     <div class="win" id="win" hidden></div>
   </div>
   <p class="how muted" id="bonus"></p>
@@ -170,7 +170,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";"
 const packOf = id => PACKS.find(p => p.id === id);
 
 /* ---------- saved state ---------- */
-let S = {done: {}, found: {}, shown: {}, bonus: {}, sound: false, last: null, own: null};
+let S = {done: {}, found: {}, shown: {}, bonus: {}, sound: false, reverse: false, last: null, own: null};
 try { S = {...S, ...JSON.parse(localStorage.getItem(KEY) || "{}")}; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
@@ -248,8 +248,9 @@ function draw() {
   $("board").hidden = $("ctl").hidden = $("say").hidden = won; $("win").hidden = !won;
   drawCw(); if (!won) drawBoard(); else drawWin();
   $("bonus").textContent = G.bonus.length ? "Bonus words: " + G.bonus.join(", ") : "";
-  $("again").textContent = "Restart"; $("snd").textContent = "Sound: " + (S.sound ? "on" : "off"); $("snd").setAttribute("aria-pressed", S.sound);
+  $("again").textContent = "Restart"; $("snd").textContent = "Sound: " + (S.sound ? "on" : "off"); $("snd").setAttribute("aria-pressed", S.sound); drawRev();
 }
+const drawRev = () => { $("rev").textContent = "Reverse: " + (S.reverse ? "on" : "off"); $("rev").setAttribute("aria-pressed", S.reverse); };
 function drawWin() {
   const r = G.ref, w = $("win"), all = r.pack && rowsDone(r.pack).every(Boolean);
   const nextN = r.pack ? rowsDone(r.pack).findIndex((d, i) => !d && i > r.n) : -1, anyN = r.pack ? rowsDone(r.pack).findIndex(d => !d) : -1, n = nextN >= 0 ? nextN : anyN;
@@ -263,7 +264,10 @@ const wipe = () => { G.found.clear(); G.shown.clear(); path = []; typed = ""; se
 let ac = null;
 const note = (k, len = .16) => { if (!S.sound) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime, st = [0, 2, 4, 7, 9]; o.type = "triangle"; o.frequency.value = 262 * Math.pow(2, (st[k % 5] + 12 * Math.floor(k / 5)) / 12); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.18, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len); } catch (e) {} };
 
-const slotFor = p => { const s = p.map(i => G.L.grid[i]).join(""); return G.L.slots.findIndex((x, n) => !G.found.has(n) && x.w === s); };
+const slotFor = p => { // an unfound answer spelled by this path; with reverse on, spelled backwards counts too
+  const s = p.map(i => G.L.grid[i]).join(""), find = w => G.L.slots.findIndex((x, n) => !G.found.has(n) && x.w === w), n = find(s);
+  return n < 0 && S.reverse ? find([...s].reverse().join("")) : n;
+};
 function clearPath() { path = []; typed = ""; tapping = false; drawPath(); }
 function submit() {
   const p = path.slice(), s = p.map(i => G.L.grid[i]).join(""), n = s.length > 2 ? slotFor(path) : -1;
@@ -337,6 +341,7 @@ $("hint").onclick = () => {
 };
 $("again").onclick = () => { if ($("again").textContent === "Restart") { $("again").textContent = "Really restart?"; setTimeout(() => { $("again").textContent = "Restart"; }, 3000); } else wipe(); };
 $("snd").onclick = () => { S.sound = !S.sound; save(); $("snd").textContent = "Sound: " + (S.sound ? "on" : "off"); $("snd").setAttribute("aria-pressed", S.sound); note(2, .3); };
+$("rev").onclick = () => { S.reverse = !S.reverse; save(); drawRev(); };
 $("prev").onclick = () => open({pack: G.ref.pack, n: G.ref.n - 1}); $("next").onclick = () => open({pack: G.ref.pack, n: G.ref.n + 1});
 
 /* ---------- packs ---------- */

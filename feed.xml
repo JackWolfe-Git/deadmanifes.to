@@ -7,6 +7,13 @@
     <language>en-gb</language>
     <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>0.3.30 - Orangwurds reverse words</title>
+      <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.3.30</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Adds a Reverse button to Orangwurds that lets answers be spelled backwards. It is off by default.</description>
+    </item>
+    <item>
       <title>0.3.29 - Orangwurds level codes</title>
       <link>https://jackwolfe-git.github.io/deadmanifes.to/about/#changelog</link>
       <guid isPermaLink="false">deadmanifesto-0.3.29</guid>
