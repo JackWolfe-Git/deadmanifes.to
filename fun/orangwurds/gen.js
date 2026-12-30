@@ -10,6 +10,8 @@ const OW = (() => {
     return () => { h = h + 0x6D2B79F5 | 0; let t = Math.imul(h ^ h >>> 15, 1 | h); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   };
   const shuffle = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // longest first with some jitter. The random draw happens once per word, outside the sort: engines call a comparator differently
+  const longFirst = (words, r, jitter) => shuffle(words, r).map(w => [w, w.length + (r() - .5) * jitter]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
   const reverse = w => [...w].reverse().join("");
   const clashes = (a, b) => a.includes(b) || b.includes(a) || a.includes(reverse(b)) || b.includes(reverse(a));
 
@@ -58,7 +60,7 @@ const OW = (() => {
         put.push({w, y, x, d}); y0 = Math.min(y0, y); x0 = Math.min(x0, x);
         y1 = Math.max(y1, y + d * (w.length - 1)); x1 = Math.max(x1, x + (1 - d) * (w.length - 1));
       };
-      let queue = shuffle(words, r).sort((a, b) => b.length - a.length + (r() - .5) * 4);
+      let queue = longFirst(words, r, 4);
       commit(queue.shift(), 0, 0, r() < .7 ? 0 : 1);
       let crossings = 0, stuck = 0;
       while (queue.length && stuck < queue.length) {
@@ -102,7 +104,7 @@ const OW = (() => {
 
   function board(words, r, W, H, maxUse = 4) {
     const nb = near(W, H), grid = Array(W * H).fill(""), use = Array(W * H).fill(0), paths = {};
-    const queue = shuffle(words, r).sort((a, b) => b.length - a.length + (r() - .5) * 3);
+    const queue = longFirst(words, r, 3);
     for (const w of queue) {
       let best = null, budget = 260;
       const path = [];
@@ -183,6 +185,26 @@ const OW = (() => {
     const pack = packs[day % packs.length], step = [3, 4, 5, 6, 7, 8, 10][wd];
     return {...make(pack.words, step, "daily-" + day), pack, step};
   }
-  return {daily, rng, shuffle, clashes, STEPS, LIM, near, traces, decode, build, make, pick};
+  // a pasted code: returns the cleaned code if it is a sound, solvable level, otherwise null
+  function read(text) {
+    const str = String(text).replace(/[\s"'`,]/g, ""), parts = str.split(";");
+    if (str.length > 400 || !/^[1-6]$/.test(parts[0]) || parts.length < 2 || parts.length > 13) return null;
+    if (!parts.slice(1).every(t => /^[A-Z]{3,9}[0-8][0-9a][01][0-9a-z]{3,9}$/.test(t))) return null;
+    const L = decode(str), W = L.cols, cw = new Map(), tile = [];
+    if (L.rows > 6) return null;
+    for (let n = 0; n < L.slots.length; n++) {
+      const s = L.slots[n];
+      if (s.path.length !== s.w.length || new Set(s.path).size !== s.w.length) return null;
+      if (L.slots.some((o, m) => m < n && clashes(o.w, s.w))) return null;
+      for (let k = 0; k < s.w.length; k++) {
+        const y = s.r + s.d * k, x = s.c + (1 - s.d) * k, id = y + "," + x, i = s.path[k];
+        if (y >= LIM.h || x >= LIM.w || (cw.has(id) && cw.get(id) !== s.w[k])) return null;
+        if ((tile[i] && tile[i] !== s.w[k]) || (k && !L.nb[s.path[k - 1]].includes(i))) return null;
+        cw.set(id, s.w[k]); tile[i] = s.w[k];
+      }
+    }
+    return L.slots.every(s => traces(L.grid, L.nb, s.w).length === 1) ? str : null;
+  }
+  return {read, daily, rng, shuffle, clashes, STEPS, LIM, near, traces, decode, build, make, pick};
 })();
 if (typeof module !== "undefined") module.exports = OW;

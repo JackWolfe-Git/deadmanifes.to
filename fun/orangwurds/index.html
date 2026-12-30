@@ -109,7 +109,7 @@ body[data-mode=orange] button.go{border-color:#000}
     <div class="win" id="win" hidden></div>
   </div>
   <p class="how muted" id="bonus"></p>
-  <p class="how muted">Drag across touching tiles, up, down or sideways, to spell a word. Backwards works too. The small number is how many words still need that tile. You can also tap the tiles one by one, or type.</p>
+  <p class="how muted">Drag across touching tiles, up, down or sideways, to spell a word. The small number is how many words still need that tile. You can also tap the tiles one by one, or type.</p>
 </section>
 
 <style>
@@ -145,6 +145,11 @@ body[data-mode=orange] button.go{border-color:#000}
     <label>Seed (same seed, same level)<input type="text" id="mseed" maxlength="40" autocomplete="off"></label>
     <div class="ctl" style="justify-content:start"><button class="go" id="mgo">Make level</button><button type="button" id="mrand">New seed</button></div>
   </form>
+  <form id="cform">
+    <label>Got a level code? Paste it here<input type="text" id="ccode" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+    <div class="ctl" style="justify-content:start"><button id="cgo">Play code</button></div>
+    <p id="cmsg" role="status" style="margin:0"></p>
+  </form>
   <p id="mmsg" role="status" style="margin-top:16px"></p>
   <div class="two" id="mout" hidden></div>
 </section>
@@ -155,7 +160,7 @@ body[data-mode=orange] button.go{border-color:#000}
   <p style="margin:0 auto"><a href="../../contact/">Contact</a> &middot; <a href="../../about/#disclaimer">Disclaimer</a> &middot; <a href="CREDITS.txt">Credits</a> &middot; <a href="../../about/privacy/">Privacy</a></p>
 </footer>
 
-<script src="gen.js?v=1"></script>
+<script src="gen.js?v=2"></script>
 <script src="banks.js?v=1"></script>
 <script src="levels.js?v=1"></script>
 <script>
@@ -205,7 +210,7 @@ const today = () => { const d = new Date(); return {y: d.getFullYear(), m: d.get
 
 function open(ref) { // {pack,n} or {day:{y,m,d}} or {str,name}
   let key, name, str;
-  if (ref.day) { const g = OW.daily(PACKS, ref.day.y, ref.day.m, ref.day.d); str = g.level; name = "Today: " + g.pack.name; key = "day-" + [ref.day.y, ref.day.m + 1, ref.day.d].join("-"); }
+  if (ref.day) { const g = OW.daily(PACKS, ref.day.y, ref.day.m, ref.day.d); str = g.level; name = "Today: " + g.pack.name; key = "day-" + [ref.day.y, ref.day.m + 1, ref.day.d].join("-") + "-v2"; }
   else if (ref.str) { str = ref.str; name = ref.name; key = "own"; }
   else { str = LEVELS[ref.pack][ref.n]; name = `${packOf(ref.pack).name} ${ref.n + 1} of 12`; key = ref.pack + "-" + (ref.n + 1); }
   const L = OW.decode(str);
@@ -258,10 +263,10 @@ const wipe = () => { G.found.clear(); G.shown.clear(); path = []; typed = ""; se
 let ac = null;
 const note = (k, len = .16) => { if (!S.sound) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime, st = [0, 2, 4, 7, 9]; o.type = "triangle"; o.frequency.value = 262 * Math.pow(2, (st[k % 5] + 12 * Math.floor(k / 5)) / 12); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.18, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len); } catch (e) {} };
 
-const slotFor = p => { const s = p.map(i => G.L.grid[i]).join(""), b = [...s].reverse().join(""); return G.L.slots.findIndex((x, n) => !G.found.has(n) && (x.w === s || x.w === b)); };
+const slotFor = p => { const s = p.map(i => G.L.grid[i]).join(""); return G.L.slots.findIndex((x, n) => !G.found.has(n) && x.w === s); };
 function clearPath() { path = []; typed = ""; tapping = false; drawPath(); }
 function submit() {
-  const s = path.map(i => G.L.grid[i]).join(""), n = s.length > 2 ? slotFor(path) : -1;
+  const p = path.slice(), s = p.map(i => G.L.grid[i]).join(""), n = s.length > 2 ? slotFor(path) : -1;
   if (n >= 0) {
     G.found.add(n); fresh = n; if (sel === n) sel = -1; path = []; typed = ""; tapping = false;
     const won = G.found.size === G.L.slots.length;
@@ -276,6 +281,7 @@ function submit() {
   if (s.length < 3) return say("Words have at least 3 letters");
   if (G.bonus.includes(s)) return say("Bonus word already found");
   if (dict && dict.has(s.toLowerCase()) && !G.L.slots.some(x => x.w === s)) { G.bonus.push(s); keep(); $("bonus").textContent = "Bonus words: " + G.bonus.join(", "); note(3, .3); return say(`Bonus word: ${s}`); }
+  if (slotFor(p.reverse()) >= 0) return say("Right word, but spell it forwards", true);
   say(`${s} is not in this one`, true);
 }
 const usable = i => i >= 0 && G.L.grid[i] && left(i) > 0;
@@ -335,7 +341,7 @@ $("prev").onclick = () => open({pack: G.ref.pack, n: G.ref.n - 1}); $("next").on
 
 /* ---------- packs ---------- */
 function drawPacks() {
-  const t = today(), p = PACKS[Math.round(Date.UTC(t.y, t.m, t.d) / 864e5) % PACKS.length], done = S.dayDone === "day-" + [t.y, t.m + 1, t.d].join("-");
+  const t = today(), p = PACKS[Math.round(Date.UTC(t.y, t.m, t.d) / 864e5) % PACKS.length], done = S.dayDone === "day-" + [t.y, t.m + 1, t.d].join("-") + "-v2";
   $("todayt").textContent = `Today's puzzle: ${p.name}${done ? ", cleared" : ""}`;
   $("cards").innerHTML = PACKS.map(p => { const d = rowsDone(p.id), n = d.filter(Boolean).length; return `<article class="pack">${pic(p.id, d)}<div><h2><span>${esc(p.name)}</span><span>${n}/12</span></h2><ol>${d.map((x, i) => `<li><button type="button" data-p="${p.id}" data-n="${i}" class="${x ? "done" : ""}" aria-label="${esc(p.name)} level ${i + 1}${x ? ", cleared" : ""}">${i + 1}</button></li>`).join("")}</ol></div></article>`; }).join("");
 }
@@ -378,6 +384,12 @@ function makeLevel(e) {
   $("mcopy").onclick = () => { const b = $("mcopy"), ok = t => { b.textContent = t; setTimeout(() => b.textContent = "Copy level code", 1800); }; try { navigator.clipboard.writeText(g.level).then(() => ok("Copied"), () => ok("Couldn't copy")); } catch (x) { ok("Couldn't copy"); } };
 }
 $("mform").onsubmit = makeLevel;
+$("cform").onsubmit = e => {
+  e.preventDefault(); const str = OW.read($("ccode").value);
+  $("cmsg").textContent = str ? "" : $("ccode").value.trim() ? "That code doesn't work. Copy the whole thing and try again." : "Paste a level code first.";
+  if (!str) return;
+  delete S.found.own; delete S.shown.own; delete S.bonus.own; $("ccode").value = ""; open({str, name: "Shared level"}); location.hash = "play";
+};
 $("mrand").onclick = () => { $("mseed").value = Math.random().toString(36).slice(2, 8); makeLevel(); };
 form();
 
