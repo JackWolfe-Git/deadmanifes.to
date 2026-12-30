@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Proven use cases from Ginger Deadman: shipped and R&amp;D systems, each with the problem, the stack and the result.">
+<link rel="canonical" href="https://jackwolfe-git.github.io/deadmanifes.to/deadmanifesto/use-cases/">
+<meta property="og:site_name" content="deadmanifesto">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Proven Use Cases - deadmanifesto">
+<meta property="og:description" content="Proven use cases from Ginger Deadman: shipped and R&amp;D systems, each with the problem, the stack and the result.">
+<meta property="og:url" content="https://jackwolfe-git.github.io/deadmanifes.to/deadmanifesto/use-cases/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Proven Use Cases - deadmanifesto">
+<meta name="twitter:description" content="Proven use cases from Ginger Deadman: shipped and R&amp;D systems, each with the problem, the stack and the result.">
+<link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+<meta name="theme-color" content="#000000">
+<title>Proven Use Cases - deadmanifesto</title>
+<link rel="stylesheet" href="../../style.css?v=23">
+<link rel="alternate" type="application/rss+xml" title="deadmanifesto changelog" href="https://jackwolfe-git.github.io/deadmanifes.to/feed.xml">
+</head>
+<body id="top">
+<header class="site-bar">
+  <details class="bar-menu"><summary class="bar-btn">Menu</summary><ul>
+            <li><a href="../../index.html">Home</a></li>
+            <li><a href="../../music/index.html">Listen</a></li>
+            <li><a href="../../ginger-deadman/index.html">Ginger Deadman</a></li>
+            <li><a aria-current="page" href="../../deadmanifesto/index.html">deadmanifesto</a></li>
+            <li><a href="../../deadmanifesto/career/index.html">Career</a></li>
+            <li><a href="../../fun/index.html">Fun</a></li>
+            <li><a href="../../contact/index.html">Contact</a></li>
+            <li><a href="../../about/index.html">About</a></li>
+        </ul></details>
+  <a class="bar-btn" href="../../index.html">Home</a>
+  <a class="bar-btn" href="../index.html">Up</a>
+  <a class="bar-btn" href="#top">Top</a>
+  <span class="bar-title">Proven Use Cases</span>
+<div class="bar-right"><button data-mode="dark" type="button" aria-label="Dark mode"></button><button data-mode="light" type="button" aria-label="Light mode"></button><button data-mode="orange" type="button" aria-label="Orange mode"></button></div>
+</header>
+
+<main>
+    <p><a href="../index.html">← Back to deadmanifesto</a></p>
+    <h1>Proven Use Cases</h1>
+    <p class="lede">Selected systems built and run in production, plus current R&amp;D threads. Each entry states the problem, the stack and the result.</p>
+
+    <section id="proven-use-cases">
+        <h2 class="use-case-group-title">Shipped</h2>
+        <div class="use-case-grid" data-use-case-grid="SHIPPED">
+            <article class="use-case-card" data-use-case-id="self-hosted-zero-bloat-web-architecture">
+                <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
+                <h4>Self-Hosted Zero-Bloat Web Architecture (<span class="nowrap">deadmanifes.to</span>)</h4>
+                <dl class="use-case-meta">
+                    <dt>Problem</dt><dd>The portfolio needed to publish music, lyrics and press without a CMS, build step, cookie banner or third-party page weight.</dd>
+                    <dt>Stack</dt><dd>Hand-written HTML, CSS and vanilla JS; GitHub Pages; cookie-free HTML5 audio; read-only tracklist drawer; Obsidian-to-HTML lyric sync.</dd>
+                    <dt>Result</dt><dd>A fast, indexable static site with no cookies or tracking, clean version control and a repeatable local editing loop.</dd>
+                </dl>
+            </article>
+            <article class="use-case-card" data-use-case-id="multi-model-agentic-cli-workflows">
+                <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
+                <h4>Multi-Model Agentic CLI Workflows (GDM-Vidya / OpenCode)</h4>
+                <dl class="use-case-meta">
+                    <dt>Problem</dt><dd>Solo development was bottlenecked by IDE context switching and the blind spots of relying on one model.</dd>
+                    <dt>Stack</dt><dd>OpenCode CLI, architect/worker model pairing, WSL2, repo-aware prompts and scripted audits.</dd>
+                    <dt>Result</dt><dd>Faster scaffolding and review loops, parallel investigation and no IDE lock-in.</dd>
+                </dl>
+            </article>
+            <article class="use-case-card" data-use-case-id="local-first-ai-private-search-stack">
+                <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
+                <h4>Local-First AI &amp; Private Search Stack</h4>
+                <dl class="use-case-meta">
+                    <dt>Problem</dt><dd>Sensitive prompts and research should not depend on external APIs or opaque search results.</dd>
+                    <dt>Stack</dt><dd>KoboldCpp, Jan, ComfyUI, containerized SearXNG and Docker.</dd>
+                    <dt>Result</dt><dd>Private local inference, image generation and meta-search for day-to-day work without cloud dependency.</dd>
+                </dl>
+            </article>
+            <article class="use-case-card" data-use-case-id="hardware-debloating-custom-os-environments">
+                <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
+                <h4>Hardware Debloating &amp; Custom OS Environments</h4>
+                <dl class="use-case-meta">
+                    <dt>Problem</dt><dd>Stock Android TV and mobile devices shipped with telemetry, bloat and inflexible input.</dd>
+                    <dt>Stack</dt><dd>Wireless ADB, telemetry removal, Key Mapper, MacroDroid and custom device profiles.</dd>
+                    <dt>Result</dt><dd>Leaner, quieter devices with remapped controls and automated routines.</dd>
+                </dl>
+            </article>
+            <!-- dm-use-case-end:SHIPPED -->
+        </div>
+
+        <h2 class="use-case-group-title">R&amp;D</h2>
+        <div class="use-case-grid" data-use-case-grid="R&amp;D">
+            <article class="use-case-card" data-use-case-id="audio-visual-single-take-creative-systems">
+                <p class="use-case-badge use-case-badge-rnd">[R&amp;D]</p>
+                <h4>Audio-Visual &amp; Single-Take Creative Systems</h4>
+                <dl class="use-case-meta">
+                    <dt>Problem</dt><dd>Live performance ideas were split between hardware, DAW and reactive visuals.</dd>
+                    <dt>Stack</dt><dd>Waldorf Blofeld, Ableton Live, TouchDesigner and an unedited single-take performance archive.</dd>
+                    <dt>Result</dt><dd>A repeatable audio-visual practice and a documented record of live takes.</dd>
+                </dl>
+            </article>
+            <!-- dm-use-case-end:R&D -->
+        </div>
+    </section>
+
+    <div class="hero-actions">
+        <a class="bar-btn" href="../career/index.html">Career</a>
+        <a class="bar-btn" href="../../contact/index.html">Contact</a>
+    </div>
+</main>
+<footer>
+    <p>Some Rights Reserved. &copy; deadmanifesto. MMXXVI</p>
+    <p class="footer-links"><a href="../../contact/">Contact</a> <span aria-hidden="true">·</span> <a href="../../about/#disclaimer">Disclaimer</a> <span aria-hidden="true">·</span> <a href="../../about/#licence">Licence</a> <span aria-hidden="true">·</span> <a href="../../about/privacy/">Privacy</a></p>
+    <p class="footer-privacy">No cookies or tracking by default.</p>
+</footer>
+<script src="../../assets/theme.js?v=4" defer></script>
+<script src="../../assets/site-ui.js?v=4" defer></script>
+<script src="../../assets/player-prefs.js?v=3" defer></script>
+</body>
+</html>

@@ -163,6 +163,7 @@ def build_sitemap_page(pages: dict[str, dict]) -> str:
         link_item(pages["deadmanifesto/index.html"], "../", "deadmanifesto"),
         link_item(pages["deadmanifesto/manifesto/index.html"], "../", "Manifesto"),
         link_item(pages["deadmanifesto/career/index.html"], "../", "Career"),
+        link_item(pages["deadmanifesto/use-cases/index.html"], "../", "Proven Use Cases"),
     ]
 
     fun_rows = [

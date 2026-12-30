@@ -80,13 +80,22 @@
   {
     "title": "Career - deadmanifesto",
     "url": "../deadmanifesto/career/",
-    "description": "Career credits, professional background and proven technical use cases for Ginger Deadman across game QA, production and creative work.",
+    "description": "Career credits and professional background for Ginger Deadman across game QA, production and creative work.",
     "headings": [
       "Game Credits",
-      "Professional History",
-      "Proven Use Cases"
+      "Professional History"
     ],
-    "text": "Helldivers 2, LEGO Horizon Adventures, Ravenbound, Call of the Wild: theAngler. Sony Interactive Entertainment, Universally Speaking, Avalanche Studios and LinkedIn. Full professional history. Proven use cases cover self-hosted web architecture, multi-model agentic CLI workflows, local-first AI and private search, hardware debloating and audio-visual systems."
+    "text": "Helldivers 2, LEGO Horizon Adventures, Ravenbound, Call of the Wild: theAngler. Sony Interactive Entertainment, Universally Speaking, Avalanche Studios and LinkedIn. Full professional history."
+  },
+  {
+    "title": "Proven Use Cases - deadmanifesto",
+    "url": "../deadmanifesto/use-cases/",
+    "description": "Proven use cases from Ginger Deadman: shipped and R&D systems, each with the problem, the stack and the result.",
+    "headings": [
+      "Shipped",
+      "R&D"
+    ],
+    "text": "Proven use cases cover self-hosted web architecture, multi-model agentic CLI workflows, local-first AI and private search, hardware debloating and audio-visual systems."
   },
   {
     "title": "Contact - deadmanifesto",
