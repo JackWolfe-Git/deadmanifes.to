@@ -290,6 +290,8 @@ def main() -> None:
     pages = {}
     for path in sorted(ROOT.rglob("*.html")):
         rel = path.relative_to(ROOT).as_posix()
+        if 'http-equiv="refresh"' in path.read_text(encoding="utf-8", errors="replace"):
+            continue  # Forwarding pages such as /listen/ stay off the sitemap.
         pages[rel] = page_data(path, rel)
 
     # The generated page may not exist on the first run.

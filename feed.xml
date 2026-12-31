@@ -7,6 +7,13 @@
     <language>en-gb</language>
     <lastBuildDate>Thu, 31 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>0.3.37 - forwarding addresses</title>
+      <link>https://deadmanifesto.com/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.3.37</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Forwards guessable addresses such as /listen/ and /career/ to the right page, and adds llms.txt for AI tools.</description>
+    </item>
+    <item>
       <title>0.3.36 - clean web addresses</title>
       <link>https://deadmanifesto.com/about/#changelog</link>
       <guid isPermaLink="false">deadmanifesto-0.3.36</guid>
