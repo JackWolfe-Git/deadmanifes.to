@@ -7,6 +7,13 @@
     <language>en-gb</language>
     <lastBuildDate>Thu, 31 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>0.4.9 - shorter addresses</title>
+      <link>https://deadmanifesto.com/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.4.9</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Make /work/ and /games/ forward to the Work and Games pages.</description>
+    </item>
+    <item>
       <title>0.4.8 - job history layout</title>
       <link>https://deadmanifesto.com/about/#changelog</link>
       <guid isPermaLink="false">deadmanifesto-0.4.8</guid>
