@@ -2137,3 +2137,18 @@ body[data-mode="orange"] .track-also-appears-meta {
 .footer-credit {
     font-size: 0.7rem;
 }
+
+/* Producer's notes: a box after the lyrics, hidden until it has been written */
+.producer-notes {
+    margin: 1.5rem 0;
+    padding: 0.25rem 1rem 0.5rem;
+    border: 1px solid currentColor;
+}
+
+.producer-notes[hidden] {
+    display: none;
+}
+
+.producer-notes p {
+    overflow-wrap: anywhere;
+}

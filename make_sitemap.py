@@ -199,11 +199,11 @@ def build_sitemap_page(pages: dict[str, dict]) -> str:
         description="A generated terminal tree of the current live deadmanifesto routes. Unfinished and legacy pages are omitted.",
         canonical=f"{SITE}/sitemap/",
         prefix="../",
-        up="../about/index.html",
+        up="../about/",
         bar_title="Sitemap",
         body=f"""
 <main class="sitemap-page">
-    <p><a href="../about/index.html">&larr; Back to About</a></p>
+    <p><a href="../about/">&larr; Back to About</a></p>
     <h1>Sitemap</h1>
     <p class="sitemap-intro">A generated terminal tree of the {all_count} current live routes. Unfinished and legacy pages are omitted. This page is <code>noindex</code>; crawlers should use <a href="../sitemap.xml">sitemap.xml</a>.</p>
     <p class="sitemap-legend"><span class="sitemap-tag public">public</span> indexable <span class="sitemap-tag noindex">noindex</span> linked but hidden from search</p>
@@ -212,7 +212,7 @@ def build_sitemap_page(pages: dict[str, dict]) -> str:
         {tree}
     </div>
     <div class="sitemap-actions">
-        <a class="bar-btn" href="../about/index.html">About</a>
+        <a class="bar-btn" href="../about/">About</a>
     </div>
     <p class="muted sitemap-note">Generated from the HTML tree by <code>make_sitemap.py</code>. Regenerate after adding, removing or moving pages.</p>
 </main>
@@ -250,23 +250,23 @@ def page_shell(
 <link rel="icon" type="image/svg+xml" href="{prefix}assets/images/favicon.svg">
 <meta name="theme-color" content="#000000">
 <title>{escape(title)} - deadmanifesto</title>
-<link rel="stylesheet" href="{prefix}style.css?v=23">
+<link rel="stylesheet" href="{prefix}style.css?v=24">
 <link rel="stylesheet" href="{prefix}assets/sitemap.css?v=2">
 <link rel="alternate" type="application/rss+xml" title="deadmanifesto changelog" href="{SITE}/feed.xml">
 </head>
 <body id="top">
 <header class="site-bar">
   <details class="bar-menu"><summary class="bar-btn">Menu</summary><ul>
-            <li><a href="{prefix}index.html">Home</a></li>
-            <li><a href="{prefix}music/index.html">Listen</a></li>
-            <li><a href="{prefix}ginger-deadman/index.html">Ginger Deadman</a></li>
-            <li><a href="{prefix}deadmanifesto/index.html">deadmanifesto</a></li>
-            <li><a href="{prefix}deadmanifesto/career/index.html">Career</a></li>
-            <li><a href="{prefix}fun/index.html">Fun</a></li>
-            <li><a href="{prefix}contact/index.html">Contact</a></li>
-            <li><a href="{prefix}about/index.html">About</a></li>
+            <li><a href="{prefix}">Home</a></li>
+            <li><a href="{prefix}music/">Listen</a></li>
+            <li><a href="{prefix}ginger-deadman/">Ginger Deadman</a></li>
+            <li><a href="{prefix}deadmanifesto/">deadmanifesto</a></li>
+            <li><a href="{prefix}deadmanifesto/career/">Career</a></li>
+            <li><a href="{prefix}fun/">Fun</a></li>
+            <li><a href="{prefix}contact/">Contact</a></li>
+            <li><a href="{prefix}about/">About</a></li>
         </ul></details>
-  <a class="bar-btn" href="{prefix}index.html">Home</a>
+  <a class="bar-btn" href="{prefix}">Home</a>
   <a class="bar-btn" href="{up}">Up</a>
   <a class="bar-btn" href="#top">Top</a>
   <span class="bar-title">{escape(bar_title)}</span>
@@ -279,7 +279,7 @@ def page_shell(
     <p class="footer-privacy">No cookies or tracking by default.</p>
 </footer>
 <script src="{prefix}assets/theme.js?v=4" defer></script>
-<script src="{prefix}assets/site-ui.js?v=4" defer></script>
+<script src="{prefix}assets/site-ui.js?v=5" defer></script>
 <script src="{prefix}assets/player-prefs.js?v=3" defer></script>
 </body>
 </html>

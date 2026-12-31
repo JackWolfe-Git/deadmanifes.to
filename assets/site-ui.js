@@ -1,3 +1,9 @@
+// Old links may still end in index.html: show the clean address instead.
+if (/^https?:$/.test(window.location.protocol) && /\/index\.html$/i.test(window.location.pathname)) {
+    window.history.replaceState(window.history.state, '',
+        window.location.pathname.replace(/index\.html$/i, '') + window.location.search + window.location.hash);
+}
+
 (function () {
     'use strict';
 

@@ -5,7 +5,28 @@
     <link>https://deadmanifesto.com/about/#changelog</link>
     <description>Shipped changes to deadmanifesto, the artist archive and portfolio of Ginger Deadman.</description>
     <language>en-gb</language>
-    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>0.3.36 - clean web addresses</title>
+      <link>https://deadmanifesto.com/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.3.36</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Drops index.html from links and the address bar.</description>
+    </item>
+    <item>
+      <title>0.3.35 - lyrics for 12 songs</title>
+      <link>https://deadmanifesto.com/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.3.35</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Adds lyrics to 12 songs, which completes Obliviability.</description>
+    </item>
+    <item>
+      <title>0.3.34 - producer's notes</title>
+      <link>https://deadmanifesto.com/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.3.34</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Adds a producer's notes box to every track page, shown once it has been written.</description>
+    </item>
     <item>
       <title>0.3.33 - Proven Use Cases trimmed</title>
       <link>https://deadmanifesto.com/about/#changelog</link>
