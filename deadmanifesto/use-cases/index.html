@@ -17,20 +17,19 @@
 <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
 <meta name="theme-color" content="#000000">
 <title>Proven Use Cases - deadmanifesto</title>
-<link rel="stylesheet" href="../../style.css?v=24">
+<link rel="stylesheet" href="../../style.css?v=25">
 <link rel="alternate" type="application/rss+xml" title="deadmanifesto changelog" href="https://deadmanifesto.com/feed.xml">
 </head>
 <body id="top">
 <header class="site-bar">
   <details class="bar-menu"><summary class="bar-btn">Menu</summary><ul>
             <li><a href="../../">Home</a></li>
-            <li><a href="../../music/">Listen</a></li>
-            <li><a href="../../ginger-deadman/">Ginger Deadman</a></li>
-            <li><a aria-current="page" href="../../deadmanifesto/">deadmanifesto</a></li>
-            <li><a href="../../deadmanifesto/career/">Career</a></li>
-            <li><a href="../../fun/">Fun</a></li>
-            <li><a href="../../contact/">Contact</a></li>
+            <li><a href="../../music/">Music</a></li>
+            <li><a aria-current="page" href="../../deadmanifesto/career/">Work</a></li>
+            <li><a href="../../fun/">Games</a></li>
+            <li><a href="../../deadmanifesto/manifesto/">deadmanifesto</a></li>
             <li><a href="../../about/">About</a></li>
+            <li><a href="../../contact/">Contact</a></li>
         </ul></details>
   <a class="bar-btn" href="../../">Home</a>
   <a class="bar-btn" href="../">Up</a>
@@ -40,213 +39,255 @@
 </header>
 
 <main>
-    <p><a href="../">← Back to deadmanifesto</a></p>
+    <p><a href="../career/">← Back to Work</a></p>
     <h1>Proven Use Cases</h1>
-    <p class="lede">Things I've built and use, plus current R&amp;D. Each one covers the problem, the stack and the result.</p>
+    <p class="lede">Things I've built and use, plus current R&amp;D. Tap a title for the problem, the stack and the result.</p>
 
     <section id="proven-use-cases">
         <h2 class="use-case-group-title">Shipped</h2>
         <div class="use-case-grid" data-use-case-grid="SHIPPED">
-            <article class="use-case-card" data-use-case-id="self-hosted-zero-bloat-web-architecture">
-                <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
-                <h4>Self-Hosted Zero-Bloat Web Architecture (<span class="nowrap">deadmanifes.to</span>)</h4>
-                <dl class="use-case-meta">
-                    <dt>Problem</dt><dd>The portfolio needed to publish music, lyrics and press without a CMS, build step, cookie banner or third-party page weight.</dd>
-                    <dt>Stack</dt><dd>Hand-written HTML, CSS and vanilla JS; GitHub Pages; cookie-free HTML5 audio; read-only tracklist drawer; Obsidian-to-HTML lyric sync.</dd>
-                    <dt>Result</dt><dd>A fast, indexable static site with no cookies or tracking, clean version control and a repeatable local editing loop.</dd>
-                </dl>
+            <article class="use-case-card" id="orangwurds-word-puzzle" data-use-case-id="orangwurds-word-puzzle">
+                <details>
+                    <summary><h4>Orangwurds Word Puzzle</h4></summary>
+                    <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
+                    <dl class="use-case-meta">
+                        <dt>Problem</dt><dd>Phone word games come buried in ads, timers and lives.</dd>
+                        <dt>Stack</dt><dd>Themed word banks, a seeded level generator, a separate level checker and plain HTML, CSS and JavaScript.</dd>
+                        <dt>Result</dt><dd>A live game with 96 checked levels, a daily puzzle and a level maker. No ads, accounts or tracking.</dd>
+                    </dl>
+                </details>
             </article>
-            <article class="use-case-card" data-use-case-id="multi-model-agentic-cli-workflows">
-                <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
-                <h4>Multi-Model Agentic CLI Workflows (GDM-Vidya / OpenCode)</h4>
-                <dl class="use-case-meta">
-                    <dt>Problem</dt><dd>Solo development was bottlenecked by IDE context switching and the blind spots of relying on one model.</dd>
-                    <dt>Stack</dt><dd>OpenCode CLI, architect/worker model pairing, WSL2, repo-aware prompts and scripted audits.</dd>
-                    <dt>Result</dt><dd>Faster scaffolding and review loops, parallel investigation and no IDE lock-in.</dd>
-                </dl>
+            <article class="use-case-card" id="self-hosted-zero-bloat-web-architecture" data-use-case-id="self-hosted-zero-bloat-web-architecture">
+                <details>
+                    <summary><h4>Self-Hosted Zero-Bloat Web Architecture (<span class="nowrap">deadmanifesto.com</span>)</h4></summary>
+                    <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
+                    <dl class="use-case-meta">
+                        <dt>Problem</dt><dd>The portfolio needed to publish music, lyrics and press without a CMS, build step, cookie banner or third-party page weight.</dd>
+                        <dt>Stack</dt><dd>Hand-written HTML, CSS and vanilla JS; GitHub Pages; cookie-free HTML5 audio; read-only tracklist drawer; Obsidian-to-HTML lyric sync.</dd>
+                        <dt>Result</dt><dd>A fast, indexable static site with no cookies or tracking, clean version control and a repeatable local editing loop.</dd>
+                    </dl>
+                </details>
             </article>
-            <article class="use-case-card" data-use-case-id="local-first-ai-private-search-stack">
-                <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
-                <h4>Local-First AI &amp; Private Search Stack</h4>
-                <dl class="use-case-meta">
-                    <dt>Problem</dt><dd>Sensitive prompts and research should not depend on external APIs or opaque search results.</dd>
-                    <dt>Stack</dt><dd>KoboldCpp, Jan, ComfyUI, containerized SearXNG and Docker.</dd>
-                    <dt>Result</dt><dd>Private local inference, image generation and meta-search for day-to-day work without cloud dependency.</dd>
-                </dl>
+            <article class="use-case-card" id="local-first-ai-private-search-stack" data-use-case-id="local-first-ai-private-search-stack">
+                <details>
+                    <summary><h4>Local-First AI &amp; Private Search Stack</h4></summary>
+                    <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
+                    <dl class="use-case-meta">
+                        <dt>Problem</dt><dd>Sensitive prompts and research should not depend on external APIs or opaque search results.</dd>
+                        <dt>Stack</dt><dd>KoboldCpp, Jan, ComfyUI, containerized SearXNG and Docker.</dd>
+                        <dt>Result</dt><dd>Private local inference, image generation and meta-search for day-to-day work without cloud dependency.</dd>
+                    </dl>
+                </details>
             </article>
-            <article class="use-case-card" data-use-case-id="hardware-debloating-custom-os-environments">
-                <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
-                <h4>Hardware Debloating &amp; Custom OS Environments</h4>
-                <dl class="use-case-meta">
-                    <dt>Problem</dt><dd>Stock Android TV and mobile devices shipped with telemetry, bloat and inflexible input.</dd>
-                    <dt>Stack</dt><dd>Wireless ADB, telemetry removal, Key Mapper, MacroDroid and custom device profiles.</dd>
-                    <dt>Result</dt><dd>Leaner, quieter devices with remapped controls and automated routines.</dd>
-                </dl>
+            <article class="use-case-card" id="hardware-debloating-custom-os-environments" data-use-case-id="hardware-debloating-custom-os-environments">
+                <details>
+                    <summary><h4>Hardware Debloating &amp; Custom OS Environments</h4></summary>
+                    <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
+                    <dl class="use-case-meta">
+                        <dt>Problem</dt><dd>Stock Android TV and mobile devices shipped with telemetry, bloat and inflexible input.</dd>
+                        <dt>Stack</dt><dd>Wireless ADB, telemetry removal, Key Mapper, MacroDroid and custom device profiles.</dd>
+                        <dt>Result</dt><dd>Leaner, quieter devices with remapped controls and automated routines.</dd>
+                    </dl>
+                </details>
             </article>
-            <article class="use-case-card" data-use-case-id="agent-to-agent-context-migration">
-                <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
-                <h4>Agent-to-Agent Context Migration</h4>
-                <dl class="use-case-meta">
-                    <dt>Problem</dt><dd>Moving between ChatGPT, Gemini Neon, Meta Muse and now Claude meant losing months of context.</dd>
-                    <dt>Stack</dt><dd>Curated Markdown handovers covering working style, projects, boundaries and open threads.</dd>
-                    <dt>Result</dt><dd>A portable brief another agent can ingest without starting cold.</dd>
-                </dl>
+            <article class="use-case-card" id="compact-disc-celebrations" data-use-case-id="compact-disc-celebrations">
+                <details>
+                    <summary><h4>Compact Disc Celebrations</h4></summary>
+                    <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
+                    <dl class="use-case-meta">
+                        <dt>Problem</dt><dd>I wanted to share music love without becoming another critic.</dd>
+                        <dt>Stack</dt><dd>A sub-minute phone video format with a physical CD, an end card and a one-word verdict.</dd>
+                        <dt>Result</dt><dd>A repeatable creator-led series that leaves the picks and verdicts with me.</dd>
+                    </dl>
+                </details>
             </article>
-            <article class="use-case-card" data-use-case-id="second-model-paste-back-protocol">
-                <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
-                <h4>Second-Model Paste-Back Protocol</h4>
-                <dl class="use-case-meta">
-                    <dt>Problem</dt><dd>One model alone has blind spots on coding and big decisions.</dd>
-                    <dt>Stack</dt><dd>Meta Muse drafts a precise prompt, Google's Gemini Neon or Hydrogen answers, and Muse checks the reply against known context.</dd>
-                    <dt>Result</dt><dd>A second opinion, without pretending the models are directly connected.</dd>
-                </dl>
+            <article class="use-case-card" id="lyrics-unpacking" data-use-case-id="lyrics-unpacking">
+                <details>
+                    <summary><h4>Lyrics Unpacking</h4></summary>
+                    <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
+                    <dl class="use-case-meta">
+                        <dt>Problem</dt><dd>Old songs carried meanings I wanted to test against my present memory.</dd>
+                        <dt>Stack</dt><dd>Line-by-line conversation using the public lyrics, with my corrections as the authority.</dd>
+                        <dt>Result</dt><dd>Deeper readings of songs like Spontenaity and Java, without generic praise or invented intent. The art didn't change, but my own understanding of its intention got stronger.</dd>
+                    </dl>
+                </details>
             </article>
-            <article class="use-case-card" data-use-case-id="scheduled-news-reports">
-                <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
-                <h4>Scheduled News Reports</h4>
-                <dl class="use-case-meta">
-                    <dt>Problem</dt><dd>Keeping up with world news, positive news and game breakthroughs meant doomscrolling.</dd>
-                    <dt>Stack</dt><dd>Scheduled Meta Muse research with a fixed format, confidence tags, numbers first and one source link.</dd>
-                    <dt>Result</dt><dd>Short daily briefings I can listen to and interrogate by two-word summary.</dd>
-                </dl>
+            <article class="use-case-card" id="ai-product-qa-and-bug-logging" data-use-case-id="ai-product-qa-and-bug-logging">
+                <details>
+                    <summary><h4>AI Product QA &amp; Bug Logging</h4></summary>
+                    <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
+                    <dl class="use-case-meta">
+                        <dt>Problem</dt><dd>Meta Muse and Instagram faults were disappearing into chat history.</dd>
+                        <dt>Stack</dt><dd>Dated bug notes, device context, reproduction detail and a feedback draft held until I approve sending.</dd>
+                        <dt>Result</dt><dd>A proper QA record rather than vague complaints. One day this will become an index of issues found in software and chatbots I use in my own time.</dd>
+                    </dl>
+                </details>
             </article>
-            <article class="use-case-card" data-use-case-id="weekly-instagram-reporting">
-                <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
-                <h4>Weekly Instagram Reporting</h4>
-                <dl class="use-case-meta">
-                    <dt>Problem</dt><dd>I didn't know which stories and reels actually landed.</dd>
-                    <dt>Stack</dt><dd>Instagram connector analytics with exact metric names and seven-day windows.</dd>
-                    <dt>Result</dt><dd>A weekly read on views, viewers, interactions, followers and best-performing posts.</dd>
-                </dl>
+            <article class="use-case-card" id="scheduled-news-reports" data-use-case-id="scheduled-news-reports">
+                <details>
+                    <summary><h4>Scheduled News Reports</h4></summary>
+                    <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
+                    <dl class="use-case-meta">
+                        <dt>Problem</dt><dd>Keeping up with world news, positive news and game breakthroughs meant doomscrolling.</dd>
+                        <dt>Stack</dt><dd>Scheduled Meta Muse research with a fixed format, confidence tags, numbers first and one source link.</dd>
+                        <dt>Result</dt><dd>Short daily briefings I can listen to and interrogate by two-word summary.</dd>
+                    </dl>
+                </details>
             </article>
-            <article class="use-case-card" data-use-case-id="approved-story-clip-production">
-                <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
-                <h4>Approved Story Clip Production</h4>
-                <dl class="use-case-meta">
-                    <dt>Problem</dt><dd>Turning a YouTube moment into a credited Instagram story risked adding unwanted material.</dd>
-                    <dt>Stack</dt><dd>Meta Muse clips to 9:16, shows a draft, waits for approval, then posts with the original link.</dd>
-                    <dt>Result</dt><dd>A verified live story made under explicit human control.</dd>
-                </dl>
+            <article class="use-case-card" id="multi-model-agentic-cli-workflows" data-use-case-id="multi-model-agentic-cli-workflows">
+                <details>
+                    <summary><h4>Multi-Model Agentic CLI Workflows (GDM-Vidya / OpenCode)</h4></summary>
+                    <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
+                    <dl class="use-case-meta">
+                        <dt>Problem</dt><dd>Solo development was bottlenecked by IDE context switching and the blind spots of relying on one model.</dd>
+                        <dt>Stack</dt><dd>OpenCode CLI, architect/worker model pairing, WSL2, repo-aware prompts and scripted audits.</dd>
+                        <dt>Result</dt><dd>Faster scaffolding and review loops, parallel investigation and no IDE lock-in.</dd>
+                    </dl>
+                </details>
             </article>
-            <article class="use-case-card" data-use-case-id="lyrics-unpacking">
-                <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
-                <h4>Lyrics Unpacking</h4>
-                <dl class="use-case-meta">
-                    <dt>Problem</dt><dd>Old songs carried meanings I wanted to test against my present memory.</dd>
-                    <dt>Stack</dt><dd>Line-by-line conversation using the public lyrics, with my corrections as the authority.</dd>
-                    <dt>Result</dt><dd>Deeper readings of songs like Spontenaity and Java, without generic praise or invented intent. The art didn't change, but my own understanding of its intention got stronger.</dd>
-                </dl>
+            <article class="use-case-card" id="agent-to-agent-context-migration" data-use-case-id="agent-to-agent-context-migration">
+                <details>
+                    <summary><h4>Agent-to-Agent Context Migration</h4></summary>
+                    <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
+                    <dl class="use-case-meta">
+                        <dt>Problem</dt><dd>Moving between ChatGPT, Gemini Neon, Meta Muse and now Claude meant losing months of context.</dd>
+                        <dt>Stack</dt><dd>Curated Markdown handovers covering working style, projects, boundaries and open threads.</dd>
+                        <dt>Result</dt><dd>A portable brief another agent can ingest without starting cold.</dd>
+                    </dl>
+                </details>
             </article>
-            <article class="use-case-card" data-use-case-id="compact-disc-celebrations">
-                <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
-                <h4>Compact Disc Celebrations</h4>
-                <dl class="use-case-meta">
-                    <dt>Problem</dt><dd>I wanted to share music love without becoming another critic.</dd>
-                    <dt>Stack</dt><dd>A sub-minute phone video format with a physical CD, an end card and a one-word verdict.</dd>
-                    <dt>Result</dt><dd>A repeatable creator-led series that leaves the picks and verdicts with me.</dd>
-                </dl>
+            <article class="use-case-card" id="second-model-paste-back-protocol" data-use-case-id="second-model-paste-back-protocol">
+                <details>
+                    <summary><h4>Second-Model Paste-Back Protocol</h4></summary>
+                    <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
+                    <dl class="use-case-meta">
+                        <dt>Problem</dt><dd>One model alone has blind spots on coding and big decisions.</dd>
+                        <dt>Stack</dt><dd>Meta Muse drafts a precise prompt, Google's Gemini Neon or Hydrogen answers, and Muse checks the reply against known context.</dd>
+                        <dt>Result</dt><dd>A second opinion, without pretending the models are directly connected.</dd>
+                    </dl>
+                </details>
             </article>
-            <article class="use-case-card" data-use-case-id="technical-troubleshooting-companion">
-                <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
-                <h4>Technical Troubleshooting Companion</h4>
-                <dl class="use-case-meta">
-                    <dt>Problem</dt><dd>Small setup faults were blocking bigger work.</dd>
-                    <dt>Stack</dt><dd>Guided checks for Private DNS, Windows debloat, startup processes and Claude install requirements.</dd>
-                    <dt>Result</dt><dd>Working Cloudflare DNS, an obsolete PC made usable and a clear Windows update path.</dd>
-                </dl>
+            <article class="use-case-card" id="approved-story-clip-production" data-use-case-id="approved-story-clip-production">
+                <details>
+                    <summary><h4>Approved Story Clip Production</h4></summary>
+                    <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
+                    <dl class="use-case-meta">
+                        <dt>Problem</dt><dd>Turning a YouTube moment into a credited Instagram story risked adding unwanted material.</dd>
+                        <dt>Stack</dt><dd>Meta Muse clips to 9:16, shows a draft, waits for approval, then posts with the original link.</dd>
+                        <dt>Result</dt><dd>A verified live story made under explicit human control.</dd>
+                    </dl>
+                </details>
             </article>
-            <article class="use-case-card" data-use-case-id="ai-product-qa-and-bug-logging">
-                <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
-                <h4>AI Product QA &amp; Bug Logging</h4>
-                <dl class="use-case-meta">
-                    <dt>Problem</dt><dd>Meta Muse and Instagram faults were disappearing into chat history.</dd>
-                    <dt>Stack</dt><dd>Dated bug notes, device context, reproduction detail and a feedback draft held until I approve sending.</dd>
-                    <dt>Result</dt><dd>A proper QA record rather than vague complaints. One day this will become an index of issues found in software and chatbots I use in my own time.</dd>
-                </dl>
+            <article class="use-case-card" id="weekly-instagram-reporting" data-use-case-id="weekly-instagram-reporting">
+                <details>
+                    <summary><h4>Weekly Instagram Reporting</h4></summary>
+                    <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
+                    <dl class="use-case-meta">
+                        <dt>Problem</dt><dd>I didn't know which stories and reels actually landed.</dd>
+                        <dt>Stack</dt><dd>Instagram connector analytics with exact metric names and seven-day windows.</dd>
+                        <dt>Result</dt><dd>A weekly read on views, viewers, interactions, followers and best-performing posts.</dd>
+                    </dl>
+                </details>
             </article>
-            <article class="use-case-card" data-use-case-id="orangwurds-word-puzzle">
-                <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
-                <h4>Orangwurds Word Puzzle</h4>
-                <dl class="use-case-meta">
-                    <dt>Problem</dt><dd>Phone word games come buried in ads, timers and lives.</dd>
-                    <dt>Stack</dt><dd>Themed word banks, a seeded level generator, a separate level checker and plain HTML, CSS and JavaScript.</dd>
-                    <dt>Result</dt><dd>A live game with 96 checked levels, a daily puzzle and a level maker. No ads, accounts or tracking.</dd>
-                </dl>
+            <article class="use-case-card" id="technical-troubleshooting-companion" data-use-case-id="technical-troubleshooting-companion">
+                <details>
+                    <summary><h4>Technical Troubleshooting Companion</h4></summary>
+                    <p class="use-case-badge use-case-badge-shipped">[SHIPPED]</p>
+                    <dl class="use-case-meta">
+                        <dt>Problem</dt><dd>Small setup faults were blocking bigger work.</dd>
+                        <dt>Stack</dt><dd>Guided checks for Private DNS, Windows debloat, startup processes and Claude install requirements.</dd>
+                        <dt>Result</dt><dd>Working Cloudflare DNS, an obsolete PC made usable and a clear Windows update path.</dd>
+                    </dl>
+                </details>
             </article>
             <!-- dm-use-case-end:SHIPPED -->
         </div>
 
         <h2 class="use-case-group-title">R&amp;D</h2>
         <div class="use-case-grid" data-use-case-grid="R&amp;D">
-            <article class="use-case-card" data-use-case-id="audio-visual-single-take-creative-systems">
-                <p class="use-case-badge use-case-badge-rnd">[R&amp;D]</p>
-                <h4>Audio-Visual &amp; Single-Take Creative Systems</h4>
-                <dl class="use-case-meta">
-                    <dt>Problem</dt><dd>Live performance ideas were split between hardware, DAW and reactive visuals.</dd>
-                    <dt>Stack</dt><dd>Waldorf Blofeld, Ableton Live, TouchDesigner and an unedited single-take performance archive.</dd>
-                    <dt>Result</dt><dd>A repeatable audio-visual practice and a documented record of live takes.</dd>
-                </dl>
+            <article class="use-case-card" id="orange-operating-system" data-use-case-id="orange-operating-system">
+                <details>
+                    <summary><h4>Orange Operating System</h4></summary>
+                    <p class="use-case-badge use-case-badge-rnd">[R&amp;D]</p>
+                    <dl class="use-case-meta">
+                        <dt>Problem</dt><dd>Old laptops are too weak for modern bloated systems.</dd>
+                        <dt>Stack</dt><dd>Debian, LXQt, GitHub configuration, thin-client profiles and a remote AI host.</dd>
+                        <dt>Result</dt><dd>A finalised spec for the Samsung N145 Plus and Compaq CQ57, still awaiting proper hardware testing.</dd>
+                    </dl>
+                </details>
             </article>
-            <article class="use-case-card" data-use-case-id="social-content-strategy">
-                <p class="use-case-badge use-case-badge-rnd">[R&amp;D]</p>
-                <h4>Social Content Strategy</h4>
-                <dl class="use-case-meta">
-                    <dt>Problem</dt><dd>I was overthinking posting time, quality and format.</dd>
-                    <dt>Stack</dt><dd>Instagram analytics, trial reels and a lean-into-spam rule.</dd>
-                    <dt>Result</dt><dd>A working strategy, with political story-to-reel repurposing still undecided.</dd>
-                </dl>
+            <article class="use-case-card" id="oranglot-language-app" data-use-case-id="oranglot-language-app">
+                <details>
+                    <summary><h4>Oranglot Language App</h4></summary>
+                    <p class="use-case-badge use-case-badge-rnd">[R&amp;D]</p>
+                    <dl class="use-case-meta">
+                        <dt>Problem</dt><dd>Language tools didn't match my Northwest English phonetics.</dd>
+                        <dt>Stack</dt><dd>Offline HTML, CSS and JavaScript for Greek, Korean, flashcards, quizzes and local stats.</dd>
+                        <dt>Result</dt><dd>A prototype direction for a zero-cookie personal learning tool. Much potential here.</dd>
+                    </dl>
+                </details>
             </article>
-            <article class="use-case-card" data-use-case-id="oranglot-language-app">
-                <p class="use-case-badge use-case-badge-rnd">[R&amp;D]</p>
-                <h4>Oranglot Language App</h4>
-                <dl class="use-case-meta">
-                    <dt>Problem</dt><dd>Language tools didn't match my Northwest English phonetics.</dd>
-                    <dt>Stack</dt><dd>Offline HTML, CSS and JavaScript for Greek, Korean, flashcards, quizzes and local stats.</dd>
-                    <dt>Result</dt><dd>A prototype direction for a zero-cookie personal learning tool. Much potential here.</dd>
-                </dl>
+            <article class="use-case-card" id="audio-visual-single-take-creative-systems" data-use-case-id="audio-visual-single-take-creative-systems">
+                <details>
+                    <summary><h4>Audio-Visual &amp; Single-Take Creative Systems</h4></summary>
+                    <p class="use-case-badge use-case-badge-rnd">[R&amp;D]</p>
+                    <dl class="use-case-meta">
+                        <dt>Problem</dt><dd>Live performance ideas were split between hardware, DAW and reactive visuals.</dd>
+                        <dt>Stack</dt><dd>Waldorf Blofeld, Ableton Live, TouchDesigner and an unedited single-take performance archive.</dd>
+                        <dt>Result</dt><dd>A repeatable audio-visual practice and a documented record of live takes.</dd>
+                    </dl>
+                </details>
             </article>
-            <article class="use-case-card" data-use-case-id="orange-operating-system">
-                <p class="use-case-badge use-case-badge-rnd">[R&amp;D]</p>
-                <h4>Orange Operating System</h4>
-                <dl class="use-case-meta">
-                    <dt>Problem</dt><dd>Old laptops are too weak for modern bloated systems.</dd>
-                    <dt>Stack</dt><dd>Debian, LXQt, GitHub configuration, thin-client profiles and a remote AI host.</dd>
-                    <dt>Result</dt><dd>A finalised spec for the Samsung N145 Plus and Compaq CQ57, still awaiting proper hardware testing.</dd>
-                </dl>
+            <article class="use-case-card" id="unified-device-infrastructure" data-use-case-id="unified-device-infrastructure">
+                <details>
+                    <summary><h4>Unified Device Infrastructure</h4></summary>
+                    <p class="use-case-badge use-case-badge-rnd">[R&amp;D]</p>
+                    <dl class="use-case-meta">
+                        <dt>Problem</dt><dd>Computers, phones, drives and audio behaved like separate islands.</dd>
+                        <dt>Stack</dt><dd>Tailscale, LocalSend, Ethernet transfer, tower staging drives and future talk-based control.</dd>
+                        <dt>Result</dt><dd>A partial home system, with the unified operating layer still to build. Multiple approaches in planning until I strike genius on this one.</dd>
+                    </dl>
+                </details>
             </article>
-            <article class="use-case-card" data-use-case-id="obsidian-knowledge-base">
-                <p class="use-case-badge use-case-badge-rnd">[R&amp;D]</p>
-                <h4>Obsidian Knowledge Base</h4>
-                <dl class="use-case-meta">
-                    <dt>Problem</dt><dd>Lyrics, projects and research were scattered across Keep, chats and repos.</dd>
-                    <dt>Stack</dt><dd>Markdown vault ownership, with AI reading and writing only under my rules.</dd>
-                    <dt>Result</dt><dd>A planned portable centre that no single AI vendor owns.</dd>
-                </dl>
+            <article class="use-case-card" id="obsidian-knowledge-base" data-use-case-id="obsidian-knowledge-base">
+                <details>
+                    <summary><h4>Obsidian Knowledge Base</h4></summary>
+                    <p class="use-case-badge use-case-badge-rnd">[R&amp;D]</p>
+                    <dl class="use-case-meta">
+                        <dt>Problem</dt><dd>Lyrics, projects and research were scattered across Keep, chats and repos.</dd>
+                        <dt>Stack</dt><dd>Markdown vault ownership, with AI reading and writing only under my rules.</dd>
+                        <dt>Result</dt><dd>A planned portable centre that no single AI vendor owns.</dd>
+                    </dl>
+                </details>
             </article>
-            <article class="use-case-card" data-use-case-id="unified-device-infrastructure">
-                <p class="use-case-badge use-case-badge-rnd">[R&amp;D]</p>
-                <h4>Unified Device Infrastructure</h4>
-                <dl class="use-case-meta">
-                    <dt>Problem</dt><dd>Computers, phones, drives and audio behaved like separate islands.</dd>
-                    <dt>Stack</dt><dd>Tailscale, LocalSend, Ethernet transfer, tower staging drives and future talk-based control.</dd>
-                    <dt>Result</dt><dd>A partial home system, with the unified operating layer still to build. Multiple approaches in planning until I strike genius on this one.</dd>
-                </dl>
+            <article class="use-case-card" id="custom-invoice-maker" data-use-case-id="custom-invoice-maker">
+                <details>
+                    <summary><h4>Custom Invoice Maker</h4></summary>
+                    <p class="use-case-badge use-case-badge-rnd">[R&amp;D]</p>
+                    <dl class="use-case-meta">
+                        <dt>Problem</dt><dd>A solo performer needed invoices in their own format, made from a phone, without full accounting software.</dd>
+                        <dt>Stack</dt><dd>A phone-first web form with a live preview, PDF export, remembered venues and fees, automatic numbering and paid or unpaid tracking.</dd>
+                        <dt>Result</dt><dd>A working prototype: enter the venue, date and fee, then save the PDF. I may come back to it one day.</dd>
+                    </dl>
+                </details>
             </article>
-            <article class="use-case-card" data-use-case-id="custom-invoice-maker">
-                <p class="use-case-badge use-case-badge-rnd">[R&amp;D]</p>
-                <h4>Custom Invoice Maker</h4>
-                <dl class="use-case-meta">
-                    <dt>Problem</dt><dd>A solo performer needed invoices in their own format, made from a phone, without full accounting software.</dd>
-                    <dt>Stack</dt><dd>A phone-first web form with a live preview, PDF export, remembered venues and fees, automatic numbering and paid or unpaid tracking.</dd>
-                    <dt>Result</dt><dd>A working prototype: enter the venue, date and fee, then save the PDF. An offline Android version is planned next.</dd>
-                </dl>
+            <article class="use-case-card" id="social-content-strategy" data-use-case-id="social-content-strategy">
+                <details>
+                    <summary><h4>Social Content Strategy</h4></summary>
+                    <p class="use-case-badge use-case-badge-rnd">[R&amp;D]</p>
+                    <dl class="use-case-meta">
+                        <dt>Problem</dt><dd>I was overthinking posting time, quality and format.</dd>
+                        <dt>Stack</dt><dd>Instagram analytics, trial reels and a lean-into-spam rule.</dd>
+                        <dt>Result</dt><dd>A working strategy, with political story-to-reel repurposing still undecided.</dd>
+                    </dl>
+                </details>
             </article>
             <!-- dm-use-case-end:R&D -->
         </div>
     </section>
 
     <div class="hero-actions">
-        <a class="bar-btn" href="../career/">Career</a>
+        <a class="bar-btn" href="../career/">Work</a>
         <a class="bar-btn" href="../../contact/">Contact</a>
     </div>
 </main>
@@ -256,7 +297,7 @@
     <p class="footer-privacy">No cookies or tracking by default.</p>
 </footer>
 <script src="../../assets/theme.js?v=4" defer></script>
-<script src="../../assets/site-ui.js?v=5" defer></script>
+<script src="../../assets/site-ui.js?v=6" defer></script>
 <script src="../../assets/player-prefs.js?v=3" defer></script>
 </body>
 </html>

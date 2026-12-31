@@ -17,20 +17,19 @@
 <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 <meta name="theme-color" content="#000000">
 <title>deadmanifesto - Ginger Deadman</title>
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 <link rel="alternate" type="application/rss+xml" title="deadmanifesto changelog" href="https://deadmanifesto.com/feed.xml">
 </head>
 <body id="top">
 <header class="site-bar">
   <details class="bar-menu"><summary class="bar-btn">Menu</summary><ul>
             <li><a aria-current="page" href="./">Home</a></li>
-            <li><a href="music/">Listen</a></li>
-            <li><a href="ginger-deadman/">Ginger Deadman</a></li>
-            <li><a href="deadmanifesto/">deadmanifesto</a></li>
-            <li><a href="deadmanifesto/career/">Career</a></li>
-            <li><a href="fun/">Fun</a></li>
-            <li><a href="contact/">Contact</a></li>
+            <li><a href="music/">Music</a></li>
+            <li><a href="deadmanifesto/career/">Work</a></li>
+            <li><a href="fun/">Games</a></li>
+            <li><a href="deadmanifesto/manifesto/">deadmanifesto</a></li>
             <li><a href="about/">About</a></li>
+            <li><a href="contact/">Contact</a></li>
         </ul></details>
   <a class="bar-btn" href="./">Home</a>
   <a class="bar-btn" href="#top">Top</a>
@@ -54,87 +53,57 @@
         </figure>
     </section>
 
-    <section class="home-links">
-        <h2>Start here</h2>
-        <div class="card-grid">
-            <article class="card">
-                <h3><a href="music/">Listen</a></h3>
-                <p>The discography: tapes, flips and streaming links.</p>
+    <section class="home-links" aria-label="Main sections">
+        <div class="door-grid">
+            <article class="card door">
+                <h2><a href="music/">Music</a></h2>
+                <p>Albums, flips and tapes, with the songs I'm proudest of first.</p>
             </article>
-            <article class="card">
-                <h3><a href="ginger-deadman/">Ginger Deadman</a></h3>
-                <p>Artist profile, biography and the routes into the music.</p>
+            <article class="card door">
+                <h2><a href="deadmanifesto/career/">Work</a></h2>
+                <p>Things I've built, game credits and work history.</p>
             </article>
-            <article class="card">
-                <h3><a href="deadmanifesto/">deadmanifesto</a></h3>
-                <p>The manifesto, career and professional work behind the name.</p>
+            <article class="card door">
+                <h2><a href="fun/">Games</a></h2>
+                <p>Orangwurds, a word puzzle with no ads.</p>
             </article>
         </div>
     </section>
 
-    <section class="player-settings" id="player-settings">
-        <div class="player-settings-head">
-            <p class="eyebrow">Global permissions</p>
-            <h2>Media settings</h2>
-            <p class="muted">Choose which audio and video hosts can load on this site. Everything is off by default, and the same choice follows you across every page.</p>
-        </div>
-        <div class="player-settings-accept-row">
-            <button class="bar-btn player-settings-accept" type="button" data-player-accept-all>Accept all</button>
-            <span class="muted">Enables every host below. You can still turn them off one by one.</span>
-        </div>
-        <div class="player-settings-grid">
-            <button class="player-setting" type="button" role="switch" aria-checked="false" data-player-host="catbox">
-                <span class="player-setting-copy">
-                    <span class="player-setting-kind">Audio</span>
-                    <strong>Catbox</strong>
-                    <span>Direct MP3 audio for the track player.</span>
-                </span>
-                <span class="player-setting-state" data-player-host-state>Off</span>
-            </button>
-            <button class="player-setting" type="button" role="switch" aria-checked="false" data-player-host="soundcloud">
-                <span class="player-setting-copy">
-                    <span class="player-setting-kind">Audio</span>
-                    <strong>SoundCloud</strong>
-                    <span>Click-to-load SoundCloud embeds.</span>
-                </span>
-                <span class="player-setting-state" data-player-host-state>Off</span>
-            </button>
-            <button class="player-setting" type="button" role="switch" aria-checked="false" data-player-host="archive">
-                <span class="player-setting-copy">
-                    <span class="player-setting-kind">Video</span>
-                    <strong>Internet Archive</strong>
-                    <span>Direct video files from archive.org.</span>
-                </span>
-                <span class="player-setting-state" data-player-host-state>Off</span>
-            </button>
-            <button class="player-setting" type="button" role="switch" aria-checked="false" data-player-host="vimeo">
-                <span class="player-setting-copy">
-                    <span class="player-setting-kind">Video</span>
-                    <strong>Vimeo</strong>
-                    <span>Click-to-load Vimeo embeds.</span>
-                </span>
-                <span class="player-setting-state" data-player-host-state>Off</span>
-            </button>
-            <button class="player-setting" type="button" role="switch" aria-checked="false" data-player-host="youtube">
-                <span class="player-setting-copy">
-                    <span class="player-setting-kind">Video</span>
-                    <strong>YouTube</strong>
-                    <span>Privacy-enhanced YouTube embeds.</span>
-                </span>
-                <span class="player-setting-state" data-player-host-state>Off</span>
-            </button>
-        </div>
-        <p class="player-settings-status" data-player-settings-status role="status" aria-live="polite">All media hosts are off. No third-party media will load.</p>
-        <div class="player-settings-actions">
-            <button class="bar-btn player-settings-reset" type="button" data-player-settings-reset disabled>Turn all off</button>
-            <button class="bar-btn" type="button" data-media-settings-open>Open global settings</button>
+    <section class="manifesto-band">
+        <h2>The deadmanifesto</h2>
+        <p class="manifesto-line">I don't want to watch the AI era happen. I want to take part in it.</p>
+        <p><a class="bar-btn" href="deadmanifesto/manifesto/">Read the deadmanifesto</a></p>
+    </section>
+
+    <section>
+        <h2>Start with these</h2>
+        <div class="start-lists">
+            <ol class="start-list">
+                <li><a href="music/albums/obsolescence/tank/">Tank</a> <span class="start-album">Obsolescence</span></li>
+                <li><a href="music/albums/flips/grind/">Grind</a> <span class="start-album">Flips</span></li>
+                <li><a href="music/albums/obliviability/royal-flush/">Royal Flush</a> <span class="start-album">Obliviability</span></li>
+                <li><a href="music/albums/flips/java/">Java</a> <span class="start-album">Flips</span></li>
+                <li><a href="music/albums/obsolescence/tourettic/">Tourettic</a> <span class="start-album">Obsolescence</span></li>
+            </ol>
+            <details class="start-more">
+                <summary class="bar-btn">More</summary>
+                <ol class="start-list" start="6">
+                    <li><a href="music/albums/obsolescence/amnesiac/">Amnesiac</a> <span class="start-album">Obsolescence</span></li>
+                    <li><a href="music/albums/obsolescence/plagiarist/">Plagiarist</a> <span class="start-album">Obsolescence</span></li>
+                    <li><a href="music/albums/obliviability/minneapolis/">Minneapolis</a> <span class="start-album">Obliviability</span></li>
+                    <li><a href="music/albums/obliviability/imposter-syndrome/">Imposter Syndrome</a> <span class="start-album">Obliviability</span></li>
+                    <li><a href="music/albums/club-foot/youre-so-sweet-leave-the-door-open-extended-flip/">you&#x27;re so sweet (Leave the door open extended flip)</a> <span class="start-album">Club Foot</span></li>
+                    <li><a href="music/albums/club-foot/fire-in-the-monkeys-sinus-laura-les-flip/">Fire In The Monkey&#x27;s Sinus (Laura Les Flip)</a> <span class="start-album">Club Foot</span></li>
+                </ol>
+                <p><a class="bar-btn" href="music/">Even more?</a></p>
+            </details>
         </div>
     </section>
 
     <section>
-        <h2>Biography</h2>
-        <p>The bio covers the artist background and contact routes. Direct email is coming soon; the socials are live now.</p>
-        <p><a href="ginger-deadman/about/bio/">Read the bio</a></p>
+        <h2>Say hello</h2>
+        <p>Music, work or anything else: <a href="mailto:ginger@deadmanifesto.com">ginger@deadmanifesto.com</a></p>
     </section>
 </main>
 <footer>
@@ -144,7 +113,7 @@
     <p class="footer-privacy">No cookies or tracking by default.</p>
 </footer>
 <script src="assets/theme.js?v=4" defer></script>
-<script src="assets/site-ui.js?v=5" defer></script>
+<script src="assets/site-ui.js?v=6" defer></script>
 <script src="assets/player-prefs.js?v=3" defer></script>
 </body>
 </html>

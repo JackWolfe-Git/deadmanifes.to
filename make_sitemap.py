@@ -11,7 +11,8 @@ import re
 ROOT = Path(__file__).resolve().parent
 SITE = "https://deadmanifesto.com"
 
-TAPES = ["oxox", "mainframe", "denial", "unreal", "obliviability", "obsolescence"]
+ALBUMS = ["obsolescence", "obliviability"]
+TAPES = ["unreal", "denial", "mainframe", "oxox"]
 FLIPS = ["club-foot", "flips", "flips-2"]
 
 
@@ -147,11 +148,13 @@ def build_sitemap_page(pages: dict[str, dict]) -> str:
         link_item(pages["404.html"], "../", "404"),
     ]
 
-    music_rows = [link_item(pages["music/index.html"], "../", "Listen")]
+    music_rows = [link_item(pages["music/index.html"], "../", "Music")]
+    albums_rows = [release_details(slug, pages, "../") for slug in ALBUMS]
     tapes_rows = [release_details(slug, pages, "../") for slug in TAPES]
     flips_rows = [release_details(slug, pages, "../") for slug in FLIPS]
-    music_rows.append(group_folder("tapes", tapes_rows))
+    music_rows.append(group_folder("albums", albums_rows))
     music_rows.append(group_folder("flips", flips_rows))
+    music_rows.append(group_folder("tapes", tapes_rows))
 
     ginger_rows = [
         link_item(pages["ginger-deadman/index.html"], "../", "Ginger Deadman"),
@@ -162,12 +165,12 @@ def build_sitemap_page(pages: dict[str, dict]) -> str:
     manifesto_rows = [
         link_item(pages["deadmanifesto/index.html"], "../", "deadmanifesto"),
         link_item(pages["deadmanifesto/manifesto/index.html"], "../", "Manifesto"),
-        link_item(pages["deadmanifesto/career/index.html"], "../", "Career"),
+        link_item(pages["deadmanifesto/career/index.html"], "../", "Work"),
         link_item(pages["deadmanifesto/use-cases/index.html"], "../", "Proven Use Cases"),
     ]
 
     fun_rows = [
-        link_item(pages["fun/index.html"], "../", "Fun"),
+        link_item(pages["fun/index.html"], "../", "Games"),
         # Full page load: the router only swaps <main>, which would leave the game's scripts behind.
         link_item(pages["fun/orangwurds/index.html"], "../", "Orangwurds").replace("<li>", "<li data-no-pjax>", 1),
     ]
@@ -250,7 +253,7 @@ def page_shell(
 <link rel="icon" type="image/svg+xml" href="{prefix}assets/images/favicon.svg">
 <meta name="theme-color" content="#000000">
 <title>{escape(title)} - deadmanifesto</title>
-<link rel="stylesheet" href="{prefix}style.css?v=24">
+<link rel="stylesheet" href="{prefix}style.css?v=25">
 <link rel="stylesheet" href="{prefix}assets/sitemap.css?v=2">
 <link rel="alternate" type="application/rss+xml" title="deadmanifesto changelog" href="{SITE}/feed.xml">
 </head>
@@ -258,13 +261,12 @@ def page_shell(
 <header class="site-bar">
   <details class="bar-menu"><summary class="bar-btn">Menu</summary><ul>
             <li><a href="{prefix}">Home</a></li>
-            <li><a href="{prefix}music/">Listen</a></li>
-            <li><a href="{prefix}ginger-deadman/">Ginger Deadman</a></li>
-            <li><a href="{prefix}deadmanifesto/">deadmanifesto</a></li>
-            <li><a href="{prefix}deadmanifesto/career/">Career</a></li>
-            <li><a href="{prefix}fun/">Fun</a></li>
+            <li><a href="{prefix}music/">Music</a></li>
+            <li><a href="{prefix}deadmanifesto/career/">Work</a></li>
+            <li><a href="{prefix}fun/">Games</a></li>
+            <li><a href="{prefix}deadmanifesto/manifesto/">deadmanifesto</a></li>
+            <li><a aria-current="page" href="{prefix}about/">About</a></li>
             <li><a href="{prefix}contact/">Contact</a></li>
-            <li><a href="{prefix}about/">About</a></li>
         </ul></details>
   <a class="bar-btn" href="{prefix}">Home</a>
   <a class="bar-btn" href="{up}">Up</a>
@@ -279,7 +281,7 @@ def page_shell(
     <p class="footer-privacy">No cookies or tracking by default.</p>
 </footer>
 <script src="{prefix}assets/theme.js?v=4" defer></script>
-<script src="{prefix}assets/site-ui.js?v=5" defer></script>
+<script src="{prefix}assets/site-ui.js?v=6" defer></script>
 <script src="{prefix}assets/player-prefs.js?v=3" defer></script>
 </body>
 </html>

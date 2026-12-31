@@ -2,11 +2,11 @@
 
 > The archive and portfolio of Ginger Deadman: experimental hip-hop and electronic music, games, career and use cases.
 
-Menu names don't always match page addresses, so use the links below instead of guessing. For example, Listen is at /music/ and Career is at /deadmanifesto/career/. Track pages live at /music/albums/{album}/{track}/ and are linked from each release page.
+Menu names don't always match page addresses, so use the links below instead of guessing. For example, Work is at /deadmanifesto/career/ and Games is at /fun/. Track pages live at /music/albums/{album}/{track}/ and are linked from each release page.
 
 ## Music
 
-- [Listen](https://deadmanifesto.com/music/): the full catalogue: albums, tapes and flips, with links to every release and track page
+- [Music](https://deadmanifesto.com/music/): the full catalogue: albums, flips and tapes, with links to every release and track page
 
 ## Artist and work
 
@@ -14,19 +14,19 @@ Menu names don't always match page addresses, so use the links below instead of 
 - [Bio](https://deadmanifesto.com/ginger-deadman/about/bio/): biography
 - [deadmanifesto](https://deadmanifesto.com/deadmanifesto/): hub for the manifesto, career and use cases
 - [Manifesto](https://deadmanifesto.com/deadmanifesto/manifesto/): a working philosophy for building with AI
-- [Career](https://deadmanifesto.com/deadmanifesto/career/): game credits and professional background
+- [Work](https://deadmanifesto.com/deadmanifesto/career/): use cases, game credits and professional background
 - [Proven Use Cases](https://deadmanifesto.com/deadmanifesto/use-cases/): shipped and R&D systems, each with the problem, stack and result
 
 ## Games
 
-- [Fun](https://deadmanifesto.com/fun/): games made for the site
+- [Games](https://deadmanifesto.com/fun/): games made for the site
 - [Orangwurds](https://deadmanifesto.com/fun/orangwurds/): a calm word puzzle with no ads
 
 ## About the site
 
-- [About](https://deadmanifesto.com/about/): disclaimer, licence and full changelog
+- [About](https://deadmanifesto.com/about/): who Ginger Deadman is, licence, disclaimer and full changelog
 - [Tools](https://deadmanifesto.com/about/tools/): what the site is made with
 - [Privacy](https://deadmanifesto.com/about/privacy/): how the site handles data
-- [Contact](https://deadmanifesto.com/contact/): social and contact links
+- [Contact](https://deadmanifesto.com/contact/): email and social links
 - [Sitemap](https://deadmanifesto.com/sitemap.xml): addresses of the main public pages
 - [RSS feed](https://deadmanifesto.com/feed.xml): changelog updates

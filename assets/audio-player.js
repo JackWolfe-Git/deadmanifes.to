@@ -52,21 +52,6 @@
         return;
     }
 
-    var lock = document.createElement('div');
-    lock.className = 'audio-player-lock';
-    lock.hidden = true;
-    lock.innerHTML = '<p class="audio-player-lock-copy">Catbox audio is off.</p>' +
-        '<button class="bar-btn audio-player-lock-action" type="button" data-audio-enable-host="catbox">Enable Catbox</button>';
-    player.appendChild(lock);
-    var lockButton = lock.querySelector('[data-audio-enable-host]');
-    if (lockButton) {
-        lockButton.addEventListener('click', function () {
-            if (!enableCatbox() && prefs && typeof prefs.openSettings === 'function') {
-                prefs.openSettings('catbox');
-            }
-        });
-    }
-
     function unloadSource() {
         if (sourceLoaded || audio.hasAttribute('src')) {
             audio.pause();
@@ -90,14 +75,8 @@
         player.dataset.locked = locked ? 'true' : 'false';
         if (locked) {
             unloadSource();
-            lock.hidden = false;
-            hint.textContent = 'catbox off';
-            toggle.setAttribute('aria-label', 'Enable Catbox');
-            toggle.title = 'Enable Catbox';
             player.dataset.state = 'paused';
-            return;
         }
-        lock.hidden = true;
         if (!sourceLoaded) {
             hint.textContent = 'press play';
             toggle.setAttribute('aria-label', 'Play ' + state.title);
@@ -105,48 +84,41 @@
         }
     }
 
-    function enableCatbox() {
-        if (!prefs || typeof prefs.set !== 'function') {
-            return false;
-        }
-        prefs.set('catbox', true);
-        announce('Catbox enabled. Press play.');
-        toggle.focus();
-        return true;
-    }
+    // Nothing is requested from Catbox until the visitor says yes. The answer is
+    // kept in the shared media settings, so this is only asked once.
+    var consent = null;
 
-    function focusCatboxEnable() {
-        var button = document.querySelector('[data-audio-off-note] [data-audio-enable-host="catbox"]');
-        if (button) {
-            button.focus();
-            return true;
-        }
-        return false;
+    function closeConsent() {
+        consent.close();
+        toggle.focus();
     }
 
     function promptCatbox() {
-        setLocked(true);
-        announce('Catbox audio is off. Use Enable Catbox.');
-        focusCatboxEnable();
-    }
-
-    function enhanceAudioOffNote() {
-        var note = document.querySelector('[data-audio-off-note]');
-        if (!note || note.querySelector('[data-audio-enable-host="catbox"]')) {
+        if (!prefs || typeof prefs.set !== 'function') {
             return;
         }
-        note.textContent = 'Catbox audio is off. ';
-        var button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'bar-btn audio-off-enable';
-        button.setAttribute('data-audio-enable-host', 'catbox');
-        button.textContent = 'Enable Catbox';
-        button.addEventListener('click', function () {
-            if (!enableCatbox() && prefs && typeof prefs.openSettings === 'function') {
-                prefs.openSettings('catbox');
-            }
-        });
-        note.appendChild(button);
+        if (!consent) {
+            consent = document.createElement('dialog');
+            consent.className = 'audio-consent';
+            consent.setAttribute('aria-labelledby', 'audio-consent-title');
+            consent.innerHTML = '<h2 id="audio-consent-title">Play from Catbox?</h2>' +
+                '<p>The music is stored on Catbox, an outside host. Playing it shares your IP address with them, like visiting any website.</p>' +
+                '<p>I\'ll remember this. You can change it with the Media button.</p>' +
+                '<div class="hero-actions"><button class="bar-btn" type="button" data-consent-yes>Yes, play</button>' +
+                '<button class="bar-btn" type="button" data-consent-no>Not now</button></div>';
+            document.body.appendChild(consent);
+            consent.querySelector('[data-consent-yes]').addEventListener('click', function () {
+                closeConsent();
+                prefs.set('catbox', true);
+                playAudio();
+            });
+            consent.querySelector('[data-consent-no]').addEventListener('click', closeConsent);
+        }
+        if (typeof consent.showModal !== 'function') {
+            prefs.openSettings('catbox');
+        } else if (!consent.open) {
+            consent.showModal();
+        }
     }
 
     function loadSource() {
@@ -1152,7 +1124,7 @@
             player.dataset.loading = 'false';
             currentEl.textContent = formatTimeDisplay(0);
             durationEl.textContent = durationText();
-            hint.textContent = catboxEnabled() ? 'press play' : 'catbox off';
+            hint.textContent = 'press play';
             seek.disabled = true;
             backButton.disabled = true;
             forwardButton.disabled = true;
@@ -1551,7 +1523,6 @@
     document.addEventListener('site:pagechange', function () {
         closePopup(false);
         closeSeekPopup(false);
-        enhanceAudioOffNote();
     });
 
     toggle.addEventListener('click', function () {
@@ -1767,7 +1738,6 @@
     setVolume(volume.value);
     updateLabels();
     setLocked(!catboxEnabled());
-    enhanceAudioOffNote();
 
     if (!state.src) {
         hint.textContent = 'source pending';

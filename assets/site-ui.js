@@ -265,6 +265,24 @@ if (/^https?:$/.test(window.location.protocol) && /\/index\.html$/i.test(window.
         target.textContent = years + ' years, ' + months + ' months, ' + days + ' days';
     }
 
+    // Links can point inside a closed dropdown: open it on arrival.
+    function openLinkedTarget() {
+        var id = window.location.hash.slice(1);
+        if (id === 'player-settings') { // Old address of the settings that were on Home.
+            window.SiteUI.openMediaSettings();
+            return;
+        }
+        var target = id && document.getElementById(id);
+        if (!target) { return; }
+        var box = target.matches('.use-case-card') ? target.querySelector('details') : target.closest('details');
+        if (!box || box.classList.contains('bar-menu')) { return; }
+        while (box) {
+            box.open = true;
+            box = box.parentElement.closest('details');
+        }
+        target.scrollIntoView();
+    }
+
     function wirePrintButtons() {
         document.querySelectorAll('[data-print]').forEach(function (button) {
             button.addEventListener('click', function () { window.print(); });
@@ -276,7 +294,10 @@ if (/^https?:$/.test(window.location.protocol) && /\/index\.html$/i.test(window.
         injectMediaSettings();
         updateAge();
         wirePrintButtons();
+        openLinkedTarget();
     }
+
+    window.addEventListener('hashchange', openLinkedTarget);
 
     // Photo credits: a tap shows the credit, a second tap or a tap elsewhere hides it.
     // Mouse users get it on hover, from the stylesheet.

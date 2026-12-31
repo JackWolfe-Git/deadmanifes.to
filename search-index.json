@@ -4,22 +4,26 @@
     "url": "../",
     "description": "The portfolio of Ginger Deadman.",
     "headings": [
-      "deadmanifesto",
-      "Start here",
-      "Media settings",
-      "Biography"
+      "Music",
+      "Work",
+      "Games",
+      "The deadmanifesto",
+      "Start with these",
+      "Say hello"
     ],
-    "text": "I'm a poet; I just do my own thing. Experimental entertainment by Ginger Deadman. Listen, bio and contact routes. Media settings opt in to Catbox, SoundCloud, Internet Archive, Vimeo and YouTube. All are off by default."
+    "text": "I'm a poet; I just do my own thing. Experimental entertainment by Ginger Deadman. Music, work, games and the deadmanifesto. Start with Tank, Grind, Royal Flush, Java and Tourettic. Email ginger@deadmanifesto.com."
   },
   {
-    "title": "Listen - deadmanifesto",
+    "title": "Music - deadmanifesto",
     "url": "../music/",
-    "description": "The deadmanifesto catalogue so far: tapes and flips from oxox and Ginger Deadman, plus a Spotify follow link.",
+    "description": "The deadmanifesto catalogue so far: flips and tapes from oxox and Ginger Deadman, plus a Spotify follow link.",
     "headings": [
-      "Flips",
-      "Tapes"
+      "Start here",
+      "Albums",
+      "Tapes",
+      "Flips"
     ],
-    "text": "the deadmanifesto catalogue so far. Club Foot (2019-2021, 27 tracks), Flips (2021, 27 tracks), Flips 2 (2023, coming soon), then tapes newest-first: Obsolescence (2022, 12 tracks), Obliviability (2020, Album, 14 tracks), Unreal (2017, Experimental, 5 tracks), Denial (2016, EP, 4 tracks), mainframe (2016, Tape, 4 tracks), oxox (2015, Tape, 6 tracks). Denial and Unreal are oxox releases; Obliviability is the first Ginger Deadman album. Follow on Spotify."
+    "text": "Listen to the deadmanifesto catalogue so far. Start here: Tank, Grind, Royal Flush, Java, Tourettic, Amnesiac, Plagiarist, Minneapolis, Imposter Syndrome, you're so sweet (Leave the door open extended flip), Fire In The Monkey's Sinus (Laura Les Flip). Albums: Obsolescence (2022, 12 tracks) and Obliviability (2020, 14 tracks). Tapes: Unreal (2017), Denial (2016, EP), mainframe (2016) and oxox (2015). Flips: Club Foot (2019-2021, 27 tracks), Flips (2021, 27 tracks) and Flips 2 (2023, coming soon). Denial and Unreal are oxox releases; Obliviability is the first Ginger Deadman album. Follow on Spotify."
   },
   {
     "title": "Ginger Deadman - artist profile",
@@ -28,8 +32,8 @@
     "headings": [
       "Start here",
       "About",
-      "Listen",
-      "Career"
+      "Music",
+      "Work"
     ],
     "text": "Experimental stuff is cool. Bio, discography and career links."
   },
@@ -78,14 +82,15 @@
     "text": "Version 1.1, 8 November 2026. AI-assisted versus AI-generated work, responsibility and attribution, individual capability, infrastructure and environment. Models used: Big Pickle, Gemini 4 Argon, Deepseek 4.1 flash, Gemini 3.1 Pro, Gemini 3.5 Flash-Lite, Gemini 3.8 Flash, Gemma 4, Beam Free, GPT 4o mini, GPT 6 Luna. Writing note: drafts are edited against Anbeeld's WRITING.md; the aim is clear, specific prose, not detector evasion."
   },
   {
-    "title": "Career - deadmanifesto",
+    "title": "Work - deadmanifesto",
     "url": "../deadmanifesto/career/",
     "description": "Career credits and professional background for Ginger Deadman across game QA, production and creative work.",
     "headings": [
+      "Proven Use Cases",
       "Game Credits",
       "Professional History"
     ],
-    "text": "Helldivers 2, LEGO Horizon Adventures, Ravenbound, Call of the Wild: theAngler. Sony Interactive Entertainment, Universally Speaking, Avalanche Studios and LinkedIn. Full professional history."
+    "text": "Career. Helldivers 2, LEGO Horizon Adventures, Ravenbound, Call of the Wild: theAngler. Sony Interactive Entertainment, Universally Speaking, Avalanche Studios and LinkedIn. Full professional history."
   },
   {
     "title": "Proven Use Cases - deadmanifesto",
@@ -100,24 +105,27 @@
   {
     "title": "Contact - deadmanifesto",
     "url": "../contact/",
-    "description": "Contact Ginger Deadman and deadmanifesto. Social links, SoundCloud, gaming platforms, RSS and email. Email is coming soon.",
+    "description": "Contact Ginger Deadman and deadmanifesto. Social links, SoundCloud, gaming platforms, RSS and email.",
     "headings": [
       "Contact"
     ],
-    "text": "Instagram, YouTube, TikTok, RateYourMusic, LinkedIn, Steam, Xbox, PlayStation, EA, RSS feed, then email, which is coming soon."
+    "text": "Email ginger@deadmanifesto.com. Instagram, YouTube, TikTok, RateYourMusic, SoundCloud, LinkedIn, Steam, Xbox, PlayStation, EA and the RSS feed."
   },
   {
     "title": "About - deadmanifesto",
     "url": "../about/",
-    "description": "About deadmanifesto: disclaimer, changelog, tools, site structure and privacy.",
+    "description": "About Ginger Deadman and deadmanifesto: who I am, how the site works, licence, disclaimer and changelog.",
     "headings": [
-      "Useful links",
+      "Who I am",
+      "How this site works",
+      "Free to use",
+      "How AI is used",
       "Disclaimer",
+      "Takedown & corrections",
       "Changelog",
-      "Planning phase",
       "Robots"
     ],
-    "text": "About deadmanifesto, the disclaimer, the full changelog, the planning phase, the tools page, the generated current-route sitemap, the site structure notes and the privacy route."
+    "text": "Who Ginger Deadman is, the free-to-use licence, privacy, how AI is used, the disclaimer, takedowns through legal@deadmanifesto.com and the full changelog."
   },
   {
     "title": "Privacy - deadmanifesto",
@@ -150,7 +158,7 @@
     "text": "Big Pickle, Gemini, Deepseek, Gemma, Beam, GPT, opencode, Gemini, Kilo, Ollama, Google Photos, BandLab Mastering, Python, PowerShell, Git, GitHub Pages, HTML, CSS, JavaScript, Miro, Jira, Obsidian, Anytype, Ableton Live, Logic Pro, Cubase, FL Studio and Audacity. Links open official product pages or Wikipedia."
   },
   {
-    "title": "Fun - deadmanifesto",
+    "title": "Games - deadmanifesto",
     "url": "../fun/",
     "description": "Games: Orangwurds, a calm word puzzle with no ads.",
     "headings": [

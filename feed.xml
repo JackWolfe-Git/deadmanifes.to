@@ -7,6 +7,69 @@
     <language>en-gb</language>
     <lastBuildDate>Thu, 31 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>0.4.8 - job history layout</title>
+      <link>https://deadmanifesto.com/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.4.8</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Put the dates in Professional History on their own line, and remove the bullet points there and in Game Credits.</description>
+    </item>
+    <item>
+      <title>0.4.7 - email addresses</title>
+      <link>https://deadmanifesto.com/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.4.7</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Publish ginger@deadmanifesto.com and legal@deadmanifesto.com, and update the privacy page to match.</description>
+    </item>
+    <item>
+      <title>0.4.6 - About reordered</title>
+      <link>https://deadmanifesto.com/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.4.6</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Reorder About: who I am, how the site works, disclaimer, then the changelog, closed until tapped.</description>
+    </item>
+    <item>
+      <title>0.4.5 - use cases as dropdowns</title>
+      <link>https://deadmanifesto.com/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.4.5</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Turn all 21 Proven Use Cases into dropdowns, strongest first in each section.</description>
+    </item>
+    <item>
+      <title>0.4.4 - ask once before Catbox</title>
+      <link>https://deadmanifesto.com/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.4.4</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Ask about Catbox once, on the first press of play, then remember the answer.</description>
+    </item>
+    <item>
+      <title>0.4.3 - pride scores</title>
+      <link>https://deadmanifesto.com/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.4.3</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Show a pride score on every song page except collabs, and mark the tens in tracklists.</description>
+    </item>
+    <item>
+      <title>0.4.2 - Music page order</title>
+      <link>https://deadmanifesto.com/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.4.2</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Put Start here first on Music, followed by albums, flips and tapes.</description>
+    </item>
+    <item>
+      <title>0.4.1 - new Home page</title>
+      <link>https://deadmanifesto.com/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.4.1</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Rebuild Home around Music, Work and Games, with a full-width deadmanifesto section, and move media settings to the Media button.</description>
+    </item>
+    <item>
+      <title>0.4.0 - simpler menu</title>
+      <link>https://deadmanifesto.com/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.4.0</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Simplify the menu to Home, Music, Work, Games, deadmanifesto, About and Contact, with every page address unchanged.</description>
+    </item>
+    <item>
       <title>0.3.37 - forwarding addresses</title>
       <link>https://deadmanifesto.com/about/#changelog</link>
       <guid isPermaLink="false">deadmanifesto-0.3.37</guid>
