@@ -7,6 +7,13 @@
     <language>en-gb</language>
     <lastBuildDate>Thu, 31 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>0.4.10 - music player for new visitors</title>
+      <link>https://deadmanifesto.com/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.4.10</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Show the music player before Catbox is switched on, so its play button can ask.</description>
+    </item>
+    <item>
       <title>0.4.9 - shorter addresses</title>
       <link>https://deadmanifesto.com/about/#changelog</link>
       <guid isPermaLink="false">deadmanifesto-0.4.9</guid>
