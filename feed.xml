@@ -5,7 +5,35 @@
     <link>https://deadmanifesto.com/about/#changelog</link>
     <description>Shipped changes to deadmanifesto, the artist archive and portfolio of Ginger Deadman.</description>
     <language>en-gb</language>
-    <lastBuildDate>Thu, 31 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>0.4.14 - work details</title>
+      <link>https://deadmanifesto.com/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.4.14</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <description>Use one job title across the site and tidy Game Credits.</description>
+    </item>
+    <item>
+      <title>0.4.13 - unfinished pages</title>
+      <link>https://deadmanifesto.com/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.4.13</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <description>Take unfinished placeholder pages off the site.</description>
+    </item>
+    <item>
+      <title>0.4.12 - sample notes</title>
+      <link>https://deadmanifesto.com/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.4.12</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <description>Say where samples may be uncredited, and how to claim one.</description>
+    </item>
+    <item>
+      <title>0.4.11 - content notes</title>
+      <link>https://deadmanifesto.com/about/#changelog</link>
+      <guid isPermaLink="false">deadmanifesto-0.4.11</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <description>Add a content note to every song page, and notes on Minneapolis and Royal Flush.</description>
+    </item>
     <item>
       <title>0.4.10 - music player for new visitors</title>
       <link>https://deadmanifesto.com/about/#changelog</link>
